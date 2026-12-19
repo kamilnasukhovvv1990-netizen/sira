@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Хронология Сиры — Миссия Пророка ﷺ</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#f4f6f9;color:#1c222b;padding:14px 14px 40px}
+.box{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+h1{font-size:18px;line-height:1.3;margin-bottom:5px}
+.sub{font-size:13px;color:#657285;line-height:1.4}
+.sal{font-size:12px;color:#2e8b57;font-weight:700;margin-top:6px}
+.bt{font-size:13px;font-weight:600;margin-bottom:8px}
+.tr{display:flex;height:26px;border-radius:8px;overflow:hidden;font-size:11px;font-weight:600;color:#fff}
+.s1{width:56.5%;background:#2e8b57;display:flex;align-items:center;justify-content:center}
+.s2{width:32.6%;background:#dc2626;display:flex;align-items:center;justify-content:center}
+.s3{width:10.9%;background:#2563eb;display:flex;align-items:center;justify-content:center}
+.lg{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;color:#657285}
+.lg span{display:flex;align-items:center;gap:5px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.fl{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.fb{border:1px solid #e2e8f0;background:#fff;color:#1c222b;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer}
+.fb.act{background:#1c222b;color:#fff;border-color:#1c222b}
+.tl{position:relative;padding-left:20px}
+.tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:#cbd5e1}
+.cd{position:relative;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.03);border-left:4px solid #2e8b57}
+.cd:before{content:"";position:absolute;left:-18px;top:16px;width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid #2e8b57}
+.cd.b{border-left-color:#dc2626}.cd.b:before{border-color:#dc2626}
+.cd.p{border-left-color:#d97706}.cd.p:before{border-color:#d97706}
+.cd.d{border-left-color:#2563eb}.cd.d:before{border-color:#2563eb}
+.tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px}
+.yr{font-size:12px;font-weight:700;color:#657285}
+.bg{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:#dcfce7;color:#15803d}
+.bg.b{background:#fee2e2;color:#b91c1c}.bg.p{background:#fef3c7;color:#b45309}.bg.d{background:#dbeafe;color:#1d4ed8}
+.tt{font-size:15px;font-weight:700;margin-bottom:4px}
+.ds{font-size:13px;color:#334155;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Хронология пророческой миссии (23 года)</h1>
+<p class="sub">Основные этапы жизни, мирного призыва и личных походов Пророка Мухаммада</p>
+<div class="sal">ﷺ мир ему и благословение Аллаха</div>
+</div>
+<div class="box">
+<div class="bt">Структура миссии (610–632 гг.)</div>
+<div class="tr"><div class="s1">13 лет Мекка</div><div class="s2">7,5 л. походы</div><div class="s3">1,5 г.</div></div>
+<div class="lg">
+<span><i class="dot" style="background:#2e8b57"></i>Мирный призыв (13 лет)</span>
+<span><i class="dot" style="background:#dc2626"></i>Личные походы (19, из них 8–9 боёв)</span>
+<span><i class="dot" style="background:#2563eb"></i>Год делегаций и хадж</span>
+</div>
+</div>
+<div class="fl">
+<button class="fb act" onclick="go('all',this)">Все события</button>
+<button class="fb" onclick="go('b',this)">Столкновения (9)</button>
+<button class="fb" onclick="go('p',this)">Походы без боя</button>
+<button class="fb" onclick="go('m',this)">Главные вехи</button>
+</div>
+<div class="tl" id="tl"></div>
+<script>
+const ev=[
+{y:"610–622 гг. (до хиджры)",t:"m",c:"",g:"Мекканский период (13 лет)",h:"Начало пророчества и мирный призыв",d:"Первые 13 лет мусульманам было запрещено отвечать силой на притеснения. Велся исключительно мирный призыв к единобожию."},
+{y:"622 г. (1-й год хиджры)",t:"m",c:"d",g:"Переселение",h:"Хиджра из Мекки в Медину",d:"Начало мединского периода (10 лет). Ниспослан аят (Коран, 22:39), разрешающий вооружённую защиту от агрессии."},
+{y:"Август 623 г. (2-й г. х.)",t:"p",c:"p",g:"Поход без боя",h:"Первый личный поход (аль-Абва)",d:"Первый выход Пророка, мир ему и благословение Аллаха, во главе отряда. Завершился мирным договором с племенем Бану Дамра."},
+{y:"Март 624 г. (2-й г. х.)",t:"b",c:"b",g:"Сражение № 1",h:"Великая битва при Бадре",d:"Первое крупное вооружённое столкновение между мусульманами (313 чел.) и войском мекканских язычников (около 1000 чел.)."},
+{y:"Апрель 624 г. (2-й г. х.)",t:"b",c:"b",g:"Столкновение № 2",h:"Поход против Бану Кайнука",d:"Осада укреплённого квартала в Медине после нарушения договора. Завершилась капитуляцией без штурма."},
+{y:"Март 625 г. (3-й г. х.)",t:"b",c:"b",g:"Сражение № 3",h:"Битва при Ухуде",d:"Тяжёлое сражение у горы Ухуд под Мединой против трёхтысячного войска курайшитов."},
+{y:"Август 625 г. (4-й г. х.)",t:"b",c:"b",g:"Столкновение № 4",h:"Поход против Бану ан-Надир",d:"Осада укреплений племени после попытки покушения на Пророка, мир ему и благословение Аллаха. Племя сдалось и покинуло Медину."},
+{y:"Весна 627 г. (5-й г. х.)",t:"b",c:"b",g:"Сражение № 5",h:"Битва у рва (Аль-Ахзаб)",d:"Оборона Медины от десятитысячной коалиции племён с помощью вырытого рва. Завершилась отступлением союзников."},
+{y:"Весна 627 г. (5-й г. х.)",t:"b",c:"b",g:"Столкновение № 6",h:"Поход против Бану Курайза",d:"Осада крепости племени, нарушившего союзный договор и ударившего в тыл мусульманам во время Битвы у рва."},
+{y:"Январь 628 г. (6-й г. х.)",t:"b",c:"b",g:"Сражение № 7",h:"Поход против Бану аль-Мусталик",d:"Упреждающий поход к источнику аль-Мурайси против племени, готовившего нападение на Медину."},
+{y:"Март 628 г. (6-й г. х.)",t:"p",c:"p",g:"Поход без боя",h:"Худайбийский мирный договор",d:"Паломнический выход к Мекке, завершившийся подписанием перемирия на 10 лет без единого столкновения."},
+{y:"Май 628 г. (7-й г. х.)",t:"b",c:"b",g:"Сражение № 8",h:"Поход на Хайбар",d:"Штурм и взятие укреплённого оазиса Хайбар к северу от Медины."},
+{y:"Январь 630 г. (8-й г. х.)",t:"p",c:"p",g:"Почти без боя",h:"Взятие Мекки (Фатх Мекка)",d:"Десятитысячное войско мусульман вошло в Мекку практически без сопротивления. Кааба была очищена от 360 идолов."},
+{y:"Февраль 630 г. (8-й г. х.)",t:"b",c:"b",g:"Сражение № 9",h:"Битва при Хунайне и осада Таифа",d:"Крупное сражение в долине Хунайн и последующая осада города Таиф (в хрониках часто считаются 8-м и 9-м столкновениями)."},
+{y:"Октябрь 630 г. (9-й г. х.)",t:"p",c:"p",g:"Последний поход",h:"Поход на Табук",d:"Самый дальний и последний поход с личным участием Пророка, мир ему и благословение Аллаха, к границам Византии. Завершился без боя."},
+{y:"631–632 гг. (9–11 гг. х.)",t:"m",c:"d",g:"Завершение миссии",h:"Год делегаций и Прощальный хадж",d:"Массовое принятие ислама племенами Аравии, хадж Абу Бакра (9 г. х.), Прощальный хадж Пророка (10 г. х.) и его кончина в 632 году."}
+];
+function go(f,b){
+if(b){document.querySelectorAll('.fb').forEach(x=>x.classList.remove('act'));b.classList.add('act');}
+const box=document.getElementById('tl');box.innerHTML='';
+ev.filter(e=>f==='all'||e.t===f).forEach(e=>{
+const d=document.createElement('div');d.className='cd '+e.c;
+d.innerHTML='<div class="tp"><span class="yr">'+e.y+'</span><span class="bg '+e.c+'">'+e.g+'</span></div><div class="tt">'+e.h+'</div><div class="ds">'+e.d+'</div>';
+box.appendChild(d);
+});
+}
+go('all');
+</script>
+</body>
+</html>
