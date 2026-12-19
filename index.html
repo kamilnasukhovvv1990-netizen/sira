@@ -170,6 +170,57 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
 @keyframes spFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(-2deg)}}
 @keyframes spPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 @keyframes spPop{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:scale(1)}}
+/* КИНЕМАТОГРАФИЧЕСКИЙ ПЕРЕХОД (КАТ-СЦЕНА) */
+#cutscene{
+  position:fixed;inset:0;z-index:9998;pointer-events:none;
+  display:none;align-items:center;justify-content:center;overflow:hidden;
+}
+#cutscene.act{display:flex;pointer-events:auto;cursor:pointer}
+.cs-door{
+  position:absolute;top:0;bottom:0;width:50.5%;
+  background:radial-gradient(circle at 50% 40%, #14472e 0%, #092216 70%, #05130c 100%);
+  transition:transform 1.15s cubic-bezier(.65,0,.35,1);
+  will-change:transform;
+}
+.cs-door.l{left:0;border-right:1.5px solid rgba(253,224,71,.45);box-shadow:4px 0 28px rgba(0,0,0,.6)}
+.cs-door.r{right:0;border-left:1.5px solid rgba(253,224,71,.45);box-shadow:-4px 0 28px rgba(0,0,0,.6)}
+#cutscene.open .cs-door.l{transform:translateX(-102%)}
+#cutscene.open .cs-door.r{transform:translateX(102%)}
+
+.cs-beam{
+  position:absolute;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%) scaleY(0);
+  background:linear-gradient(180deg,transparent,#fde047,#ffffff,#fde047,transparent);
+  box-shadow:0 0 35px 12px rgba(253,224,71,.55);
+  opacity:0;z-index:2;
+  transition:transform .55s ease-out, opacity .45s ease;
+}
+#cutscene.glow .cs-beam{transform:translateX(-50%) scaleY(1);opacity:1}
+#cutscene.open .cs-beam{opacity:0;transform:translateX(-50%) scaleX(18)}
+
+.cs-text{
+  position:relative;z-index:3;text-align:center;padding:0 28px;
+  opacity:0;transform:scale(.9);
+  transition:opacity .65s ease, transform 1.4s cubic-bezier(.16,1,.3,1);
+}
+#cutscene.glow .cs-text{opacity:1;transform:scale(1.04)}
+#cutscene.open .cs-text{opacity:0;transform:scale(1.14);transition:opacity .4s ease, transform .5s ease}
+.cs-kicker{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fde047;margin-bottom:8px}
+.cs-main{font-size:21px;font-weight:800;color:#fff;line-height:1.35;text-shadow:0 2px 20px rgba(0,0,0,.65)}
+
+.cs-dust{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%, rgba(253,224,71,.8), transparent),
+    radial-gradient(2.5px 2.5px at 75% 25%, rgba(253,224,71,.7), transparent),
+    radial-gradient(2px 2px at 40% 70%, rgba(167,243,208,.8), transparent),
+    radial-gradient(3px 3px at 82% 68%, rgba(253,224,71,.6), transparent),
+    radial-gradient(2px 2px at 15% 80%, rgba(255,255,255,.7), transparent),
+    radial-gradient(2.5px 2.5px at 60% 45%, rgba(253,224,71,.75), transparent);
+  animation:csDustMove 3s linear infinite;
+  transition:opacity .5s ease;
+}
+#cutscene.open .cs-dust{opacity:0}
+@keyframes csDustMove{from{transform:translateY(14px)}to{transform:translateY(-22px)}}
 </style>
 </head>
 <body>
@@ -206,6 +257,18 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
   </div>
 
   <div class="sp-skip">Нажмите на экран, чтобы пропустить</div>
+</div>
+
+<!-- КИНЕМАТОГРАФИЧЕСКИЙ ПЕРЕХОД -->
+<div id="cutscene" onclick="skipAllIntro()">
+  <div class="cs-door l"></div>
+  <div class="cs-door r"></div>
+  <div class="cs-dust"></div>
+  <div class="cs-beam"></div>
+  <div class="cs-text">
+    <div class="cs-kicker">570 – 632 гг.</div>
+    <div class="cs-main">23 года света и милости<br>От Мекки до Медины</div>
+  </div>
 </div>
   
 <!-- 1. ВКЛАДКА: ХРОНОЛОГИЯ -->
@@ -1058,28 +1121,60 @@ renderQuiz();
   };
   document.body.appendChild(s);
 })();
-/* УПРАВЛЕНИЕ ИГРОВОЙ ЗАСТАВКОЙ */
+/* УПРАВЛЕНИЕ ЗАСТАВКОЙ И КАТ-СЦЕНОЙ */
 let splashHidden=false, splashTimers=[], lastHideTime=0;
+
+function clearSplashTimers(){
+  splashTimers.forEach(clearTimeout);
+  splashTimers=[];
+}
+
+function skipAllIntro(){
+  clearSplashTimers();
+  splashHidden=true;
+  lastHideTime=Date.now();
+  const sp=document.getElementById('splash');
+  const cs=document.getElementById('cutscene');
+  if(sp) sp.classList.add('hide');
+  if(cs){
+    cs.classList.add('open');
+    setTimeout(()=>cs.classList.remove('act','glow','open'),900);
+  }
+}
+
+function playCutscene(){
+  const cs=document.getElementById('cutscene');
+  if(!cs)return;
+  cs.classList.remove('open','glow');
+  cs.classList.add('act');
+
+  splashTimers.push(setTimeout(()=>cs.classList.add('glow'),80));
+  splashTimers.push(setTimeout(()=>cs.classList.add('open'),1350));
+  splashTimers.push(setTimeout(()=>{
+    cs.classList.remove('act','glow','open');
+    lastHideTime=Date.now();
+  },2550));
+}
 
 function hideSplash(){
   if(splashHidden)return;
   splashHidden=true;
-  lastHideTime=Date.now();
-  splashTimers.forEach(clearTimeout);
-  splashTimers=[];
+  clearSplashTimers();
   const sp=document.getElementById('splash');
   if(sp) sp.classList.add('hide');
+  playCutscene();
 }
 
 function runSplash(){
   const sp=document.getElementById('splash');
+  const cs=document.getElementById('cutscene');
   const fill=document.getElementById('sp-fill');
   const st=document.getElementById('sp-status');
   if(!sp || !fill || !st)return;
 
-  splashTimers.forEach(clearTimeout);
-  splashTimers=[];
+  clearSplashTimers();
   splashHidden=false;
+  if(cs) cs.classList.remove('act','glow','open');
 
   fill.style.transition='none';
   fill.style.width='0%';
@@ -1090,10 +1185,10 @@ function runSplash(){
   fill.style.transition='width .6s ease-out';
 
   const steps=[
-    {p:25,t:'Загружаем 22 вехи Сиры...',d:500},
-    {p:55,t:'Собираем достоверные хадисы...',d:1350},
-    {p:85,t:'Подготовка 100 вопросов викторины...',d:2250},
-    {p:100,t:'Добро пожаловать!',d:3050}
+    {p:25,t:'Загружаем 22 вехи Сиры...',d:450},
+    {p:55,t:'Собираем достоверные хадисы...',d:1250},
+    {p:85,t:'Подготовка 100 вопросов викторины...',d:2050},
+    {p:100,t:'Добро пожаловать!',d:2750}
   ];
 
   steps.forEach(s=>{
@@ -1105,7 +1200,7 @@ function runSplash(){
     },s.d));
   });
 
-  splashTimers.push(setTimeout(hideSplash,3850));
+  splashTimers.push(setTimeout(hideSplash,3400));
 }
 
 runSplash();
@@ -1122,7 +1217,4 @@ window.addEventListener('pageshow',(e)=>{
 </script>
 </body>
 </html>
-
-
-
 
