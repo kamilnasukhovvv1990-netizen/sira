@@ -30,22 +30,16 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
 .sub{font-size:13px;color:var(--sub);line-height:1.45}
 .sal{font-size:12px;color:var(--accent);font-weight:700;margin-top:8px;display:inline-block;background:var(--accent-bg);padding:4px 10px;border-radius:8px}
 .bt{font-size:14px;font-weight:700;margin-bottom:8px}
-
-/* Поиск */
 .srch-wrap{position:relative;margin-bottom:10px}
 .srch{width:100%;background:var(--input-bg);border:1px solid transparent;border-radius:12px;padding:10px 36px 10px 14px;font-size:14px;color:var(--text);outline:none;transition:border-color .2s}
 .srch:focus{border-color:var(--accent);background:var(--card)}
 .srch-clr{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--sub);font-size:18px;cursor:pointer;display:none;padding:4px}
-
-/* Фильтры */
 .fl{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none}
 .fl::-webkit-scrollbar{display:none}
 .fb,.cd,.nb,.btn,.q-opt{transition:transform .15s ease,background-color .2s ease}
 .fb:active,.cd:active,.nb:active,.btn:active,.q-opt:active{transform:scale(.97)}
 .fb{border:1px solid var(--brd);background:var(--card);color:var(--text);padding:7px 13px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
 .fb.act{background:var(--accent);color:#fff;border-color:var(--accent)}
-
-/* Таймлайн */
 .tl{position:relative;padding-left:20px}
 .tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--brd)}
 .cd{position:relative;background:var(--card);border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow);border:1px solid var(--brd);border-left:4px solid var(--accent);opacity:0;animation:fadeUp .32s ease forwards;cursor:pointer}
@@ -62,8 +56,6 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
 .tt{font-size:15px;font-weight:700;margin-bottom:4px;line-height:1.35}
 .ds{font-size:13px;color:var(--sub);line-height:1.45}
 .more-hint{font-size:11px;color:var(--accent);font-weight:600;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
-
-/* График и статистика */
 .tr{display:flex;height:28px;border-radius:10px;overflow:hidden;font-size:11px;font-weight:700;color:#fff}
 .s1,.s2,.s3{transform-origin:left;animation:growBar .7s cubic-bezier(.22,1,.36,1) forwards;display:flex;align-items:center;justify-content:center}
 .s1{width:56.5%;background:var(--accent)}.s2{width:32.6%;background:var(--red)}.s3{width:10.9%;background:var(--blue)}
@@ -74,30 +66,23 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
 .st{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow);border:1px solid var(--brd)}
 .st-n{font-size:22px;font-weight:800;color:var(--accent);margin-bottom:3px}
 .st-l{font-size:12px;color:var(--sub);line-height:1.35}
-
-/* Квиз */
 .q-prog{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px}
 .q-txt{font-size:16px;font-weight:700;line-height:1.4;margin-bottom:14px}
 .q-opt{width:100%;text-align:left;background:var(--input-bg);border:1px solid var(--brd);color:var(--text);padding:12px 14px;border-radius:12px;font-size:14px;font-weight:500;margin-bottom:8px;cursor:pointer}
 .q-opt.ok{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-txt);font-weight:700}
 .q-opt.no{background:var(--red-bg);border-color:var(--red);color:var(--red-txt)}
-
-/* Модальное окно (Bottom Sheet) */
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);z-index:200;display:none;align-items:flex-end;justify-content:center}
 .modal-bg.open{display:flex}
 .modal{background:var(--card);width:100%;max-width:560px;max-height:85vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:slideUp .25s ease}
 .m-bar{width:40px;height:4px;background:var(--brd);border-radius:4px;margin:0 auto 14px}
 .m-src{margin-top:14px;padding:10px 12px;background:var(--input-bg);border-radius:10px;font-size:12px;color:var(--sub);line-height:1.4}
 .m-acts{display:flex;gap:8px;margin-top:14px}
-
-/* Кнопки и навигация */
 .btn{width:100%;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:12px;border-radius:12px;cursor:pointer}
 .btn.sec{background:var(--input-bg);color:var(--text)}
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav-bg);backdrop-filter:blur(12px);border-top:1px solid var(--brd);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:99}
 .nb{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--sub);cursor:pointer;padding:4px 0}
 .nb.act{color:var(--accent)}
 .nb svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -155,7 +140,7 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
   </div>
 </div>
 
-<!-- 3. ВКЛАДКА: ВИКТОРИНА (ДЛЯ ВОВЛЕЧЕНИЯ И РЕПОСТОВ) -->
+<!-- 3. ВКЛАДКА: ВИКТОРИНА -->
 <div class="pg" id="p-qz">
   <div class="box">
     <h1>Проверка знаний по Сире</h1>
@@ -186,7 +171,7 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
   </div>
 </div>
 
-<!-- МОДАЛЬНОЕ ОКНО ПОДРОБНОСТЕЙ (BOTTOM SHEET) -->
+<!-- МОДАЛЬНОЕ ОКНО ПОДРОБНОСТЕЙ -->
 <div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
   <div class="modal" onclick="event.stopPropagation()">
     <div class="m-bar"></div>
@@ -356,6 +341,7 @@ d:"Массовое принятие ислама племенами Арави�
 f:"Во время Прощального хаджа на горе Арафат Пророк ﷺ произнёс знаменитую проповедь о равенстве людей, неприкосновенности жизни и имущества, после чего был ниспослан аят о завершении религии (Коран, 5:3). Посланник Аллаха ﷺ скончался в Медине в понедельник, 12 Раби аль-авваль 11 г. х. (июнь 632 г.) в возрасте 63 лунных лет.",
 s:"Сахих аль-Бухари, № 4406, 4454; Ибн Хишам, т. 4."}
 ];
+
 const qzData=[
 {q:"Сколько лет длился мирный призыв в Мекке до переселения в Медину?",o:["10 лет","13 лет","15 лет","23 года"],a:1},
 {q:"В каком году от хиджры произошла Великая битва при Бадре?",o:["1-й год хиджры","2-й год хиджры","3-й год хиджры","5-й год хиджры"],a:1},
@@ -371,195 +357,209 @@ const qzData=[
 
 let curFilter='all', searchQuery='', curEventId=null;
 let favs=[];
-try{favs=JSON.parse(localStorage.getItem('sira_favs')||'[]');if(!Array.isArray(favs))favs=[];}catch(e){favs=[];}
+try{
+  const raw=localStorage.getItem('sira_favs');
+  if(raw){
+    const parsed=JSON.parse(raw);
+    if(Array.isArray(parsed)) favs=parsed;
+  }
+}catch(e){favs=[];}
 let qIdx=0, qScore=0, qAnswered=false;
 
 function el(tag,cls,txt){
-const x=document.createElement(tag);
-if(cls)x.className=cls;
-if(txt)x.textContent=txt;
-return x;
+  const x=document.createElement(tag);
+  if(cls)x.className=cls;
+  if(txt)x.textContent=txt;
+  return x;
 }
 
 function go(f,b){
-curFilter=f;
-if(b){
-document.querySelectorAll('.fb').forEach(x=>x.classList.remove('act'));
-b.classList.add('act');
-}
-renderTimeline();
+  curFilter=f;
+  if(b){
+    document.querySelectorAll('.fb').forEach(x=>x.classList.remove('act'));
+    b.classList.add('act');
+  }
+  renderTimeline();
 }
 
 function onSearch(val){
-searchQuery=val.trim().toLowerCase();
-document.getElementById('srch-clr').style.display=searchQuery?'block':'none';
-renderTimeline();
+  searchQuery=val.trim().toLowerCase();
+  document.getElementById('srch-clr').style.display=searchQuery?'block':'none';
+  renderTimeline();
 }
 
 function clearSearch(){
-document.getElementById('srch').value='';
-onSearch('');
+  document.getElementById('srch').value='';
+  onSearch('');
 }
 
 function renderTimeline(){
-const box=document.getElementById('tl');
-box.innerHTML='';
-const filtered=ev.filter(e=>{
-const matchTab=curFilter==='all' || (curFilter==='fav' ? favs.includes(e.id) : e.t===curFilter);
-const matchText=!searchQuery || (e.y+' '+e.h+' '+e.d+' '+e.f+' '+e.g).toLowerCase().includes(searchQuery);
-return matchTab && matchText;
-});
+  const box=document.getElementById('tl');
+  box.innerHTML='';
+  const filtered=ev.filter(e=>{
+    const matchTab=curFilter==='all' || (curFilter==='fav' ? favs.includes(e.id) : e.t===curFilter);
+    const matchText=!searchQuery || (e.y+' '+e.h+' '+e.d+' '+e.f+' '+e.g).toLowerCase().includes(searchQuery);
+    return matchTab && matchText;
+  });
 
-if(!filtered.length){
-const empty=el('div','box',curFilter==='fav'?'В избранном пока пусто. Нажмите на любую карточку события, чтобы сохранить её.':'По вашему запросу событий не найдено.');
-empty.style.textAlign='center';
-empty.style.color='var(--sub)';
-box.appendChild(empty);
-return;
-}
+  if(!filtered.length){
+    const empty=el('div','box',curFilter==='fav'?'В избранном пока пусто. Нажмите на любую карточку события, чтобы сохранить её.':'По вашему запросу событий не найдено.');
+    empty.style.textAlign='center';
+    empty.style.color='var(--sub)';
+    box.appendChild(empty);
+    return;
+  }
 
-filtered.forEach((e,i)=>{
-const d=el('div',('cd '+e.c).trim());
-d.style.animationDelay=(Math.min(i,10)*0.035)+'s';
-d.onclick=()=>openModal(e.id);
+  filtered.forEach((e,i)=>{
+    const d=el('div',('cd '+e.c).trim());
+    d.style.animationDelay=(Math.min(i,10)*0.035)+'s';
+    d.onclick=()=>openModal(e.id);
 
-const tp=el('div','tp');
-tp.appendChild(el('span','yr',e.y));
-tp.appendChild(el('span',('bg '+e.c).trim(),e.g));
-d.appendChild(tp);
+    const tp=el('div','tp');
+    tp.appendChild(el('span','yr',e.y));
+    tp.appendChild(el('span',('bg '+e.c).trim(),e.g));
+    d.appendChild(tp);
 
-d.appendChild(el('div','tt',e.h));
-d.appendChild(el('div','ds',e.d));
+    d.appendChild(el('div','tt',e.h));
+    d.appendChild(el('div','ds',e.d));
 
-const hint=el('div','more-hint');
-hint.appendChild(el('span','','Подробнее и источник →'));
-if(favs.includes(e.id)) hint.appendChild(el('span','','★ В избранном'));
-d.appendChild(hint);
+    const hint=el('div','more-hint');
+    hint.appendChild(el('span','','Подробнее и источник →'));
+    if(favs.includes(e.id)) hint.appendChild(el('span','','★ В избранном'));
+    d.appendChild(hint);
 
-box.appendChild(d);
-});
+    box.appendChild(d);
+  });
 }
 
 function openModal(id){
-const e=ev.find(x=>x.id===id);
-if(!e)return;
-curEventId=id;
-document.getElementById('m-yr').textContent=e.y;
-const bg=document.getElementById('m-bg');
-bg.className=('bg '+e.c).trim();
-bg.textContent=e.g;
-document.getElementById('m-tt').textContent=e.h;
-document.getElementById('m-full').textContent=e.f;
-document.getElementById('m-src').textContent='Первоисточник: '+e.s;
-updateFavBtn();
-document.getElementById('modal-bg').classList.add('open');
+  const e=ev.find(x=>x.id===id);
+  if(!e)return;
+  curEventId=id;
+  document.getElementById('m-yr').textContent=e.y;
+  const bg=document.getElementById('m-bg');
+  bg.className=('bg '+e.c).trim();
+  bg.textContent=e.g;
+  document.getElementById('m-tt').textContent=e.h;
+  document.getElementById('m-full').textContent=e.f;
+  document.getElementById('m-src').textContent='Первоисточник: '+e.s;
+  updateFavBtn();
+  document.getElementById('modal-bg').classList.add('open');
 }
 
 function closeModal(evObj){
-if(!evObj || evObj.target.id==='modal-bg'){
-document.getElementById('modal-bg').classList.remove('open');
-}
+  if(!evObj || evObj.target.id==='modal-bg'){
+    document.getElementById('modal-bg').classList.remove('open');
+  }
 }
 
 function toggleFavCurrent(){
-if(!curEventId)return;
-const idx=favs.indexOf(curEventId);
-if(idx>-1) favs.splice(idx,1);
-else favs.push(curEventId);
-try{localStorage.setItem('sira_favs',JSON.stringify(favs));}catch(e){}
-updateFavBtn();
-renderTimeline();
+  if(!curEventId)return;
+  const idx=favs.indexOf(curEventId);
+  if(idx>-1) favs.splice(idx,1);
+  else favs.push(curEventId);
+  try{localStorage.setItem('sira_favs',JSON.stringify(favs));}catch(e){}
+  updateFavBtn();
+  renderTimeline();
 }
 
 function updateFavBtn(){
-const btn=document.getElementById('m-fav-btn');
-const isFav=favs.includes(curEventId);
-btn.textContent=isFav?'★ Убрать из избранного':'☆ В избранное';
+  const btn=document.getElementById('m-fav-btn');
+  const isFav=favs.includes(curEventId);
+  btn.textContent=isFav?'★ Убрать из избранного':'☆ В избранное';
 }
 function renderQuiz(){
-const box=document.getElementById('qz-box');
-box.innerHTML='';
-if(qIdx>=qzData.length){
-box.appendChild(el('div','q-prog','Тест завершён!'));
-box.appendChild(el('div','q-txt','Ваш результат: '+qScore+' из '+qzData.length));
-const desc=qScore>=8?'Отличное знание достоверной Сиры Пророка ﷺ!':(qScore>=5?'Хороший результат! Загляните в хронологию, чтобы освежить детали.':'Рекомендуем пройтись по карточкам хронологии и попробовать снова.');
-const p=el('p','ds',desc);
-p.style.marginBottom='14px';
-box.appendChild(p);
+  const box=document.getElementById('qz-box');
+  box.innerHTML='';
+  if(qIdx>=qzData.length){
+    box.appendChild(el('div','q-prog','Тест завершён!'));
+    box.appendChild(el('div','q-txt','Ваш результат: '+qScore+' из '+qzData.length));
+    const desc=qScore>=8?'Отличное знание достоверной Сиры Пророка ﷺ!':(qScore>=5?'Хороший результат! Загляните в хронологию, чтобы освежить детали.':'Рекомендуем пройтись по карточкам хронологии и попробовать снова.');
+    const p=el('p','ds',desc);
+    p.style.marginBottom='14px';
+    box.appendChild(p);
 
-const sh=el('button','btn','Поделиться результатом в ВК');
-sh.style.marginBottom='8px';
-sh.onclick=()=>shareApp('Я прошёл тест по Сире Пророка ﷺ на '+qScore+' из '+qzData.length+'! Проверь свои знания:');
-box.appendChild(sh);
+    const sh=el('button','btn','Поделиться результатом в ВК');
+    sh.style.marginBottom='8px';
+    sh.onclick=()=>shareApp('Я прошёл тест по Сире Пророка ﷺ на '+qScore+' из '+qzData.length+'! Проверь свои знания:');
+    box.appendChild(sh);
 
-const rst=el('button','btn sec','Пройти заново');
-rst.onclick=()=>{qIdx=0;qScore=0;qAnswered=false;renderQuiz();};
-box.appendChild(rst);
-return;
-}
+    const rst=el('button','btn sec','Пройти заново');
+    rst.onclick=()=>{qIdx=0;qScore=0;qAnswered=false;renderQuiz();};
+    box.appendChild(rst);
+    return;
+  }
 
-const item=qzData[qIdx];
-box.appendChild(el('div','q-prog','Вопрос '+(qIdx+1)+' из '+qzData.length));
-box.appendChild(el('div','q-txt',item.q));
+  const item=qzData[qIdx];
+  box.appendChild(el('div','q-prog','Вопрос '+(qIdx+1)+' из '+qzData.length));
+  box.appendChild(el('div','q-txt',item.q));
 
-item.o.forEach((optTxt,idx)=>{
-const btn=el('button','q-opt',optTxt);
-btn.onclick=()=>{
-if(qAnswered)return;
-qAnswered=true;
-const allBtns=box.querySelectorAll('.q-opt');
-if(idx===item.a){
-btn.classList.add('ok');
-qScore++;
-}else{
-btn.classList.add('no');
-allBtns[item.a].classList.add('ok');
-}
-const next=el('button','btn',qIdx+1<qzData.length?'Следующий вопрос →':'Показать результат');
-next.style.marginTop='10px';
-next.onclick=()=>{qIdx++;qAnswered=false;renderQuiz();};
-box.appendChild(next);
-};
-box.appendChild(btn);
-});
+  item.o.forEach((optTxt,idx)=>{
+    const btn=el('button','q-opt',optTxt);
+    btn.onclick=()=>{
+      if(qAnswered)return;
+      qAnswered=true;
+      const allBtns=box.querySelectorAll('.q-opt');
+      if(idx===item.a){
+        btn.classList.add('ok');
+        qScore++;
+      }else{
+        btn.classList.add('no');
+        allBtns[item.a].classList.add('ok');
+      }
+      const next=el('button','btn',qIdx+1<qzData.length?'Следующий вопрос →':'Показать результат');
+      next.style.marginTop='10px';
+      next.onclick=()=>{qIdx++;qAnswered=false;renderQuiz();};
+      box.appendChild(next);
+    };
+    box.appendChild(btn);
+  });
 }
 
 function tab(id,b){
-document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));
-document.querySelectorAll('.nb').forEach(n=>n.classList.remove('act'));
-document.getElementById(id).classList.add('act');
-b.classList.add('act');
-window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));
+  document.querySelectorAll('.nb').forEach(n=>n.classList.remove('act'));
+  document.getElementById(id).classList.add('act');
+  b.classList.add('act');
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function shareApp(customText){
-if(window.vkBridge && window.vkBridge.isWebView()){
-window.vkBridge.send('VKWebAppShare',{link:window.location.href});
-}else if(navigator.clipboard){
-navigator.clipboard.writeText((customText?customText+' ':'')+window.location.href);
-alert('Ссылка скопирована! Вы можете отправить её друзьям.');
-}
+  if(window.vkBridge && window.vkBridge.isWebView()){
+    window.vkBridge.send('VKWebAppShare',{link:window.location.href});
+  }else if(navigator.clipboard){
+    navigator.clipboard.writeText((customText?customText+' ':'')+window.location.href);
+    alert('Ссылка скопирована! Вы можете отправить её друзьям.');
+  }
 }
 
 renderTimeline();
 renderQuiz();
 
 (function(){
-var s=document.createElement('script');
-s.src='https://unpkg.com';
-s.onload=function(){
-if(window.vkBridge){
-window.vkBridge.send('VKWebAppInit');
-window.vkBridge.subscribe(function(e){
-if(e.detail && e.detail.type==='VKWebAppUpdateConfig'){
-var sch=e.detail.data.scheme;
-if(sch==='space_gray'||sch==='vkcom_dark') document.body.classList.add('dark');
-else document.body.classList.remove('dark');
-}
-});
-}
-};
-document.body.appendChild(s);
+  var u1=['https:/','unpkg.com','@vkontakte','vk-bridge@2.15.1','dist','browser.min.js'].join('/');
+  var u2=['https:/','cdn.jsdelivr.net','npm','@vkontakte','vk-bridge@2.15.1','dist','browser.min.js'].join('/');
+  function initVK(){
+    if(!window.vkBridge)return;
+    window.vkBridge.send('VKWebAppInit');
+    window.vkBridge.subscribe(function(e){
+      if(e.detail && e.detail.type==='VKWebAppUpdateConfig'){
+        var sch=e.detail.data.scheme;
+        if(sch==='space_gray'||sch==='vkcom_dark') document.body.classList.add('dark');
+        else document.body.classList.remove('dark');
+      }
+    });
+  }
+  var s=document.createElement('script');
+  s.src=u1;
+  s.onload=initVK;
+  s.onerror=function(){
+    var s2=document.createElement('script');
+    s2.src=u2;
+    s2.onload=initVK;
+    document.body.appendChild(s2);
+  };
+  document.body.appendChild(s);
 })();
 </script>
 </body>
