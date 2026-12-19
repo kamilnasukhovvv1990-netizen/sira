@@ -98,6 +98,8 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
 .pers-item:last-child{border-bottom:none;padding-bottom:0}
 .pers-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:2px}
 .pers-role{font-size:11px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.spark{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:999;animation:sparkFly .65s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes sparkFly{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
 </style>
 </head>
 <body>
@@ -194,6 +196,30 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
   </div>
 
   <div class="box">
+    <div class="bt">Словарь ключевых терминов Сиры (20 понятий)</div>
+    <div class="pers-item"><div class="pers-name">1. Сира (ас-Сира ан-Набавийя)</div><div class="pers-role">Жизнеописание</div><div class="ds">Наука и хроника, изучающая жизнь, нрав, пророческую миссию и походы Пророка Мухаммада ﷺ.</div></div>
+    <div class="pers-item"><div class="pers-name">2. Вахий</div><div class="pers-role">Божественное откровение</div><div class="ds">Ниспослание Корана и повелений Всевышнего Аллаха Пророку ﷺ через ангела Джибриля.</div></div>
+    <div class="pers-item"><div class="pers-name">3. Хиджра</div><div class="pers-role">Переселение (622 г.)</div><div class="ds">Переселение Пророка ﷺ и его сподвижников из Мекки в Медину ради сохранения религии; точка отсчёта исламского календаря.</div></div>
+    <div class="pers-item"><div class="pers-name">4. Мухаджиры</div><div class="pers-role">Переселенцы из Мекки</div><div class="ds">Сподвижники, оставившие свои дома, родных и имущество в Мекке и переселившиеся в Медину.</div></div>
+    <div class="pers-item"><div class="pers-name">5. Ансары</div><div class="pers-role">«Помощники» из Медины</div><div class="ds">Коренные жители Медины из племён Аус и Хазрадж, принявшие ислам и разделившие с мухаджирами кров и имущество.</div></div>
+    <div class="pers-item"><div class="pers-name">6. Сахаба (Сподвижники)</div><div class="pers-role">Поколение очевидцев</div><div class="ds">Люди, которые видели Пророка Мухаммада ﷺ при жизни, уверовали в него и ушли из жизни мусульманами.</div></div>
+    <div class="pers-item"><div class="pers-name">7. Ахль аль-Бейт</div><div class="pers-role">Семья Пророка ﷺ</div><div class="ds">Благородное семейство Посланника Аллаха ﷺ: его жёны, дети, внуки Хасан и Хусейн, а также верующие родственники из рода Бану Хашим.</div></div>
+    <div class="pers-item"><div class="pers-name">8. Уммахат аль-муминин</div><div class="pers-role">Матери правоверных</div><div class="ds">Почётный титул жён Пророка Мухаммада ﷺ, закреплённый в Коране (33:6).</div></div>
+    <div class="pers-item"><div class="pers-name">9. Асхаб ас-Суффа</div><div class="pers-role">Люди навеса</div><div class="ds">Неимущие сподвижники в Медине, жившие под навесом Мечети Пророка ﷺ и посвятившие всё время изучению Корана и хадисов.</div></div>
+    <div class="pers-item"><div class="pers-name">10. Газават</div><div class="pers-role">Личный поход Пророка ﷺ</div><div class="ds">Военный или мирный выход, в котором Посланник Аллаха ﷺ принимал непосредственное участие (в «Сахих» аль-Бухари упоминается 19 таких походов).</div></div>
+    <div class="pers-item"><div class="pers-name">11. Сарийя</div><div class="pers-role">Экспедиция сподвижников</div><div class="ds">Отряд, отправленный Пророком ﷺ для разведки, охраны границ или призыва под командованием одного из сподвижников.</div></div>
+    <div class="pers-item"><div class="pers-name">12. Байат</div><div class="pers-role">Присяга на верность</div><div class="ds">Торжественное обещание верности и поддержки Пророку ﷺ (например, присяги при Акабе или Присяга довольства в Худайбии).</div></div>
+    <div class="pers-item"><div class="pers-name">13. Фатх</div><div class="pers-role">Открытие, победа</div><div class="ds">В Сире так называют заключение Худайбийского мира («Явная победа») и мирное вхождение в Мекку в 8 г. х. («Фатх Мекка»).</div></div>
+    <div class="pers-item"><div class="pers-name">14. Ам аль-хузн</div><div class="pers-role">Год скорби (10-й год пророчества)</div><div class="ds">Тяжёлый год в Мекке, когда один за другим ушли из жизни дядя Пророка Абу Талиб и его верная супруга Хадиджа (да будет доволен ею Аллах).</div></div>
+    <div class="pers-item"><div class="pers-name">15. Аль-Исра ва-ль-Мирадж</div><div class="pers-role">Ночное перенесение и вознесение</div><div class="ds">Чудесное путешествие Пророка ﷺ за одну ночь из Мекки в Иерусалим (аль-Акса) и вознесение на небеса, где был предписан 5-кратный намаз.</div></div>
+    <div class="pers-item"><div class="pers-name">16. Кибла</div><div class="pers-role">Направление молитвы</div><div class="ds">Сторона Священной Каабы в Мекке, куда обращаются мусульмане во время намаза (была изменена с Иерусалима на Каабу во 2-м году хиджры).</div></div>
+    <div class="pers-item"><div class="pers-name">17. Умра и Хадж</div><div class="pers-role">Малое и большое паломничество</div><div class="ds">Умра — малое паломничество в Мекку в любое время года; Хадж — обязательное большое паломничество в месяц Зу-ль-хиджа.</div></div>
+    <div class="pers-item"><div class="pers-name">18. Ам аль-Вуфуд</div><div class="pers-role">Год делегаций (9 г. х.)</div><div class="ds">Год после открытия Мекки, когда делегации племён со всей Аравии массово прибывали в Медину, чтобы принять ислам.</div></div>
+    <div class="pers-item"><div class="pers-name">19. Шамаиль</div><div class="pers-role">Облик и нрав</div><div class="ds">Раздел исламских знаний, описывающий внешность, характер, манеру речи и повседневные привычки Пророка ﷺ.</div></div>
+    <div class="pers-item"><div class="pers-name">20. Муджизат</div><div class="pers-role">Пророческие чудеса</div><div class="ds">Сверхъестественные знамения, дарованные Аллахом Пророку Мухаммаду ﷺ в подтверждение его истинности (главное из них — Священный Коран).</div></div>
+  </div>
+  
+  <div class="box">
     <div class="bt">Классические первоисточники</div>
     <p class="ds" style="margin-bottom:6px">• <b>«Сира ан-Набавийя»</b> — имам Ибн Хишам (передача Ибн Исхака).</p>
     <p class="ds" style="margin-bottom:6px">• <b>«Сахих» аль-Бухари</b> — Книга военных походов (Китаб аль-Магази).</p>
@@ -218,16 +244,25 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
       <span class="yr" id="m-yr"></span>
       <span class="bg" id="m-bg"></span>
     </div>
-    <div class="tt" id="m-tt" style="font-size:18px;margin:6px 0 10px"></div>
-    <div class="ds" id="m-full" style="color:var(--text);font-size:14px;line-height:1.55"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 10px">
+      <div class="tt" id="m-tt" style="font-size:18px;margin:0"></div>
+      <div style="display:flex;gap:4px;flex-shrink:0">
+        <button class="fb" style="padding:4px 9px" onclick="changeFont(-1)">А-</button>
+        <button class="fb" style="padding:4px 9px" onclick="changeFont(1)">А+</button>
+      </div>
+    </div>
+    <div class="ds" id="m-full" style="color:var(--text);font-size:15px;line-height:1.6"></div>
     <div class="m-src" id="m-src"></div>
-        <div class="m-acts" style="flex-wrap:wrap">
+    <div class="m-acts" style="flex-wrap:wrap">
+      <button class="btn sec" id="m-prev" style="flex:1" onclick="navModal(-1)">← Назад</button>
+      <button class="btn sec" id="m-next" style="flex:1" onclick="navModal(1)">Вперёд →</button>
       <button class="btn sec" id="m-fav-btn" style="flex:1" onclick="toggleFavCurrent()">☆ В избранное</button>
       <button class="btn sec" style="flex:1" onclick="copyEventText()">📋 Скопировать</button>
       <button class="btn" style="width:100%" onclick="closeModal()">Закрыть</button>
     </div>
   </div>
 </div>
+
 
 <!-- НИЖНЯЯ НАВИГАЦИЯ -->
 <nav class="nav">
@@ -578,7 +613,18 @@ function renderTimeline(){
     return;
   }
 
+  const showStages=(curFilter==='all' && !searchQuery);
+  const stageTitles={
+    1:'Этап 1 · До пророчества (570–610 гг. — 40 лет)',
+    3:'Этап 2 · Мекканский период (610–622 гг. — 13 лет мирного призыва)',
+    6:'Этап 3 · Мединский период (622–632 гг. — 10 лет становления общины)'
+  };
+
   filtered.forEach((e,i)=>{
+    if(showStages && stageTitles[e.id]){
+      box.appendChild(el('div','stage-hdr',stageTitles[e.id]));
+    }
+
     const d=el('div',('cd '+e.c).trim());
     d.style.animationDelay=(Math.min(i,10)*0.035)+'s';
     d.onclick=()=>openModal(e.id);
@@ -601,8 +647,23 @@ function renderTimeline(){
   });
 }
 
+let modalFontSize=15;
+function changeFont(dir){
+  modalFontSize=Math.min(21,Math.max(13,modalFontSize+dir));
+  document.getElementById('m-full').style.fontSize=modalFontSize+'px';
+}
+
+function navModal(dir){
+  const idx=ev.findIndex(x=>x.id===curEventId);
+  if(idx>-1 && ev[idx+dir]){
+    openModal(ev[idx+dir].id);
+    document.querySelector('.modal').scrollTop=0;
+  }
+}
+
 function openModal(id){
-  const e=ev.find(x=>x.id===id);
+  const idx=ev.findIndex(x=>x.id===id);
+  const e=ev[idx];
   if(!e)return;
   curEventId=id;
   if(!readIds.includes(id)){
@@ -616,10 +677,24 @@ function openModal(id){
   bg.className=('bg '+e.c).trim();
   bg.textContent=e.g;
   document.getElementById('m-tt').textContent=e.h;
-  document.getElementById('m-full').textContent=e.f;
+  const fullEl=document.getElementById('m-full');
+  fullEl.textContent=e.f;
+  fullEl.style.fontSize=modalFontSize+'px';
   document.getElementById('m-src').textContent='Первоисточник: '+e.s;
+
+  const prevBtn=document.getElementById('m-prev');
+  const nextBtn=document.getElementById('m-next');
+  if(prevBtn) prevBtn.disabled=(idx<=0);
+  if(nextBtn) nextBtn.disabled=(idx>=ev.length-1);
+
   updateFavBtn();
   document.getElementById('modal-bg').classList.add('open');
+}
+
+function closeModal(evObj){
+  if(!evObj || evObj.target.id==='modal-bg'){
+    document.getElementById('modal-bg').classList.remove('open');
+  }
 }
 
 function closeModal(evObj){
@@ -652,6 +727,23 @@ function updateFavBtn(){
   const btn=document.getElementById('m-fav-btn');
   const isFav=favs.includes(curEventId);
   btn.textContent=isFav?'★ Убрать из избранного':'☆ В избранное';
+}
+
+function firework(x,y){
+  const colors=['#2e8b57','#fbbf24','#3fb975','#60a5fa','#f59e0b','#34d399'];
+  for(let i=0;i<24;i++){
+    const s=document.createElement('div');
+    s.className='spark';
+    const ang=(Math.PI*2*i)/24+(Math.random()-.5)*.3;
+    const dist=45+Math.random()*65;
+    s.style.left=x+'px';
+    s.style.top=y+'px';
+    s.style.background=colors[i%colors.length];
+    s.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+    s.style.setProperty('--dy',Math.sin(ang)*dist+'px');
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),700);
+  }
 }
 
 function renderQuiz(){
@@ -689,16 +781,24 @@ function renderQuiz(){
 
   item.o.forEach((optTxt,idx)=>{
     const btn=el('button','q-opt',optTxt);
-    btn.onclick=()=>{
+    btn.onclick=(evClick)=>{
       if(qAnswered)return;
       qAnswered=true;
       const allBtns=box.querySelectorAll('.q-opt');
       if(idx===item.a){
         btn.classList.add('ok');
         qScore++;
+        const r=btn.getBoundingClientRect();
+        firework(evClick.clientX || r.left+r.width/2, evClick.clientY || r.top+r.height/2);
+        if(window.vkBridge && window.vkBridge.isWebView()){
+          window.vkBridge.send('VKWebAppTapticNotificationOccurred',{type:'success'});
+        }
       }else{
         btn.classList.add('no');
         allBtns[item.a].classList.add('ok');
+        if(window.vkBridge && window.vkBridge.isWebView()){
+          window.vkBridge.send('VKWebAppTapticNotificationOccurred',{type:'error'});
+        }
       }
       const next=el('button','btn',qIdx+1<qzData.length?'Следующий вопрос →':'Показать результат');
       next.style.marginTop='10px';
