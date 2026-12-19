@@ -3,105 +3,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Хронология Сиры — Миссия Пророка ﷺ</title>
+<title>Сира Пророка ﷺ — Полная хронология</title>
 <style>
+:root{
+  --bg:#f2f3f5;--card:#ffffff;--text:#1c222b;--sub:#6d7885;--brd:#e1e3e6;
+  --accent:#2e8b57;--accent-bg:#dcfce7;--accent-txt:#15803d;
+  --red:#dc2626;--red-bg:#fee2e2;--red-txt:#b91c1c;
+  --amber:#d97706;--amber-bg:#fef3c7;--amber-txt:#b45309;
+  --blue:#2563eb;--blue-bg:#dbeafe;--blue-txt:#1d4ed8;
+  --nav-bg:rgba(255,255,255,.94);--input-bg:#ebedf0;--shadow:0 2px 10px rgba(0,0,0,.04)
+}
+body.dark{
+  --bg:#141414;--card:#222222;--text:#e1e3e6;--sub:#939699;--brd:#363738;
+  --accent:#3fb975;--accent-bg:rgba(63,185,117,.16);--accent-txt:#4ade80;
+  --red:#f87171;--red-bg:rgba(248,113,113,.16);--red-txt:#fca5a5;
+  --amber:#fbbf24;--amber-bg:rgba(251,191,36,.16);--amber-txt:#fcd34d;
+  --blue:#60a5fa;--blue-bg:rgba(96,165,250,.16);--blue-txt:#93c5fd;
+  --nav-bg:rgba(34,34,34,.94);--input-bg:#2c2d2e;--shadow:0 2px 10px rgba(0,0,0,.25)
+}
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:#f4f6f9;color:#1c222b;padding:calc(14px + env(safe-area-inset-top)) 14px calc(82px + env(safe-area-inset-bottom))}
-.pg{display:none;animation:fadeUp .3s ease forwards}
+body{background:var(--bg);color:var(--text);padding:calc(14px + env(safe-area-inset-top)) 14px calc(84px + env(safe-area-inset-bottom));transition:background .2s,color .2s}
+.pg{display:none;animation:fadeUp .28s ease forwards}
 .pg.act{display:block}
-.box{background:#fff;border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-h1{font-size:18px;line-height:1.3;margin-bottom:5px}
-.sub{font-size:13px;color:#657285;line-height:1.4}
-.sal{font-size:12px;color:#2e8b57;font-weight:700;margin-top:6px}
-.bt{font-size:13px;font-weight:600;margin-bottom:8px}
-.tr{display:flex;height:26px;border-radius:8px;overflow:hidden;font-size:11px;font-weight:600;color:#fff}
+.box{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow);border:1px solid var(--brd)}
+h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
+.sub{font-size:13px;color:var(--sub);line-height:1.45}
+.sal{font-size:12px;color:var(--accent);font-weight:700;margin-top:8px;display:inline-block;background:var(--accent-bg);padding:4px 10px;border-radius:8px}
+.bt{font-size:14px;font-weight:700;margin-bottom:8px}
+
+/* Поиск */
+.srch-wrap{position:relative;margin-bottom:10px}
+.srch{width:100%;background:var(--input-bg);border:1px solid transparent;border-radius:12px;padding:10px 36px 10px 14px;font-size:14px;color:var(--text);outline:none;transition:border-color .2s}
+.srch:focus{border-color:var(--accent);background:var(--card)}
+.srch-clr{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--sub);font-size:18px;cursor:pointer;display:none;padding:4px}
+
+/* Фильтры */
+.fl{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;scrollbar-width:none}
+.fl::-webkit-scrollbar{display:none}
+.fb,.cd,.nb,.btn,.q-opt{transition:transform .15s ease,background-color .2s ease}
+.fb:active,.cd:active,.nb:active,.btn:active,.q-opt:active{transform:scale(.97)}
+.fb{border:1px solid var(--brd);background:var(--card);color:var(--text);padding:7px 13px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.fb.act{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Таймлайн */
+.tl{position:relative;padding-left:20px}
+.tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--brd)}
+.cd{position:relative;background:var(--card);border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:var(--shadow);border:1px solid var(--brd);border-left:4px solid var(--accent);opacity:0;animation:fadeUp .32s ease forwards;cursor:pointer}
+.cd:before{content:"";position:absolute;left:-19px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--card);border:3px solid var(--accent)}
+.cd.b{border-left-color:var(--red)}.cd.b:before{border-color:var(--red)}
+.cd.p{border-left-color:var(--amber)}.cd.p:before{border-color:var(--amber)}
+.cd.d{border-left-color:var(--blue)}.cd.d:before{border-color:var(--blue)}
+.tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:8px}
+.yr{font-size:12px;font-weight:700;color:var(--sub)}
+.bg{font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:var(--accent-bg);color:var(--accent-txt)}
+.bg.b{background:var(--red-bg);color:var(--red-txt)}
+.bg.p{background:var(--amber-bg);color:var(--amber-txt)}
+.bg.d{background:var(--blue-bg);color:var(--blue-txt)}
+.tt{font-size:15px;font-weight:700;margin-bottom:4px;line-height:1.35}
+.ds{font-size:13px;color:var(--sub);line-height:1.45}
+.more-hint{font-size:11px;color:var(--accent);font-weight:600;margin-top:8px;display:flex;justify-content:space-between;align-items:center}
+
+/* График и статистика */
+.tr{display:flex;height:28px;border-radius:10px;overflow:hidden;font-size:11px;font-weight:700;color:#fff}
 .s1,.s2,.s3{transform-origin:left;animation:growBar .7s cubic-bezier(.22,1,.36,1) forwards;display:flex;align-items:center;justify-content:center}
-.s1{width:56.5%;background:#2e8b57}.s2{width:32.6%;background:#dc2626}.s3{width:10.9%;background:#2563eb}
-.lg{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;color:#657285}
+.s1{width:56.5%;background:var(--accent)}.s2{width:32.6%;background:var(--red)}.s3{width:10.9%;background:var(--blue)}
+.lg{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;color:var(--sub)}
 .lg span{display:flex;align-items:center;gap:5px}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.fl{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
-.fb,.cd,.nb,.btn{transition:transform .15s ease,background-color .2s ease}
-.fb:active,.cd:active,.nb:active,.btn:active{transform:scale(.96)}
-.fb{border:1px solid #e2e8f0;background:#fff;color:#1c222b;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer}
-.fb.act{background:#1c222b;color:#fff;border-color:#1c222b}
-.tl{position:relative;padding-left:20px}
-.tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:#cbd5e1}
-.cd{position:relative;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.03);border-left:4px solid #2e8b57;opacity:0;animation:fadeUp .35s ease forwards}
-.cd:before{content:"";position:absolute;left:-18px;top:16px;width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid #2e8b57}
-.cd.b{border-left-color:#dc2626}.cd.b:before{border-color:#dc2626}
-.cd.p{border-left-color:#d97706}.cd.p:before{border-color:#d97706}
-.cd.d{border-left-color:#2563eb}.cd.d:before{border-color:#2563eb}
-.tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;gap:8px}
-.yr{font-size:12px;font-weight:700;color:#657285}
-.bg{font-size:10px;font-weight:600;padding:2px 8px;border-radius:10px;background:#dcfce7;color:#15803d}
-.bg.b{background:#fee2e2;color:#b91c1c}.bg.p{background:#fef3c7;color:#b45309}.bg.d{background:#dbeafe;color:#1d4ed8}
-.tt{font-size:15px;font-weight:700;margin-bottom:4px}
-.ds{font-size:13px;color:#334155;line-height:1.45}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.st{background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
-.st-n{font-size:22px;font-weight:800;color:#2e8b57;margin-bottom:2px}
-.st-l{font-size:12px;color:#657285;line-height:1.3}
-.btn{width:100%;border:none;background:#2688eb;color:#fff;font-size:14px;font-weight:600;padding:12px;border-radius:12px;cursor:pointer;margin-top:8px}
-.nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-top:1px solid #e2e8f0;display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:99}
-.nb{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#657285;cursor:pointer;padding:4px 0}
-.nb.act{color:#2e8b57}
-.nb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.st{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow);border:1px solid var(--brd)}
+.st-n{font-size:22px;font-weight:800;color:var(--accent);margin-bottom:3px}
+.st-l{font-size:12px;color:var(--sub);line-height:1.35}
+
+/* Квиз */
+.q-prog{font-size:12px;font-weight:700;color:var(--accent);margin-bottom:6px}
+.q-txt{font-size:16px;font-weight:700;line-height:1.4;margin-bottom:14px}
+.q-opt{width:100%;text-align:left;background:var(--input-bg);border:1px solid var(--brd);color:var(--text);padding:12px 14px;border-radius:12px;font-size:14px;font-weight:500;margin-bottom:8px;cursor:pointer}
+.q-opt.ok{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-txt);font-weight:700}
+.q-opt.no{background:var(--red-bg);border-color:var(--red);color:var(--red-txt)}
+
+/* Модальное окно (Bottom Sheet) */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);z-index:200;display:none;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--card);width:100%;max-width:560px;max-height:85vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:slideUp .25s ease}
+.m-bar{width:40px;height:4px;background:var(--brd);border-radius:4px;margin:0 auto 14px}
+.m-src{margin-top:14px;padding:10px 12px;background:var(--input-bg);border-radius:10px;font-size:12px;color:var(--sub);line-height:1.4}
+.m-acts{display:flex;gap:8px;margin-top:14px}
+
+/* Кнопки и навигация */
+.btn{width:100%;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:12px;border-radius:12px;cursor:pointer}
+.btn.sec{background:var(--input-bg);color:var(--text)}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav-bg);backdrop-filter:blur(12px);border-top:1px solid var(--brd);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:99}
+.nb{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600;color:var(--sub);cursor:pointer;padding:4px 0}
+.nb.act{color:var(--accent)}
+.nb svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes growBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 </style>
 </head>
 <body>
+<!-- 1. ВКЛАДКА: ХРОНОЛОГИЯ -->
 <div class="pg act" id="p-tl">
   <div class="box">
-    <h1>Хронология пророческой миссии (23 года)</h1>
-    <p class="sub">Основные этапы жизни, мирного призыва и личных походов Пророка Мухаммада</p>
+    <h1>Сира Пророка Мухаммада ﷺ</h1>
+    <p class="sub">Полная хронология жизни и миссии: от Года Слона до Прощального хаджа (570–632 гг.)</p>
     <div class="sal">ﷺ мир ему и благословение Аллаха</div>
   </div>
-  <div class="fl">
-    <button class="fb act" onclick="go('all',this)">Все события</button>
-    <button class="fb" onclick="go('b',this)">Столкновения (9)</button>
-    <button class="fb" onclick="go('p',this)">Походы без боя</button>
-    <button class="fb" onclick="go('m',this)">Главные вехи</button>
+
+  <div class="srch-wrap">
+    <input type="text" class="srch" id="srch" placeholder="Поиск: Бадр, Хадиджа, Табук, договор..." oninput="onSearch(this.value)">
+    <button class="srch-clr" id="srch-clr" onclick="clearSearch()">×</button>
   </div>
+
+  <div class="fl">
+    <button class="fb act" onclick="go('all',this)">Все вехи</button>
+    <button class="fb" onclick="go('m',this)">Мекка и основы</button>
+    <button class="fb" onclick="go('b',this)">Сражения (9)</button>
+    <button class="fb" onclick="go('p',this)">Мир и походы без боя</button>
+    <button class="fb" onclick="go('fav',this)">★ Избранное</button>
+  </div>
+
   <div class="tl" id="tl"></div>
 </div>
 
+<!-- 2. ВКЛАДКА: СТАТИСТИКА -->
 <div class="pg" id="p-st">
   <div class="box">
     <h1>Структура миссии (610–632 гг.)</h1>
-    <p class="sub" style="margin-bottom:10px">Соотношение периодов пророчества по лунному календарю</p>
+    <p class="sub" style="margin-bottom:10px">Соотношение периодов пророчества по лунному календарю (23 года)</p>
     <div class="tr"><div class="s1">13 лет Мекка</div><div class="s2">7,5 л. походы</div><div class="s3">1,5 г.</div></div>
     <div class="lg">
-      <span><i class="dot" style="background:#2e8b57"></i>Мирный призыв (13 лет)</span>
-      <span><i class="dot" style="background:#dc2626"></i>Личные походы (7,5 лет)</span>
-      <span><i class="dot" style="background:#2563eb"></i>Год делегаций и хадж (1,5 года)</span>
+      <span><i class="dot" style="background:var(--accent)"></i>Мирный призыв в Мекке (13 лет)</span>
+      <span><i class="dot" style="background:var(--red)"></i>Период защиты и походов (7,5 лет)</span>
+      <span><i class="dot" style="background:var(--blue)"></i>Год делегаций и хадж (1,5 года)</span>
     </div>
   </div>
+
   <div class="grid">
-    <div class="st"><div class="st-n">23 года</div><div class="st-l">Общий срок пророческой миссии</div></div>
-    <div class="st"><div class="st-n" style="color:#2563eb">13 лет</div><div class="st-l">Исключительно мирный призыв в Мекке</div></div>
-    <div class="st"><div class="st-n" style="color:#dc2626">19</div><div class="st-l">Личных походов Пророка ﷺ</div></div>
-    <div class="st"><div class="st-n" style="color:#d97706">8–9</div><div class="st-l">Походов, дошедших до сражений</div></div>
+    <div class="st"><div class="st-n">63 года</div><div class="st-l">Общий срок земной жизни Пророка ﷺ (по лунному календарю)</div></div>
+    <div class="st"><div class="st-n" style="color:var(--blue)">13 лет</div><div class="st-l">Исключительно мирный призыв в Мекке без ответа силой</div></div>
+    <div class="st"><div class="st-n" style="color:var(--red)">19</div><div class="st-l">Личных походов (газават) согласно «Сахих» аль-Бухари</div></div>
+    <div class="st"><div class="st-n" style="color:var(--amber)">9</div><div class="st-l">Походов, в которых произошло реальное боевое столкновение</div></div>
   </div>
+
   <div class="box">
-    <div class="bt">Ключевая особенность</div>
-    <p class="ds">Большая часть личных выходов Пророка ﷺ (10 из 19) завершилась мирными договорами или отступлением противника без кровопролития, включая взятие Мекки и поход на Табук.</p>
+    <div class="bt">Исторический факт (по аль-Бухари и Ибн Хишаму)</div>
+    <p class="ds" style="margin-bottom:8px">В «Сахих» аль-Бухари (хадис № 4471) со слов Зейда ибн Аркама передаётся, что Посланник Аллаха ﷺ лично участвовал в 19 походах. В классической историографии (Ибн Исхак, Ибн Хишам) с учётом мирных выходов и договоров упоминается до 27 выступлений.</p>
+    <p class="ds">Большая часть выходов завершилась без кровопролития, включая Худайбийское перемирие, взятие Мекки и поход на Табук.</p>
   </div>
 </div>
 
+<!-- 3. ВКЛАДКА: ВИКТОРИНА (ДЛЯ ВОВЛЕЧЕНИЯ И РЕПОСТОВ) -->
+<div class="pg" id="p-qz">
+  <div class="box">
+    <h1>Проверка знаний по Сире</h1>
+    <p class="sub">10 вопросов по ключевым событиям жизни Пророка ﷺ. Проверьте себя и поделитесь результатом с друзьями.</p>
+  </div>
+  <div class="box" id="qz-box"></div>
+</div>
+
+<!-- 4. ВКЛАДКА: О ПРОЕКТЕ И ИСТОЧНИКИ -->
 <div class="pg" id="p-in">
   <div class="box">
-    <h1>О приложении</h1>
-    <p class="sub">Краткий интерактивный справочник по ключевым событиям жизни Пророка Мухаммада ﷺ.</p>
+    <h1>О справочнике</h1>
+    <p class="sub">Интерактивная энциклопедия жизнеописания Пророка Мухаммада ﷺ, созданная для удобного изучения достоверной истории.</p>
   </div>
+
   <div class="box">
-    <div class="bt">Как пользоваться</div>
-    <p class="ds" style="margin-bottom:10px">Используйте фильтры в разделе «Хронология», чтобы отделить мирные договоры от сражений и главных исторических вех.</p>
+    <div class="bt">Классические первоисточники</div>
+    <p class="ds" style="margin-bottom:6px">• <b>«Сира ан-Набавийя»</b> — имам Ибн Хишам (передача Ибн Исхака).</p>
+    <p class="ds" style="margin-bottom:6px">• <b>«Сахих» аль-Бухари</b> — Книга военных походов (Китаб аль-Магази).</p>
+    <p class="ds" style="margin-bottom:6px">• <b>«Зад аль-Маад»</b> — имам Ибн Каййим аль-Джаузия.</p>
+    <p class="ds">• <b>«Ар-Рахик аль-Махтум»</b> — шейх Сафи ар-Рахман аль-Мубаракфури.</p>
+  </div>
+
+  <div class="box">
+    <div class="bt">Поделиться приложением</div>
+    <p class="ds" style="margin-bottom:10px">Отправьте справочник друзьям или в беседу, чтобы больше людей изучали достоверную Сиру.</p>
     <button class="btn" onclick="shareApp()">Поделиться с друзьями в ВК</button>
   </div>
 </div>
 
+<!-- МОДАЛЬНОЕ ОКНО ПОДРОБНОСТЕЙ (BOTTOM SHEET) -->
+<div class="modal-bg" id="modal-bg" onclick="closeModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="m-bar"></div>
+    <div class="tp">
+      <span class="yr" id="m-yr"></span>
+      <span class="bg" id="m-bg"></span>
+    </div>
+    <div class="tt" id="m-tt" style="font-size:18px;margin:6px 0 10px"></div>
+    <div class="ds" id="m-full" style="color:var(--text);font-size:14px;line-height:1.55"></div>
+    <div class="m-src" id="m-src"></div>
+    <div class="m-acts">
+      <button class="btn sec" id="m-fav-btn" onclick="toggleFavCurrent()">★ В избранное</button>
+      <button class="btn" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<!-- НИЖНЯЯ НАВИГАЦИЯ -->
 <nav class="nav">
   <button class="nb act" onclick="tab('p-tl',this)">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -111,51 +214,316 @@ h1{font-size:18px;line-height:1.3;margin-bottom:5px}
     <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
     <span>Статистика</span>
   </button>
+  <button class="nb" onclick="tab('p-qz',this)">
+    <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>Викторина</span>
+  </button>
   <button class="nb" onclick="tab('p-in',this)">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-    <span>О проекте</span>
+    <span>Источники</span>
   </button>
 </nav>
 <script>
 const ev=[
-{y:"610–622 гг. (до хиджры)",t:"m",c:"",g:"Мекканский период (13 лет)",h:"Начало пророчества и мирный призыв",d:"Первые 13 лет мусульманам было запрещено отвечать силой на притеснения. Велся исключительно мирный призыв к единобожию."},
-{y:"622 г. (1-й год хиджры)",t:"m",c:"d",g:"Переселение",h:"Хиджра из Мекки в Медину",d:"Начало мединского периода (10 лет). Ниспослан аят (Коран, 22:39), разрешающий вооружённую защиту от агрессии."},
-{y:"Август 623 г. (2-й г. х.)",t:"p",c:"p",g:"Поход без боя",h:"Первый личный поход (аль-Абва)",d:"Первый выход Пророка, мир ему и благословение Аллаха, во главе отряда. Завершился мирным договором с племенем Бану Дамра."},
-{y:"Март 624 г. (2-й г. х.)",t:"b",c:"b",g:"Сражение № 1",h:"Великая битва при Бадре",d:"Первое крупное вооружённое столкновение между мусульманами (313 чел.) и войском мекканских язычников (около 1000 чел.)."},
-{y:"Апрель 624 г. (2-й г. х.)",t:"b",c:"b",g:"Столкновение № 2",h:"Поход против Бану Кайнука",d:"Осада укреплённого квартала в Медине после нарушения договора. Завершилась капитуляцией без штурма."},
-{y:"Март 625 г. (3-й г. х.)",t:"b",c:"b",g:"Сражение № 3",h:"Битва при Ухуде",d:"Тяжёлое сражение у горы Ухуд под Мединой против трёхтысячного войска курайшитов."},
-{y:"Август 625 г. (4-й г. х.)",t:"b",c:"b",g:"Столкновение № 4",h:"Поход против Бану ан-Надир",d:"Осада укреплений племени после попытки покушения на Пророка, мир ему и благословение Аллаха. Племя сдалось и покинуло Медину."},
-{y:"Весна 627 г. (5-й г. х.)",t:"b",c:"b",g:"Сражение № 5",h:"Битва у рва (Аль-Ахзаб)",d:"Оборона Медины от десятитысячной коалиции племён с помощью вырытого рва. Завершилась отступлением союзников."},
-{y:"Весна 627 г. (5-й г. х.)",t:"b",c:"b",g:"Столкновение № 6",h:"Поход против Бану Курайза",d:"Осада крепости племени, нарушившего союзный договор и ударившего в тыл мусульманам во время Битвы у рва."},
-{y:"Январь 628 г. (6-й г. х.)",t:"b",c:"b",g:"Сражение № 7",h:"Поход против Бану аль-Мусталик",d:"Упреждающий поход к источнику аль-Мурайси против племени, готовившего нападение на Медину."},
-{y:"Март 628 г. (6-й г. х.)",t:"p",c:"p",g:"Поход без боя",h:"Худайбийский мирный договор",d:"Паломнический выход к Мекке, завершившийся подписанием перемирия на 10 лет без единого столкновения."},
-{y:"Май 628 г. (7-й г. х.)",t:"b",c:"b",g:"Сражение № 8",h:"Поход на Хайбар",d:"Штурм и взятие укреплённого оазиса Хайбар к северу от Медины."},
-{y:"Январь 630 г. (8-й г. х.)",t:"p",c:"p",g:"Почти без боя",h:"Взятие Мекки (Фатх Мекка)",d:"Десятитысячное войско мусульман вошло в Мекку практически без сопротивления. Кааба была очищена от 360 идолов."},
-{y:"Февраль 630 г. (8-й г. х.)",t:"b",c:"b",g:"Сражение № 9",h:"Битва при Хунайне и осада Таифа",d:"Крупное сражение в долине Хунайн и последующая осада города Таиф (в хрониках часто считаются 8-м и 9-м столкновениями)."},
-{y:"Октябрь 630 г. (9-й г. х.)",t:"p",c:"p",g:"Последний поход",h:"Поход на Табук",d:"Самый дальний и последний поход с личным участием Пророка, мир ему и благословение Аллаха, к границам Византии. Завершился без боя."},
-{y:"631–632 гг. (9–11 гг. х.)",t:"m",c:"d",g:"Завершение миссии",h:"Год делегаций и Прощальный хадж",d:"Массовое принятие ислама племенами Аравии, хадж Абу Бакра (9 г. х.), Прощальный хадж Пророка (10 г. х.) и его кончина в 632 году."}
+{id:1,y:"570 г. (Год Слона)",t:"m",c:"",g:"Рождение и детство",
+h:"Рождение Пророка Мухаммада ﷺ",
+d:"Родился в Мекке в племени курайш (род Бану Хашим) в понедельник, 12 числа месяца Раби аль-авваль в Год Слона.",
+f:"Его отец Абдуллах скончался ещё до его рождения, а мать Амина умерла, когда ему было 6 лет. Воспитанием мальчика занялся дед Абд аль-Мутталиб, а после его смерти — дядя Абу Талиб. В юности Мухаммад ﷺ пас овец, участвовал в союзе чести (Хильф аль-Фудуль) и заслужил среди мекканцев прозвище «ас-Садик аль-Амин» (Правдивый, Достойный доверия).",
+s:"Ибн Хишам, «Сира ан-Набавийя», т. 1; Сахих Муслим, № 1162."},
+
+{id:2,y:"595–605 гг. (до пророчества)",t:"m",c:"",g:"Семья и авторитет",
+h:"Брак с Хадиджей и установка Чёрного камня",
+d:"В 25 лет женился на благородной Хадидже бинт Хувайлид (да будет доволен ею Аллах). В 35 лет предотвратил войну между племенами при перестройке Каабы.",
+f:"Хадиджа стала первой женщиной, уверовавшей в его миссию, и главной опорой в трудные годы. В 605 году, когда курайшиты перестраивали Каабу и поспорили, кому выпадет честь вернуть Чёрный камень (аль-Хаджар аль-Асвад) на место, Мухаммад ﷺ положил камень на свой плащ и предложил вождям всех племён взяться за его края, после чего сам установил святыню в стену.",
+s:"Ибн Хишам, т. 1; Сахих аль-Бухари, № 3820."},
+
+{id:3,y:"610 г. (Рамадан)",t:"m",c:"",g:"Начало миссии",
+h:"Первое откровение в пещере Хира",
+d:"В возрасте 40 лет во время уединения на горе Джабаль ан-Нур к нему явился ангел Джибриль с первыми аятами суры «аль-Аляк» («Читай!»).",
+f:"Это событие положило начало 23-летней пророческой миссии. Первые 3 года призыв вёлся тайно среди самых близких людей (первыми уверовали Хадиджа, Абу Бакр, Али ибн Абу Талиб и Зейд ибн Хариса). Затем Аллах повелел перейти к открытому призыву в Мекке. Все 13 мекканских лет мусульманам было запрещено отвечать силой на гонения.",
+s:"Сахих аль-Бухари, № 3; Коран, 96:1–5."},
+
+{id:4,y:"615–619 гг. (5–10 гг. пророчества)",t:"m",c:"",g:"Испытания в Мекке",
+h:"Переселение в Эфиопию и бойкот в ущелье",
+d:"Из-за жестоких пыток часть сподвижников переселилась к справедливому христианскому царю Наджаши (Негусу) в Эфиопию. В Мекке род Бану Хашим подвергся трёхлетней блокаде.",
+f:"Курайшиты подписали свиток о полном разрыве торговых и брачных связей с родом Пророка ﷺ, заперев их в ущелье Абу Талиба (616–619 гг.). Мусульмане страдали от голода, пока свиток не был съеден червями, за исключением имени Аллаха. Вскоре после снятия блокады в 10-й год пророчества («Год скорби» — Ам аль-хузн) скончались дядя Абу Талиб и верная супруга Хадиджа.",
+s:"Ибн Хишам, т. 1; Сахих аль-Бухари, № 3884."},
+
+{id:5,y:"619–621 гг. (10–12 гг. пророчества)",t:"m",c:"d",g:"Важнейшие вехи",
+h:"Таиф, аль-Исра ва-ль-Мирадж и присяги при Акабе",
+d:"Выход в Таиф, Ночное перенесение в Иерусалим и вознесение на небеса (установление 5-кратного намаза), а также тайные присяги жителей Ясриба (Медины).",
+f:"После отказа жителей Таифа Аллах утешил Своего Посланника ﷺ чудом аль-Исра ва-ль-Мирадж, где была предписана пятикратная молитва. В сезоны хаджа 11-го и 12-го годов пророчества жители Ясриба приняли ислам и принесли первую и вторую присяги при Акабе, пообещав защитить Пророка ﷺ и его общину.",
+s:"Сахих аль-Бухари, № 3887, 3892; Ибн Хишам, т. 2."},
+
+{id:6,y:"Сентябрь 622 г. (1-й год хиджры)",t:"m",c:"d",g:"Переселение",
+h:"Великая Хиджра из Мекки в Медину",
+d:"Переселение Пророка ﷺ и Абу Бакра из Мекки в Медину. Точка отсчёта исламского летоисчисления и начало строительства первого мусульманского общества.",
+f:"Избежав покушения, Пророк ﷺ и Абу Бакр три дня скрывались в пещере Саур, после чего благополучно достигли Ясриба, переименованного в Мадинат ан-Наби (Город Пророка). Здесь была построена Мечеть Пророка, заключено братство между мухаджирами и ансарами и принята Мединская конституция. В этом же году был ниспослан аят (Коран, 22:39), разрешающий самооборону.",
+s:"Сахих аль-Бухари, № 3905; Ибн Хишам, т. 2."},
+
+{id:7,y:"Сафар 2 г. х. (август 623 г.)",t:"p",c:"p",g:"Поход без боя",
+h:"Первый личный поход (аль-Абва / Ваддан)",
+d:"Первый выход Пророка ﷺ во главе отряда для обеспечения безопасности границ Медины. Завершился мирным союзом с племенем Бану Дамра без единого выстрела.",
+f:"Целью первых мирных патрулей и походов (аль-Абва, Буват, аль-Ушайра) было показать курайшитам, что мусульмане способны контролировать торговые пути из Сирии в Мекку, а также заключить договоры о ненападении с соседними племенами.",
+s:"Ибн Хишам, т. 2; ар-Рахик аль-Махтум."},
+
+{id:8,y:"Рамадан 2 г. х. (март 624 г.)",t:"b",c:"b",g:"Сражение № 1",
+h:"Великая битва при Бадре (Яум аль-Фуркан)",
+d:"Первое крупное сражение: 313 сподвижников против 1000 хорошо вооружённых мекканцев. Решающая победа мусульман.",
+f:"Мусульмане вышли перехватить караван Абу Суфьяна, но столкнулись с основной армией курайшитов во главе с Абу Джахлем. Несмотря на трёхкратное численное превосходство противника, Аллах поддержал верующих ангелами. Мекканцы потеряли 70 человек убитыми и 70 пленными, потеряв прежнее влияние в Аравии.",
+s:"Сахих аль-Бухари, № 3951; Коран, сура 8 «аль-Анфаль»."},
+
+{id:9,y:"Шавваль 2 г. х. (апрель 624 г.)",t:"b",c:"b",g:"Столкновение № 2",
+h:"Поход против Бану Кайнука",
+d:"15-дневная осада укреплённого квартала племени в Медине после того, как они первыми нарушили Мединский договор и убили мусульманина.",
+f:"После поражения курайшитов при Бадре племя Бану Кайнука открыто разорвало договор о взаимопомощи. После осады они сдались без штурма и по условиям капитуляции покинули Медину в полном составе со своим имуществом, направившись в сторону Сирии.",
+s:"Ибн Хишам, т. 2; Сахих Муслим, № 1766."},
+
+{id:10,y:"Шавваль 3 г. х. (март 625 г.)",t:"b",c:"b",g:"Сражение № 3",
+h:"Битва при горе Ухуд",
+d:"Тяжёлое сражение под Мединой против 3000 мекканцев. Из-за нарушения приказа лучниками исход боя обернулся тяжёлыми потерями.",
+f:"В начале битвы мусульмане одерживали верх, но отряд лучников покинул стратегический холм Айнейн, решив, что бой окончен. Конница Халида ибн аль-Валида ударила с тыла. В бою пали 70 сподвижников, включая дядю Пророка Хамзу ибн Абд аль-Мутталиба, а сам Пророк ﷺ получил ранение, но удержал войско от разгрома.",
+s:"Сахих аль-Бухари, № 4043; Коран, 3:121–179."},
+
+{id:11,y:"Раби аль-авваль 4 г. х. (август 625 г.)",t:"b",c:"b",g:"Столкновение № 4",
+h:"Поход против Бану ан-Надир",
+d:"Осада укреплений племени после раскрытия заговора с целью покушения на жизнь Пророка ﷺ.",
+f:"Когда Пророк ﷺ прибыл к Бану ан-Надир для урегулирования вопроса о выплате дии (виры), заговорщики попытались сбросить на него сверху тяжёлый жёрнов. Получив откровение от Аллаха, Пророк ﷺ покинул их квартал и предъявил ультиматум. После непродолжительной осады они сдались и выселились в Хайбар и Сирию.",
+s:"Сахих аль-Бухари, № 4028; Коран, сура 59 «аль-Хашр»."},
+{id:12,y:"Шаабан 5 г. х. (январь 627 г.)",t:"b",c:"b",g:"Сражение № 5",
+h:"Поход против Бану аль-Мусталик (аль-Мурайси)",
+d:"Упреждающий поход к источнику аль-Мурайси против племени, собиравшего ополчение для нападения на Медину.",
+f:"Столкновение завершилось быстрой победой мусульман. На обратном пути из этого похода лицемеры во главе с Абдуллахом ибн Убайем распространили клевету против матери правоверных Аиши (история аль-Ифк), после чего были ниспосланы аяты суры «ан-Нур», подтвердившие её полную невиновность.",
+s:"Сахих аль-Бухари, № 4141; Коран, 24:11–20."},
+
+{id:13,y:"Шавваль 5 г. х. (весна 627 г.)",t:"b",c:"b",g:"Сражение № 6",
+h:"Битва у рва (аль-Хандак / аль-Ахзаб)",
+d:"Оборона Медины от 10-тысячной коалиции племён с помощью вырытого рва по совету Сальмана аль-Фариси.",
+f:"Союзные войска курайшитов и племени Гатафан почти месяц держали Медину в осаде, не решаясь преодолеть ров. После сильного урагана и раздора в рядах осаждавших коалиция отступила. Пророк ﷺ сказал: «Теперь мы будем наступать на них, а не они на нас».",
+s:"Сахих аль-Бухари, № 4109; Коран, сура 33 «аль-Ахзаб»."},
+
+{id:14,y:"Зу-ль-када 5 г. х. (весна 627 г.)",t:"b",c:"b",g:"Столкновение № 7",
+h:"Поход против Бану Курайза",
+d:"25-дневная осада крепости племени, которое в самый критический момент Битвы у рва расторгло союзный договор и ударило в тыл мусульманам.",
+f:"После отступления коалиции Пророк ﷺ по велению Джибриля двинулся к крепости Бану Курайза. После капитуляции приговор вынес их бывший союзник — вождь ауситов Саад ибн Муаз, применивший к ним норму их собственного Писания (Торы) о военной измене.",
+s:"Сахих аль-Бухари, № 4121; Ибн Хишам, т. 3."},
+
+{id:15,y:"Зу-ль-када 6 г. х. (март 628 г.)",t:"p",c:"p",g:"Мирный договор",
+h:"Худайбийское перемирие",
+d:"Выход 1400 сподвижников в одеяниях паломников к Мекке завершился подписанием мирного договора на 10 лет без единого боя.",
+f:"Коран назвал этот договор «Явной победой» (Фатх мубин). Перемирие сняло военную напряжённость и позволило мусульманам свободно проповедовать ислам по всей Аравии: за последующие 2 года ислам приняли больше людей, чем за все предыдущие 19 лет.",
+s:"Сахих аль-Бухари, № 2731; Коран, сура 48 «аль-Фатх»."},
+
+{id:16,y:"Мухаррам 7 г. х. (май 628 г.)",t:"b",c:"b",g:"Сражение № 8",
+h:"Поход на оазис Хайбар",
+d:"Взятие укреплённых крепостей Хайбара — главного центра подстрекательства племён против Медины.",
+f:"После заключения мира с Меккой Пророк ﷺ устранил угрозу с севера. За несколько недель мусульмане взяли крепости Наим, ас-Сааб и аль-Камус (где проявил героизм Али ибн Абу Талиб), после чего местные земледельцы попросили оставить их на земле в обмен на половину урожая.",
+s:"Сахих аль-Бухари, № 4210; Сахих Муслим, № 1807."},
+
+{id:17,y:"6–7 гг. х. (628 г.)",t:"p",c:"d",g:"Мировая дипломатия",
+h:"Послания правителям мира и восполненная умра",
+d:"Пророк ﷺ направил послов с призывом к исламу византийскому императору Ираклию, персидскому Хосрову, правителю Египта Мукаукису и царю Эфиопии.",
+f:"В зу-ль-каде 7 года хиджры Пророк ﷺ и 2000 сподвижников согласно условиям Худайбийского мира беспрепятственно вошли в Мекку и совершили малое паломничество (Умрат аль-Када).",
+s:"Сахих аль-Бухари, № 7, 4251; Ибн Хишам, т. 3."},
+
+{id:18,y:"Джумада аль-уля 8 г. х. (сентябрь 629 г.)",t:"m",c:"",g:"Экспедиция (сарийя)",
+h:"Битва при Муте на границе Шама",
+d:"3-тысячный отряд мусульман столкнулся с огромной армией Византии и её арабских союзников.",
+f:"В этом сражении героически пали три назначенных командующих: Зейд ибн Хариса, Джафар ибн Абу Талиб и Абдуллах ибн Раваха. Знамя принял Халид ибн аль-Валид, прозванный Пророком ﷺ «Мечом Аллаха», и сумел без потерь вывести войско из окружения.",
+s:"Сахих аль-Бухари, № 4262; Ибн Хишам, т. 4."},
+
+{id:19,y:"Рамадан 8 г. х. (январь 630 г.)",t:"p",c:"p",g:"Почти без боя",
+h:"Великое открытие Мекки (Фатх Мекка)",
+d:"После нарушения перемирия курайшитами 10-тысячная армия мусульман вошла в Мекку практически без сопротивления.",
+f:"Пророк ﷺ объявил всеобщую амнистию жителям Мекки словами: «Идите, вы свободны!». Кааба была очищена от 360 идолов, а с её крыши Биляль ибн Рабах впервые провозгласил азан в священном городе.",
+s:"Сахих аль-Бухари, № 4280; Ибн Хишам, т. 4."},
+
+{id:20,y:"Шавваль 8 г. х. (февраль 630 г.)",t:"b",c:"b",g:"Сражение № 9",
+h:"Битва при Хунайне и осада Таифа",
+d:"Последнее крупное сражение с враждебными племенами Хавазин и Сакиф, завершившееся полной победой.",
+f:"В узкой долине Хунайн 12-тысячное войско мусульман попало в засаду, но после призыва Пророка ﷺ сподвижники сплотились и разбили противника. Последующая осада укреплённого города Таиф стала последним боевым столкновением; вскоре жители Таифа сами прибыли в Медину и приняли ислам.",
+s:"Сахих аль-Бухари, № 4314; Коран, 9:25–26."},
+
+{id:21,y:"Раджаб 9 г. х. (октябрь 630 г.)",t:"p",c:"p",g:"Последний поход",
+h:"Поход на Табук (поход трудности)",
+d:"Самый дальний и последний личный поход Пророка ﷺ (30 000 воинов) к границам Византии. Завершился без боя.",
+f:"Поход проходил в разгар сильной жары и засухи. Узнав о приближении мусульманской армии, византийские войска отступили вглубь своих территорий, а приграничные правители (Айла, Джарба, Азрух) заключили с Пророком ﷺ мирные договоры.",
+s:"Сахих аль-Бухари, № 4416; Коран, сура 9 «ат-Тауба»."},
+
+{id:22,y:"9–11 гг. х. (631–632 гг.)",t:"m",c:"d",g:"Завершение миссии",
+h:"Год делегаций, Прощальный хадж и кончина Пророка ﷺ",
+d:"Массовое принятие ислама племенами Аравии, Прощальный хадж (10 г. х.) и возвращение Посланника Аллаха ﷺ к Господу в Раби аль-авваль 11 г. х.",
+f:"Во время Прощального хаджа на горе Арафат Пророк ﷺ произнёс знаменитую проповедь о равенстве людей, неприкосновенности жизни и имущества, после чего был ниспослан аят о завершении религии (Коран, 5:3). Посланник Аллаха ﷺ скончался в Медине в понедельник, 12 Раби аль-авваль 11 г. х. (июнь 632 г.) в возрасте 63 лунных лет.",
+s:"Сахих аль-Бухари, № 4406, 4454; Ибн Хишам, т. 4."}
 ];
+const qzData=[
+{q:"Сколько лет длился мирный призыв в Мекке до переселения в Медину?",o:["10 лет","13 лет","15 лет","23 года"],a:1},
+{q:"В каком году от хиджры произошла Великая битва при Бадре?",o:["1-й год хиджры","2-й год хиджры","3-й год хиджры","5-й год хиджры"],a:1},
+{q:"Кто из сподвижников предложил вырыть ров вокруг Медины в 5-м году хиджры?",o:["Халид ибн аль-Валид","Сальман аль-Фариси","Абу Убайда ибн аль-Джаррах","Саад ибн Муаз"],a:1},
+{q:"Как Коран назвал Худайбийский мирный договор, заключённый без единого боя?",o:["Днём Различения","Явной победой (Фатх мубин)","Годом Делегаций","Днём Собрания"],a:1},
+{q:"Сколько личных походов (газават) Пророка ﷺ упоминается в «Сахих» аль-Бухари?",o:["9 походов","19 походов","27 походов","40 походов"],a:1},
+{q:"Какой поход стал самым дальним и последним с личным участием Пророка ﷺ?",o:["Поход на Хайбар","Взятие Мекки","Поход на Табук","Битва при Хунайне"],a:2},
+{q:"В каком году произошло великое открытие Мекки (Фатх Мекка)?",o:["В 6-м году хиджры","В 7-м году хиджры","В 8-м году хиджры","В 10-м году хиджры"],a:2},
+{q:"Кому из правителей Пророк ﷺ отправил послание с призывом к исламу после Худайбии?",o:["Императору Византии Ираклию","Чингисхану","Саладину","Халифу аль-Мансуру"],a:0},
+{q:"Сколько дней Пророк ﷺ и Абу Бакр провели в пещере Саур во время Хиджры?",o:["1 день","3 дня","7 дней","10 дней"],a:1},
+{q:"В каком возрасте по лунному календарю скончался Пророк Мухаммад ﷺ?",o:["60 лет","63 года","65 лет","70 лет"],a:1}
+];
+
+let curFilter='all', searchQuery='', curEventId=null;
+let favs=[];
+try{favs=JSON.parse(localStorage.getItem('sira_favs')||'[]');if(!Array.isArray(favs))favs=[];}catch(e){favs=[];}
+let qIdx=0, qScore=0, qAnswered=false;
+
 function el(tag,cls,txt){
 const x=document.createElement(tag);
 if(cls)x.className=cls;
 if(txt)x.textContent=txt;
 return x;
 }
+
 function go(f,b){
-if(b){document.querySelectorAll('.fb').forEach(x=>x.classList.remove('act'));b.classList.add('act');}
-const box=document.getElementById('tl');box.innerHTML='';
-ev.filter(e=>f==='all'||e.t===f).forEach((e,i)=>{
+curFilter=f;
+if(b){
+document.querySelectorAll('.fb').forEach(x=>x.classList.remove('act'));
+b.classList.add('act');
+}
+renderTimeline();
+}
+
+function onSearch(val){
+searchQuery=val.trim().toLowerCase();
+document.getElementById('srch-clr').style.display=searchQuery?'block':'none';
+renderTimeline();
+}
+
+function clearSearch(){
+document.getElementById('srch').value='';
+onSearch('');
+}
+
+function renderTimeline(){
+const box=document.getElementById('tl');
+box.innerHTML='';
+const filtered=ev.filter(e=>{
+const matchTab=curFilter==='all' || (curFilter==='fav' ? favs.includes(e.id) : e.t===curFilter);
+const matchText=!searchQuery || (e.y+' '+e.h+' '+e.d+' '+e.f+' '+e.g).toLowerCase().includes(searchQuery);
+return matchTab && matchText;
+});
+
+if(!filtered.length){
+const empty=el('div','box',curFilter==='fav'?'В избранном пока пусто. Нажмите на любую карточку события, чтобы сохранить её.':'По вашему запросу событий не найдено.');
+empty.style.textAlign='center';
+empty.style.color='var(--sub)';
+box.appendChild(empty);
+return;
+}
+
+filtered.forEach((e,i)=>{
 const d=el('div',('cd '+e.c).trim());
-d.style.animationDelay=(i*0.04)+'s';
+d.style.animationDelay=(Math.min(i,10)*0.035)+'s';
+d.onclick=()=>openModal(e.id);
+
 const tp=el('div','tp');
 tp.appendChild(el('span','yr',e.y));
 tp.appendChild(el('span',('bg '+e.c).trim(),e.g));
 d.appendChild(tp);
+
 d.appendChild(el('div','tt',e.h));
 d.appendChild(el('div','ds',e.d));
+
+const hint=el('div','more-hint');
+hint.appendChild(el('span','','Подробнее и источник →'));
+if(favs.includes(e.id)) hint.appendChild(el('span','','★ В избранном'));
+d.appendChild(hint);
+
 box.appendChild(d);
 });
 }
+
+function openModal(id){
+const e=ev.find(x=>x.id===id);
+if(!e)return;
+curEventId=id;
+document.getElementById('m-yr').textContent=e.y;
+const bg=document.getElementById('m-bg');
+bg.className=('bg '+e.c).trim();
+bg.textContent=e.g;
+document.getElementById('m-tt').textContent=e.h;
+document.getElementById('m-full').textContent=e.f;
+document.getElementById('m-src').textContent='Первоисточник: '+e.s;
+updateFavBtn();
+document.getElementById('modal-bg').classList.add('open');
+}
+
+function closeModal(evObj){
+if(!evObj || evObj.target.id==='modal-bg'){
+document.getElementById('modal-bg').classList.remove('open');
+}
+}
+
+function toggleFavCurrent(){
+if(!curEventId)return;
+const idx=favs.indexOf(curEventId);
+if(idx>-1) favs.splice(idx,1);
+else favs.push(curEventId);
+try{localStorage.setItem('sira_favs',JSON.stringify(favs));}catch(e){}
+updateFavBtn();
+renderTimeline();
+}
+
+function updateFavBtn(){
+const btn=document.getElementById('m-fav-btn');
+const isFav=favs.includes(curEventId);
+btn.textContent=isFav?'★ Убрать из избранного':'☆ В избранное';
+}
+function renderQuiz(){
+const box=document.getElementById('qz-box');
+box.innerHTML='';
+if(qIdx>=qzData.length){
+box.appendChild(el('div','q-prog','Тест завершён!'));
+box.appendChild(el('div','q-txt','Ваш результат: '+qScore+' из '+qzData.length));
+const desc=qScore>=8?'Отличное знание достоверной Сиры Пророка ﷺ!':(qScore>=5?'Хороший результат! Загляните в хронологию, чтобы освежить детали.':'Рекомендуем пройтись по карточкам хронологии и попробовать снова.');
+const p=el('p','ds',desc);
+p.style.marginBottom='14px';
+box.appendChild(p);
+
+const sh=el('button','btn','Поделиться результатом в ВК');
+sh.style.marginBottom='8px';
+sh.onclick=()=>shareApp('Я прошёл тест по Сире Пророка ﷺ на '+qScore+' из '+qzData.length+'! Проверь свои знания:');
+box.appendChild(sh);
+
+const rst=el('button','btn sec','Пройти заново');
+rst.onclick=()=>{qIdx=0;qScore=0;qAnswered=false;renderQuiz();};
+box.appendChild(rst);
+return;
+}
+
+const item=qzData[qIdx];
+box.appendChild(el('div','q-prog','Вопрос '+(qIdx+1)+' из '+qzData.length));
+box.appendChild(el('div','q-txt',item.q));
+
+item.o.forEach((optTxt,idx)=>{
+const btn=el('button','q-opt',optTxt);
+btn.onclick=()=>{
+if(qAnswered)return;
+qAnswered=true;
+const allBtns=box.querySelectorAll('.q-opt');
+if(idx===item.a){
+btn.classList.add('ok');
+qScore++;
+}else{
+btn.classList.add('no');
+allBtns[item.a].classList.add('ok');
+}
+const next=el('button','btn',qIdx+1<qzData.length?'Следующий вопрос →':'Показать результат');
+next.style.marginTop='10px';
+next.onclick=()=>{qIdx++;qAnswered=false;renderQuiz();};
+box.appendChild(next);
+};
+box.appendChild(btn);
+});
+}
+
 function tab(id,b){
 document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));
 document.querySelectorAll('.nb').forEach(n=>n.classList.remove('act'));
@@ -163,14 +531,34 @@ document.getElementById(id).classList.add('act');
 b.classList.add('act');
 window.scrollTo({top:0,behavior:'smooth'});
 }
-function shareApp(){
-if(window.vkBridge){window.vkBridge.send('VKWebAppShare');}
+
+function shareApp(customText){
+if(window.vkBridge && window.vkBridge.isWebView()){
+window.vkBridge.send('VKWebAppShare',{link:window.location.href});
+}else if(navigator.clipboard){
+navigator.clipboard.writeText((customText?customText+' ':'')+window.location.href);
+alert('Ссылка скопирована! Вы можете отправить её друзьям.');
 }
-go('all');
+}
+
+renderTimeline();
+renderQuiz();
+
 (function(){
 var s=document.createElement('script');
-s.src=['https:/','unpkg.com','@vkontakte','vk-bridge','dist','browser.min.js'].join('/');
-s.onload=function(){if(window.vkBridge){window.vkBridge.send('VKWebAppInit');}};
+s.src='https://unpkg.com';
+s.onload=function(){
+if(window.vkBridge){
+window.vkBridge.send('VKWebAppInit');
+window.vkBridge.subscribe(function(e){
+if(e.detail && e.detail.type==='VKWebAppUpdateConfig'){
+var sch=e.detail.data.scheme;
+if(sch==='space_gray'||sch==='vkcom_dark') document.body.classList.add('dark');
+else document.body.classList.remove('dark');
+}
+});
+}
+};
 document.body.appendChild(s);
 })();
 </script>
