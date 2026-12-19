@@ -307,6 +307,52 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
 @keyframes csSandBlowFast{0%{transform:translate(0,0)}100%{transform:translate(220px,-18px)}}
 @keyframes csTwinkle{0%{opacity:.45}100%{opacity:.95}}
 @keyframes csRaysSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+/* ОФОРМЛЕНИЕ ОКОН В СТИЛЕ ОАЗИСА, ПУСТЫНИ, ПАЛЬМ И КОЛОДЦА */
+:root{
+  --bg:#f4efe6;--card:#fffdf9;--brd:#e6dccb;--input-bg:#efe8dc;
+  --oasis-sky:linear-gradient(180deg, rgba(251,191,36,.18) 0%, rgba(16,185,129,.08) 55%, transparent 100%);
+  --sand-tint:linear-gradient(135deg, #fffdf8 0%, #fbf4e4 100%);
+}
+body.dark{
+  --bg:#121513;--card:#1b201d;--brd:#2e3630;--input-bg:#242b27;
+  --oasis-sky:linear-gradient(180deg, rgba(217,119,6,.16) 0%, rgba(16,185,129,.09) 55%, transparent 100%);
+  --sand-tint:linear-gradient(135deg, #1d231f 0%, #231f18 100%);
+}
+
+/* Верхняя панорама пустыни и оазиса на фоне вкладок */
+.pg{position:relative}
+.pg:before{
+  content:"";position:fixed;top:0;left:0;right:0;height:210px;pointer-events:none;z-index:-1;
+  background:var(--oasis-sky);
+}
+
+/* Шапка вкладки с панорамой оазиса, пальмами, водоёмом и колодцем */
+.box.hero-oasis{
+  position:relative;overflow:hidden;padding-bottom:68px;
+  background:var(--sand-tint);
+  border:1px solid rgba(217,119,6,.32);
+}
+.oasis-art{
+  position:absolute;left:0;right:0;bottom:-1px;height:62px;width:100%;pointer-events:none;
+}
+
+/* Тёплый песчано-изумрудный акцент на карточках хронологии */
+.cd{
+  background:var(--card);
+  background-image:radial-gradient(circle at 100% 100%, rgba(245,158,11,.07) 0%, rgba(16,185,129,.05) 38%, transparent 65%);
+}
+
+/* Декор оазиса в нижней части модального окна подробностей */
+.modal{
+  position:relative;overflow-x:hidden;
+  background:var(--sand-tint);
+  border-top:2px solid rgba(245,158,11,.45);
+}
+.modal-oasis-footer{
+  margin-top:16px;height:44px;border-radius:12px;overflow:hidden;position:relative;
+  background:linear-gradient(180deg, rgba(251,191,36,.15), rgba(14,165,233,.18));
+  border:1px solid rgba(217,119,6,.22);
+}
 </style>
 </head>
 <body>
@@ -411,7 +457,7 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
   
 <!-- 1. ВКЛАДКА: ХРОНОЛОГИЯ -->
 <div class="pg act" id="p-tl">
-  <div class="box">
+  <div class="box hero-oasis">
     <h1>Сира Пророка Мухаммада ﷺ</h1>
     <p class="sub">Полная хронология жизни и миссии: от Года Слона до Прощального хаджа (570–632 гг.)</p>
     <div class="sal">ﷺ мир ему и благословение Аллаха</div>
@@ -419,6 +465,42 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
       <div class="prog-top"><span>Прогресс изучения Сиры</span><span id="prog-txt">0 из 22 вех</span></div>
       <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
     </div>
+    <svg class="oasis-art" viewBox="0 0 600 90" preserveAspectRatio="none">
+      <path d="M0,46 Q110,16 240,44 T480,36 T600,48 L600,90 L0,90 Z" fill="#f59e0b" opacity="0.22"/>
+      <path d="M0,58 Q160,34 310,56 T600,46 L600,90 L0,90 Z" fill="#d97706" opacity="0.28"/>
+      <ellipse cx="430" cy="74" rx="115" ry="15" fill="#0ea5e9" opacity="0.32"/>
+      <ellipse cx="430" cy="75" rx="85" ry="9" fill="#38bdf8" opacity="0.38"/>
+      <path d="M375,74 Q410,71 445,74 T495,73" stroke="#e0f2fe" stroke-width="1.5" fill="none" opacity="0.65"/>
+      <path d="M0,72 Q140,58 290,74 Q340,80 365,86 L0,86 Z" fill="#fbbf24" opacity="0.35"/>
+      <path d="M495,84 Q545,68 600,72 L600,90 L0,90 L0,84 Z" fill="#f59e0b" opacity="0.32"/>
+      <g transform="translate(265,36)">
+        <rect x="6" y="10" width="3" height="24" rx="1" fill="#78350f" opacity="0.65"/>
+        <rect x="33" y="10" width="3" height="24" rx="1" fill="#78350f" opacity="0.65"/>
+        <path d="M4,12 Q21,2 38,12" stroke="#92400e" stroke-width="3" fill="none" opacity="0.7"/>
+        <line x1="21" y1="7" x2="21" y2="21" stroke="#78350f" stroke-width="1.2" opacity="0.65"/>
+        <path d="M18,21 L24,21 L23,26 L19,26 Z" fill="#b45309" opacity="0.75"/>
+        <rect x="3" y="31" width="36" height="14" rx="3" fill="#b45309" opacity="0.62"/>
+        <line x1="3" y1="36" x2="39" y2="36" stroke="#fef3c7" stroke-width="1" opacity="0.45"/>
+        <line x1="3" y1="41" x2="39" y2="41" stroke="#fef3c7" stroke-width="1" opacity="0.45"/>
+      </g>
+      <g fill="#15803d" opacity="0.52">
+        <path d="M56,74 Q60,44 65,20 L69,20 Q64,44 61,74 Z" fill="#78350f"/>
+        <path d="M67,21 Q44,12 30,25 Q48,19 67,23 Z"/>
+        <path d="M67,21 Q90,11 104,24 Q86,19 67,23 Z"/>
+        <path d="M67,21 Q52,4 37,10 Q54,12 67,22 Z"/>
+        <path d="M67,21 Q82,4 97,10 Q80,12 67,22 Z"/>
+        <path d="M92,76 Q90,54 86,36 L89,36 Q93,54 96,76 Z" fill="#78350f"/>
+        <path d="M87,37 Q70,30 60,40 Q73,36 87,39 Z"/>
+        <path d="M87,37 Q105,30 115,39 Q101,36 87,39 Z"/>
+      </g>
+      <g fill="#15803d" opacity="0.5">
+        <path d="M538,75 Q534,46 528,22 L532,22 Q538,46 542,75 Z" fill="#78350f"/>
+        <path d="M530,23 Q508,14 494,26 Q512,21 530,25 Z"/>
+        <path d="M530,23 Q552,14 566,26 Q548,21 530,25 Z"/>
+        <path d="M530,23 Q516,6 501,12 Q518,14 530,24 Z"/>
+        <path d="M530,23 Q544,6 559,12 Q542,14 530,24 Z"/>
+      </g>
+    </svg>
   </div>
 
   <div class="daily-box" id="daily-box" onclick="openDaily()">
@@ -445,7 +527,7 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
 
 <!-- 2. ВКЛАДКА: СТАТИСТИКА -->
 <div class="pg" id="p-st">
-  <div class="box">
+  <div class="box hero-oasis">
     <h1>Структура миссии (610–632 гг.)</h1>
     <p class="sub" style="margin-bottom:10px">Соотношение периодов пророчества по лунному календарю (23 года)</p>
     <div class="tr"><div class="s1">13 лет Мекка</div><div class="s2">7,5 л. походы</div><div class="s3">1,5 г.</div></div>
@@ -454,6 +536,42 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
       <span><i class="dot" style="background:var(--red)"></i>Период защиты и походов (7,5 лет)</span>
       <span><i class="dot" style="background:var(--blue)"></i>Год делегаций и хадж (1,5 года)</span>
     </div>
+    <svg class="oasis-art" viewBox="0 0 600 90" preserveAspectRatio="none">
+      <path d="M0,46 Q110,16 240,44 T480,36 T600,48 L600,90 L0,90 Z" fill="#f59e0b" opacity="0.22"/>
+      <path d="M0,58 Q160,34 310,56 T600,46 L600,90 L0,90 Z" fill="#d97706" opacity="0.28"/>
+      <ellipse cx="430" cy="74" rx="115" ry="15" fill="#0ea5e9" opacity="0.32"/>
+      <ellipse cx="430" cy="75" rx="85" ry="9" fill="#38bdf8" opacity="0.38"/>
+      <path d="M375,74 Q410,71 445,74 T495,73" stroke="#e0f2fe" stroke-width="1.5" fill="none" opacity="0.65"/>
+      <path d="M0,72 Q140,58 290,74 Q340,80 365,86 L0,86 Z" fill="#fbbf24" opacity="0.35"/>
+      <path d="M495,84 Q545,68 600,72 L600,90 L0,90 L0,84 Z" fill="#f59e0b" opacity="0.32"/>
+      <g transform="translate(265,36)">
+        <rect x="6" y="10" width="3" height="24" rx="1" fill="#78350f" opacity="0.65"/>
+        <rect x="33" y="10" width="3" height="24" rx="1" fill="#78350f" opacity="0.65"/>
+        <path d="M4,12 Q21,2 38,12" stroke="#92400e" stroke-width="3" fill="none" opacity="0.7"/>
+        <line x1="21" y1="7" x2="21" y2="21" stroke="#78350f" stroke-width="1.2" opacity="0.65"/>
+        <path d="M18,21 L24,21 L23,26 L19,26 Z" fill="#b45309" opacity="0.75"/>
+        <rect x="3" y="31" width="36" height="14" rx="3" fill="#b45309" opacity="0.62"/>
+        <line x1="3" y1="36" x2="39" y2="36" stroke="#fef3c7" stroke-width="1" opacity="0.45"/>
+        <line x1="3" y1="41" x2="39" y2="41" stroke="#fef3c7" stroke-width="1" opacity="0.45"/>
+      </g>
+      <g fill="#15803d" opacity="0.52">
+        <path d="M56,74 Q60,44 65,20 L69,20 Q64,44 61,74 Z" fill="#78350f"/>
+        <path d="M67,21 Q44,12 30,25 Q48,19 67,23 Z"/>
+        <path d="M67,21 Q90,11 104,24 Q86,19 67,23 Z"/>
+        <path d="M67,21 Q52,4 37,10 Q54,12 67,22 Z"/>
+        <path d="M67,21 Q82,4 97,10 Q80,12 67,22 Z"/>
+        <path d="M92,76 Q90,54 86,36 L89,36 Q93,54 96,76 Z" fill="#78350f"/>
+        <path d="M87,37 Q70,30 60,40 Q73,36 87,39 Z"/>
+        <path d="M87,37 Q105,30 115,39 Q101,36 87,39 Z"/>
+      </g>
+      <g fill="#15803d" opacity="0.5">
+        <path d="M538,75 Q534,46 528,22 L532,22 Q538,46 542,75 Z" fill="#78350f"/>
+        <path d="M530,23 Q508,14 494,26 Q512,21 530,25 Z"/>
+        <path d="M530,23 Q552,14 566,26 Q548,21 530,25 Z"/>
+        <path d="M530,23 Q516,6 501,12 Q518,14 530,24 Z"/>
+        <path d="M530,23 Q544,6 559,12 Q542,14 530,24 Z"/>
+      </g>
+    </svg>
   </div>
 
   <div class="grid">
@@ -472,18 +590,88 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
 
 <!-- 3. ВКЛАДКА: ВИКТОРИНА -->
 <div class="pg" id="p-qz">
-  <div class="box">
+  <div class="box hero-oasis">
     <h1>Проверка знаний по Сире</h1>
-        <p class="sub">База из 100 вопросов по достоверной Сире Пророка ﷺ (по 10 случайных в каждом раунде). Проверьте себя и поделитесь результатом с друзьями!</p>
+    <p class="sub">База из 100 вопросов по достоверной Сире Пророка ﷺ (по 10 случайных в каждом раунде). Проверьте себя и поделитесь результатом с друзьями!</p>
+    <svg class="oasis-art" viewBox="0 0 600 90" preserveAspectRatio="none">
+      <path d="M0,46 Q110,16 240,44 T480,36 T600,48 L600,90 L0,90 Z" fill="#f59e0b" opacity="0.22"/>
+      <path d="M0,58 Q160,34 310,56 T600,46 L600,90 L0,90 Z" fill="#d97706" opacity="0.28"/>
+      <ellipse cx="430" cy="74" rx="115" ry="15" fill="#0ea5e9" opacity="0.32"/>
+      <ellipse cx="430" cy="75" rx="85" ry="9" fill="#38bdf8" opacity="0.38"/>
+      <path d="M375,74 Q410,71 445,74 T495,73" stroke="#e0f2fe" stroke-width="1.5" fill="none" opacity="0.65"/>
+      <path d="M0,72 Q140,58 290,74 Q340,80 365,86 L0,86 Z" fill="#fbbf24" opacity="0.35"/>
+      <path d="M495,84 Q545,68 600,72 L600,90 L0,90 L0,84 Z" fill="#f59e0b" opacity="0.32"/>
+      <g transform="translate(265,36)">
+        <rect x="6" y="10" width="3" height="24" rx="1" fill="#78350f" opacity="0.65"/>
+        <rect x="33" y="10" width="3" height="24" rx="1" fill="#78350f" opacity="0.65"/>
+        <path d="M4,12 Q21,2 38,12" stroke="#92400e" stroke-width="3" fill="none" opacity="0.7"/>
+        <line x1="21" y1="7" x2="21" y2="21" stroke="#78350f" stroke-width="1.2" opacity="0.65"/>
+        <path d="M18,21 L24,21 L23,26 L19,26 Z" fill="#b45309" opacity="0.75"/>
+        <rect x="3" y="31" width="36" height="14" rx="3" fill="#b45309" opacity="0.62"/>
+        <line x1="3" y1="36" x2="39" y2="36" stroke="#fef3c7" stroke-width="1" opacity="0.45"/>
+        <line x1="3" y1="41" x2="39" y2="41" stroke="#fef3c7" stroke-width="1" opacity="0.45"/>
+      </g>
+      <g fill="#15803d" opacity="0.52">
+        <path d="M56,74 Q60,44 65,20 L69,20 Q64,44 61,74 Z" fill="#78350f"/>
+        <path d="M67,21 Q44,12 30,25 Q48,19 67,23 Z"/>
+        <path d="M67,21 Q90,11 104,24 Q86,19 67,23 Z"/>
+        <path d="M67,21 Q52,4 37,10 Q54,12 67,22 Z"/>
+        <path d="M67,21 Q82,4 97,10 Q80,12 67,22 Z"/>
+        <path d="M92,76 Q90,54 86,36 L89,36 Q93,54 96,76 Z" fill="#78350f"/>
+        <path d="M87,37 Q70,30 60,40 Q73,36 87,39 Z"/>
+        <path d="M87,37 Q105,30 115,39 Q101,36 87,39 Z"/>
+      </g>
+      <g fill="#15803d" opacity="0.5">
+        <path d="M538,75 Q534,46 528,22 L532,22 Q538,46 542,75 Z" fill="#78350f"/>
+        <path d="M530,23 Q508,14 494,26 Q512,21 530,25 Z"/>
+        <path d="M530,23 Q552,14 566,26 Q548,21 530,25 Z"/>
+        <path d="M530,23 Q516,6 501,12 Q518,14 530,24 Z"/>
+        <path d="M530,23 Q544,6 559,12 Q542,14 530,24 Z"/>
+      </g>
+    </svg>
   </div>
-  <div class="box" id="qz-box"></div>
-</div>
 
 <!-- 4. ВКЛАДКА: СПРАВОЧНИК И ИСТОЧНИКИ -->
 <div class="pg" id="p-in">
-  <div class="box">
+  <div class="box hero-oasis">
     <h1>Энциклопедия и источники</h1>
     <p class="sub">Семья Пророка ﷺ, великие сподвижники и достоверные первоисточники Сиры.</p>
+    <svg class="oasis-art" viewBox="0 0 600 90" preserveAspectRatio="none">
+      <path d="M0,46 Q110,16 240,44 T480,36 T600,48 L600,90 L0,90 Z" fill="#f59e0b" opacity="0.22"/>
+      <path d="M0,58 Q160,34 310,56 T600,46 L600,90 L0,90 Z" fill="#d97706" opacity="0.28"/>
+      <ellipse cx="430" cy="74" rx="115" ry="15" fill="#0ea5e9" opacity="0.32"/>
+      <ellipse cx="430" cy="75" rx="85" ry="9" fill="#38bdf8" opacity="0.38"/>
+      <path d="M375,74 Q410,71 445,74 T495,73" stroke="#e0f2fe" stroke-width="1.5" fill="none" opacity="0.65"/>
+      <path d="M0,72 Q140,58 290,74 Q340,80 365,86 L0,86 Z" fill="#fbbf24" opacity="0.35"/>
+      <path d="M495,84 Q545,68 600,72 L600,90 L0,90 L0,84 Z" fill="#f59e0b" opacity="0.32"/>
+      <g transform="translate(265,36)">
+        <rect x="6" y="10" width="3" height="24" rx="1" fill="#78350f" opacity="0.65"/>
+        <rect x="33" y="10" width="3" height="24" rx="1" fill="#78350f" opacity="0.65"/>
+        <path d="M4,12 Q21,2 38,12" stroke="#92400e" stroke-width="3" fill="none" opacity="0.7"/>
+        <line x1="21" y1="7" x2="21" y2="21" stroke="#78350f" stroke-width="1.2" opacity="0.65"/>
+        <path d="M18,21 L24,21 L23,26 L19,26 Z" fill="#b45309" opacity="0.75"/>
+        <rect x="3" y="31" width="36" height="14" rx="3" fill="#b45309" opacity="0.62"/>
+        <line x1="3" y1="36" x2="39" y2="36" stroke="#fef3c7" stroke-width="1" opacity="0.45"/>
+        <line x1="3" y1="41" x2="39" y2="41" stroke="#fef3c7" stroke-width="1" opacity="0.45"/>
+      </g>
+      <g fill="#15803d" opacity="0.52">
+        <path d="M56,74 Q60,44 65,20 L69,20 Q64,44 61,74 Z" fill="#78350f"/>
+        <path d="M67,21 Q44,12 30,25 Q48,19 67,23 Z"/>
+        <path d="M67,21 Q90,11 104,24 Q86,19 67,23 Z"/>
+        <path d="M67,21 Q52,4 37,10 Q54,12 67,22 Z"/>
+        <path d="M67,21 Q82,4 97,10 Q80,12 67,22 Z"/>
+        <path d="M92,76 Q90,54 86,36 L89,36 Q93,54 96,76 Z" fill="#78350f"/>
+        <path d="M87,37 Q70,30 60,40 Q73,36 87,39 Z"/>
+        <path d="M87,37 Q105,30 115,39 Q101,36 87,39 Z"/>
+      </g>
+      <g fill="#15803d" opacity="0.5">
+        <path d="M538,75 Q534,46 528,22 L532,22 Q538,46 542,75 Z" fill="#78350f"/>
+        <path d="M530,23 Q508,14 494,26 Q512,21 530,25 Z"/>
+        <path d="M530,23 Q552,14 566,26 Q548,21 530,25 Z"/>
+        <path d="M530,23 Q516,6 501,12 Q518,14 530,24 Z"/>
+        <path d="M530,23 Q544,6 559,12 Q542,14 530,24 Z"/>
+      </g>
+    </svg>
   </div>
 
   <div class="box">
@@ -559,6 +747,29 @@ h1{font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:700}
     </div>
     <div class="ds" id="m-full" style="color:var(--text);font-size:15px;line-height:1.6"></div>
     <div class="m-src" id="m-src"></div>
+    <div class="modal-oasis-footer">
+  <svg viewBox="0 0 500 60" preserveAspectRatio="none" style="width:100%;height:100%;display:block">
+    <path d="M0,34 Q120,16 250,36 T500,28 L500,60 L0,60 Z" fill="#f59e0b" opacity="0.28"/>
+    <ellipse cx="340" cy="48" rx="95" ry="11" fill="#0ea5e9" opacity="0.38"/>
+    <path d="M295,48 Q335,45 385,48" stroke="#e0f2fe" stroke-width="1.5" fill="none" opacity="0.7"/>
+    <!-- Колодец -->
+    <g transform="translate(195,18)">
+      <rect x="4" y="8" width="2.5" height="18" fill="#78350f" opacity="0.65"/>
+      <rect x="25" y="8" width="2.5" height="18" fill="#78350f" opacity="0.65"/>
+      <path d="M3,9 Q16,1 29,9" stroke="#92400e" stroke-width="2.5" fill="none" opacity="0.7"/>
+      <rect x="2" y="24" width="28" height="11" rx="2" fill="#b45309" opacity="0.65"/>
+    </g>
+    <!-- Пальма -->
+    <g fill="#15803d" opacity="0.55">
+      <path d="M65,52 Q68,30 72,12 L75,12 Q71,30 69,52 Z" fill="#78350f"/>
+      <path d="M73,13 Q54,6 42,16 Q57,11 73,15 Z"/>
+      <path d="M73,13 Q92,6 104,16 Q89,11 73,15 Z"/>
+      <path d="M73,13 Q60,0 48,5 Q62,6 73,14 Z"/>
+      <path d="M73,13 Q86,0 98,5 Q84,6 73,14 Z"/>
+    </g>
+  </svg>
+</div>
+
     <div class="m-acts" style="flex-wrap:wrap">
       <button class="btn sec" id="m-prev" style="flex:1" onclick="navModal(-1)">← Назад</button>
       <button class="btn sec" id="m-next" style="flex:1" onclick="navModal(1)">Вперёд →</button>
