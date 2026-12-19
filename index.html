@@ -1058,6 +1058,40 @@ renderQuiz();
   };
   document.body.appendChild(s);
 })();
+/* УПРАВЛЕНИЕ ИГРОВОЙ ЗАСТАВКОЙ */
+let splashHidden=false;
+function hideSplash(){
+  if(splashHidden)return;
+  splashHidden=true;
+  const sp=document.getElementById('splash');
+  if(sp){
+    sp.classList.add('hide');
+    setTimeout(()=>sp.remove(),600);
+  }
+}
+
+(function runSplash(){
+  const fill=document.getElementById('sp-fill');
+  const st=document.getElementById('sp-status');
+  if(!fill || !st)return;
+
+  const steps=[
+    {p:32,t:'Загружаем 22 вехи Сиры...',d:350},
+    {p:68,t:'Подготовка 100 вопросов викторины...',d:850},
+    {p:100,t:'Добро пожаловать!',d:1400}
+  ];
+
+  steps.forEach(s=>{
+    setTimeout(()=>{
+      if(!splashHidden){
+        fill.style.width=s.p+'%';
+        st.textContent=s.t;
+      }
+    },s.d);
+  });
+
+  setTimeout(hideSplash,2050);
+})();
 </script>
 </body>
 </html>
