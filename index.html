@@ -1059,39 +1059,66 @@ renderQuiz();
   document.body.appendChild(s);
 })();
 /* УПРАВЛЕНИЕ ИГРОВОЙ ЗАСТАВКОЙ */
-let splashHidden=false;
+let splashHidden=false, splashTimers=[], lastHideTime=0;
+
 function hideSplash(){
   if(splashHidden)return;
   splashHidden=true;
+  lastHideTime=Date.now();
+  splashTimers.forEach(clearTimeout);
+  splashTimers=[];
   const sp=document.getElementById('splash');
-  if(sp){
-    sp.classList.add('hide');
-    setTimeout(()=>sp.remove(),600);
-  }
+  if(sp) sp.classList.add('hide');
 }
 
-(function runSplash(){
+function runSplash(){
+  const sp=document.getElementById('splash');
   const fill=document.getElementById('sp-fill');
   const st=document.getElementById('sp-status');
-  if(!fill || !st)return;
+  if(!sp || !fill || !st)return;
+
+  splashTimers.forEach(clearTimeout);
+  splashTimers=[];
+  splashHidden=false;
+
+  fill.style.transition='none';
+  fill.style.width='0%';
+  st.textContent='Открываем свитки истории...';
+  sp.classList.remove('hide');
+
+  void fill.offsetWidth;
+  fill.style.transition='width .6s ease-out';
 
   const steps=[
-    {p:32,t:'Загружаем 22 вехи Сиры...',d:350},
-    {p:68,t:'Подготовка 100 вопросов викторины...',d:850},
-    {p:100,t:'Добро пожаловать!',d:1400}
+    {p:25,t:'Загружаем 22 вехи Сиры...',d:500},
+    {p:55,t:'Собираем достоверные хадисы...',d:1350},
+    {p:85,t:'Подготовка 100 вопросов викторины...',d:2250},
+    {p:100,t:'Добро пожаловать!',d:3050}
   ];
 
   steps.forEach(s=>{
-    setTimeout(()=>{
+    splashTimers.push(setTimeout(()=>{
       if(!splashHidden){
         fill.style.width=s.p+'%';
         st.textContent=s.t;
       }
-    },s.d);
+    },s.d));
   });
 
-  setTimeout(hideSplash,2050);
-})();
+  splashTimers.push(setTimeout(hideSplash,3850));
+}
+
+runSplash();
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='visible' && splashHidden && Date.now()-lastHideTime>1500){
+    runSplash();
+  }
+});
+
+window.addEventListener('pageshow',(e)=>{
+  if(e.persisted) runSplash();
+});
 </script>
 </body>
 </html>
