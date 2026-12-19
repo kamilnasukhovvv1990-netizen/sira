@@ -1240,19 +1240,23 @@ function closeModal(evObj){
   }
 }
 
-function closeModal(evObj){
-  if(!evObj || evObj.target.id==='modal-bg'){
-    document.getElementById('modal-bg').classList.remove('open');
-  }
-}
-
 function copyEventText(){
   const e=ev.find(x=>x.id===curEventId);
   if(!e)return;
   const txt=e.h+' ('+e.y+')\n\n'+e.f+'\n\nПервоисточник: '+e.s+'\n— Из справочника «Сира Пророка ﷺ»';
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(txt);
-    alert('Текст события скопирован в буфер обмена!');
+  const showCopied=()=>{
+    const btn=document.getElementById('m-copy-btn');
+    if(btn){
+      btn.textContent='✓ Скопировано!';
+      setTimeout(()=>{btn.textContent='📋 Скопировать';},1800);
+    }
+  };
+  if(window.vkBridge){
+    vkBridge.send('VKWebAppCopyText',{text:txt}).then(showCopied).catch(()=>{
+      if(navigator.clipboard) navigator.clipboard.writeText(txt).then(showCopied).catch(()=>{});
+    });
+  }else if(navigator.clipboard){
+    navigator.clipboard.writeText(txt).then(showCopied).catch(()=>{});
   }
 }
 
