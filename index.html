@@ -113,11 +113,202 @@ background:radial-gradient(circle at 50% 35%,#176240,#0a2a1b 60%,#06170f);transi
 @keyframes slide{from{transform:translateY(100%)}to{transform:none}}
 @keyframes pulse{50%{transform:scale(1.05)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--sea:#cfe6f2;--land:#f1e4c3;--coast:#c2ad78;--glow:#e1f0f8}body.dark{--sea:#14262e;--land:#2d2b21;--coast:#5a5236;--glow:#1b3540}
+.srow{display:flex;gap:8px;margin-bottom:10px}.srow .srch{flex:1;min-width:0;margin-bottom:0}
+.mapbtn{flex:none;display:flex;align-items:center;gap:6px;background:var(--g-bg);color:var(--g-tx);border:1px solid transparent;border-radius:12px;padding:0 13px;font-size:13px;font-weight:700;min-height:44px}
+.mapbtn svg,.mx svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mapbtn:active{transform:scale(.96)}
+.cd{transition:box-shadow .5s;scroll-margin-top:150px}.cd.flash{box-shadow:0 0 0 3px var(--a),var(--sh)}
+#mapbg{z-index:210}.mapm{padding-top:14px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.mh .bt{margin:0}
+.mx{border:0;background:var(--field);width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.mw{position:relative;height:min(46vh,380px);border-radius:16px;overflow:hidden;background:var(--sea);border:1px solid var(--brd);touch-action:none}
+#msvg{display:block;width:100%;height:100%;cursor:grab;user-select:none;-webkit-user-select:none}
+.mz{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.mz button{width:38px;height:38px;border-radius:10px;border:1px solid var(--brd);background:var(--card);font-size:18px;font-weight:700}
+.mleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0;font-size:11px;color:var(--sub)}
+.pin{cursor:pointer;outline:none}.pin text{font:700 11px sans-serif;fill:var(--text);paint-order:stroke;stroke:var(--sea);stroke-width:3px;stroke-linejoin:round}
+.pin text.cn{fill:#fff;stroke:none;font-size:10px}.pin circle.pc{stroke:#fff;stroke-width:2}.pin:focus-visible circle.pc{stroke:var(--text)}
+.pin .ring{fill:none;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}.pin.sel .ring{opacity:.6;animation:pr 1.6s ease-out infinite}
+@keyframes pr{from{transform:scale(.8)}to{transform:scale(1.6);opacity:0}}
+.mc{margin-top:4px;min-height:160px}.mc .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}.mc .fb{padding:6px 12px;min-height:34px}
+.wl{font:italic 600 10px sans-serif;fill:var(--sub);opacity:.8;pointer-events:none}
+
+#mapbg{align-items:stretch}
+#mapbg .modal{max-width:none;height:100%;max-height:none;border-radius:0;border-top:0;display:flex;flex-direction:column;overflow:hidden;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+#mapbg .mw{flex:1;height:auto;min-height:200px}
+#mapbg .mc{min-height:0;max-height:40vh;overflow-y:auto;flex:none}
+.pg.act.go-r{animation:inR .35s cubic-bezier(.22,1,.36,1)}.pg.act.go-l{animation:inL .35s cubic-bezier(.22,1,.36,1)}
+@keyframes inR{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+
+.mapbtn{padding:0 18px;font-size:14px;letter-spacing:.2px}
+.pg.nofx{animation:none!important}
+.hero .stars{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:var(--starO)}
+.stars circle{fill:#fff;transform-box:fill-box;transform-origin:center}body.tw .stars circle{animation:tw var(--d,3s) ease-in-out var(--l,0s) infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.3)}}
+.hero .clouds.c2{top:24%;height:80%;opacity:.75}body.cm .hero .clouds.c2{animation:driftA 120s linear infinite alternate-reverse}
+.hero .clouds.c3{top:-8%;height:90%;opacity:.55}body.cm .hero .clouds.c3{animation:driftA 170s linear infinite alternate}
+.hero .clouds{animation:none}body.cm .hero .clouds{animation:driftA 85s linear infinite alternate}
+@keyframes driftA{from{transform:translateX(-13%)}to{transform:translateX(13%)}}
+
+.sk-h{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--sub);margin:14px 0 6px}
+.sk-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--brd);font-size:14px;font-weight:600}
+.sk-row small{display:block;font-weight:500;font-size:12px;color:var(--sub)}
+.sw{flex:none;width:50px;height:30px;border-radius:99px;border:0;background:var(--field);position:relative;transition:background .25s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.sw[aria-checked=true]{background:var(--g)}.sw[aria-checked=true]:after{transform:translateX(20px)}
+.perbtn{display:block;width:100%;margin:8px 0;padding:11px 14px;border-radius:14px;border:1px solid rgba(128,128,128,.3);background:transparent;color:inherit;font:600 14px inherit;font-family:inherit}
+#per-list button{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:52px;align-items:center;text-align:left;padding:8px 12px;border:0;border-bottom:1px solid rgba(128,128,128,.2);background:transparent;color:inherit;font:inherit}
+#per-list small{display:block;opacity:.65}
+#per-list .act{background:rgba(22,163,74,.14);border-radius:12px;font-weight:700}
+.per-f{display:flex;flex-wrap:wrap;gap:6px}
+.per-f button{padding:9px 12px;border-radius:99px;border:1px solid rgba(128,128,128,.3);background:transparent;color:inherit;font:inherit}
+.per-f .act{background:var(--g);color:#fff}
+.bar1{display:flex;gap:8px;margin-bottom:8px}.bar1 .srch{margin:0;min-width:0;flex:1;min-height:48px}
+.bar1 .perbtn{position:relative;flex:0 0 48px;width:48px;height:48px;margin:0;padding:0;display:grid;place-items:center;background:var(--card)}
+.perbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#f-n{position:absolute;top:-4px;right:-4px;min-width:18px;border-radius:9px;background:var(--g);color:#fff;font:700 11px/18px sans-serif}#f-n[hidden],#fl[hidden]{display:none}
+#act-f{display:flex;flex-wrap:wrap;gap:6px}.chip-x{margin-bottom:8px;padding:7px 12px;border:0;border-radius:99px;background:var(--g-bg);color:var(--g-tx);font:600 13px inherit;font-family:inherit}
+.tl{padding-left:0}.tl:before{display:none}
+.tl .stage{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 10px;padding:14px 16px;text-align:left;background:var(--card);color:var(--text);border:1px solid var(--brd);border-radius:16px;box-shadow:var(--sh);scroll-margin-top:72px}
+.tl .stage.on{border-color:var(--g)}.st-t{flex:1}.st-t b{display:block;font-size:16px}.st-t small{display:block;margin:3px 0 8px;opacity:.65;font-size:12px}
+.st-bar{height:4px;border-radius:2px;background:var(--field);overflow:hidden}.st-bar i{display:block;height:100%;background:var(--g)}
+.chev{flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s;opacity:.6}.stage.on .chev{transform:rotate(225deg)}
+.tl .stage-l{position:relative;padding-left:20px}.tl .stage-l:before{content:"";position:absolute;left:6px;top:8px;bottom:18px;width:2px;background:var(--g);opacity:.35}
+.tl>.cd{margin-left:20px;width:calc(100% - 20px)}
+.daily{padding:12px 16px}.daily .ds{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nav{background:var(--card)}
+body{--g:#146c54;--g-bg:#e2f0e8;--g-tx:#0f5642;--a:#b7862f;--r:#a94a3d;--bg:#f6f2e9;--card:#fffcf6;--brd:#e9dfc9;--field:#efe9db}
+body.dark{--g:#2f9e7a;--g-bg:#173029;--g-tx:#86d3b4;--a:#d8ac55;--r:#d0705f;--bg:#0f1715;--card:#172220;--brd:#293a35;--field:#1f2d2a}
+.btn{border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--g) 88%,#fff),var(--g));box-shadow:0 3px 10px color-mix(in srgb,var(--g) 28%,transparent)}
+.btn.sec{background:transparent;border:1.5px solid var(--brd);box-shadow:none}
+.bt{display:flex;align-items:center;gap:8px}.bt:before{content:"";width:8px;height:8px;background:var(--a);box-shadow:0 0 0 0 var(--a);transform:rotate(45deg);flex:none}
+.nav button span{padding:3px 8px;white-space:nowrap}
+.nrh{padding-bottom:22px;background:radial-gradient(circle at 100% 0,#d8ac5555,transparent 55%),linear-gradient(150deg,#0e4a3a,#146c54)}
+.nrh h1,.hero.nrh h1{color:#fff8e8;text-shadow:none}.nrh blockquote{margin:12px 0 0;font:19px/1.5 Georgia,serif;color:#fff8e8}.nrh small{display:block;margin-top:6px;font:12px sans-serif;opacity:.75}
+#nr em{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:99px;background:var(--g-bg);color:var(--g-tx);font:600 11px sans-serif}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.aya{margin:4px 0 12px;text-align:center;color:var(--hero-tx)}.nrh .aya{color:#fff8e8}
+.aya p{margin:0;font:700 23px/1.9 "Amiri","Noto Naskh Arabic",serif}.aya blockquote{margin:4px 0;font:italic 16px/1.45 Georgia,serif}.aya figcaption{font-size:11px;opacity:.75}
+.nrh h1+.aya{margin-top:10px}
+.hero .aya{padding:10px 8px;border-radius:16px;background:color-mix(in srgb,var(--hero1) 78%,transparent)}.hero.nrh .aya{background:rgba(0,0,0,.18)}.hero .sub{text-shadow:0 0 6px var(--hero1),0 0 3px var(--hero1)}
+.fold{border-top:1px solid var(--brd)}.fold summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;cursor:pointer;list-style:none}.fold summary::-webkit-details-marker{display:none}
+.fold summary b{display:block;font-size:15px}.fold summary small{color:var(--sub)}.fold summary:after{content:"+";font-size:22px;color:var(--a)}.fold[open] summary:after{content:"−"}
+.fold[open]{padding-bottom:12px}
+.ppl{display:grid;grid-template-columns:1fr 1fr;gap:8px;list-style:none;padding:0;margin:4px 0 10px;counter-reset:n}
+.ppl li{display:flex;align-items:center;gap:8px;padding:10px;border-radius:14px;background:var(--g-bg);color:var(--g-tx);font-size:13px;font-weight:600}
+ol.ppl li:before{counter-increment:n;content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;background:var(--card);color:var(--a);font-size:11px;line-height:22px;text-align:center}
+body{--c1:#178567;--c2:#c2603f;--c3:#c9972f}body.dark{--c1:#35b38b;--c2:#e07c5c;--c3:#e3b552}
+.hero.art-h{padding-bottom:0;--hero-tx:#fff8e8;--hero1:#0000}
+.hero.art-h .sub{text-shadow:none}.hero.art-h .aya{background:rgba(0,0,0,.2)}.hero.art-h h1{text-shadow:none}
+.art-h .art{display:block;width:calc(100% + 32px);margin:8px -16px 0}
+.hero.h-st{background:linear-gradient(165deg,#171d45,#3b3470 60%,#7a4a6a)}
+.hero.h-qz{background:linear-gradient(165deg,#2a1c14,#5a3620 60%,#8a5a2b)}
+.hero.h-in{background:linear-gradient(165deg,#072f36,#0e5560 60%,#1b7a72)}
+.dn-wrap{width:min(280px,76vw);margin:6px auto 22px}
+.dn-wrap:before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed var(--a);opacity:.55}
+.dn-wrap:after{content:"";position:absolute;inset:23%;border-radius:50%;background:radial-gradient(circle,var(--card) 55%,var(--g-bg));box-shadow:0 0 0 1px var(--brd),0 6px 18px #0000001f}
+.dn-wrap svg{position:relative;filter:drop-shadow(0 6px 8px #00000026)}
+.dn-bg{stroke-width:28}.dn-seg{stroke-width:28}.dn-seg.sel{stroke-width:35}
+.dn-c{z-index:2}.dn-c b{font:700 28px/1.1 Georgia,serif;color:var(--g-tx)}
+.lg button{background:var(--card);border:1px solid var(--brd);border-radius:16px;box-shadow:var(--sh)}
+.lg button i{width:6px;height:32px;border-radius:99px;margin:0}.lg button.sel{background:var(--g-bg);border-color:var(--g)}
+.sw-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sw-row button{padding:6px;border-radius:14px;border:2px solid var(--brd);background:none;color:inherit;font:600 11px sans-serif}
+.sw-row i{display:block;height:34px;border-radius:9px;margin-bottom:5px}.sw-row .act{border-color:var(--g);background:var(--g-bg)}
+#skybg .modal{max-height:88vh;overflow-y:auto}
+#p-tl .hero[data-th]:not([data-th=sky]){--hero-tx:#fff8e8;--hero1:#0000}
+#p-tl .hero:not([data-th=sky]) :is(.sky,.clouds,.stars){display:none}
+#p-tl .hero:not([data-th=sky]) :is(h1,.sub){text-shadow:none}#p-tl .hero:not([data-th=sky]) .aya{background:rgba(0,0,0,.18)}
+#p-tl .hero[data-th=emerald]{background:linear-gradient(165deg,#0b3d30,#178567)}
+#p-tl .hero[data-th=sunset]{background:linear-gradient(165deg,#3a2352,#8a3f5e 55%,#d0784a)}
+#p-tl .hero[data-th=indigo]{background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,#0000),radial-gradient(1.5px 1.5px at 75% 18%,#fff,#0000),radial-gradient(1px 1px at 88% 55%,#fff,#0000),radial-gradient(1px 1px at 10% 70%,#fff,#0000),linear-gradient(165deg,#10163a,#3b4a8a)}
+#p-tl .hero[data-th=sand]{background:linear-gradient(165deg,#fbf3dc,#e3c98f);--hero-tx:#3b2a14}#p-tl .hero[data-th=sand] .aya{background:#ffffff66}
+#sk-live[hidden]{display:none}.per-f.sk-big{flex-direction:column}.sk-big button{text-align:left;border-radius:14px;font-weight:700;min-height:52px}.sk-big small{display:block;font-weight:400;opacity:.75;font-size:11px}
+.aya-n{margin-top:8px;min-height:36px;padding:7px 14px;border-radius:99px;border:1px solid currentColor;background:transparent;color:inherit;font:600 12px sans-serif;opacity:.85}
+#p-tl .hero .prog{margin-top:12px}
+.sh-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.sh{display:inline-block;padding:9px 13px;border-radius:99px;border:1px solid var(--a);color:var(--g-tx);font-weight:600;font-size:12px;text-decoration:none}
+.du{margin:0 0 6px;font:700 20px/1.9 "Amiri","Noto Naskh Arabic",serif}
+.kd{display:flex;gap:14px;align-items:center;width:100%;min-height:46px;border:0;border-left:3px solid var(--a);background:none;color:inherit;text-align:left;padding:8px 12px;font:inherit}.kd b{color:var(--g-tx);font-family:Georgia,serif}
+.stabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:8px 0;padding:4px;border-radius:14px;background:var(--card,Canvas);border:1px solid #8884}
+.stabs button{flex:1 0 auto;min-height:40px;padding:0 7px;border:0;border-radius:10px;background:none;color:var(--text);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
+.stabs button[aria-selected=true]{background:var(--g);color:var(--card,#fff)}
+.item em a{display:inline;color:inherit;text-decoration:underline}
+.stabs .stabs,.box .stabs{position:static}
+.bk{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #8883;color:var(--text);text-decoration:none;font-size:14px;font-weight:600}
+.bk small{display:block;font-weight:400;font-size:12px;opacity:.7;margin-top:2px}.bk b{font:400 19px/1.5 serif;color:var(--g);text-align:right}
+.dr-open{position:fixed;right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:1px solid #ffffff40;background:#243a37;color:#fff;z-index:20;box-shadow:0 4px 14px #0005}
+.dr svg,.dr-open svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dr{position:fixed;inset:0;background:#0007;z-index:60;visibility:hidden;opacity:0;transition:.25s}.dr.open{visibility:visible;opacity:1}
+.dr-box{position:absolute;top:0;bottom:0;left:0;width:min(78%,320px);overflow-y:auto;padding:env(safe-area-inset-top,0px) 0 20px;background:linear-gradient(165deg,#2b423f,#17221f 55%,#050707);color:#fff;transform:translateX(-100%);transition:transform .25s}.dr.open .dr-box{transform:none}
+.dr-head{text-align:center;padding:30px 12px 22px;background:radial-gradient(1px 1px at 18% 30%,#fff,#0000),radial-gradient(1px 1px at 82% 18%,#fff,#0000),radial-gradient(1px 1px at 68% 72%,#fff,#0000),radial-gradient(1px 1px at 30% 80%,#fff,#0000)}
+.dr-head b{display:block;font:400 40px/1.5 serif}.dr-head span{display:block;font:22px Georgia,serif}.dr-head small{display:block;margin-top:12px;font-size:15px;opacity:.85}
+.dr-item{display:flex;align-items:center;gap:20px;width:100%;min-height:52px;padding:0 22px;border:0;background:none;color:#fff;font-family:inherit;font-size:16px;font-weight:600;text-align:left}
+.dr-about{margin:6px 22px;font-size:13px;line-height:1.5;opacity:.8}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+.tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 4px 14px;background:var(--card);color:var(--text);border:1px solid var(--brd);border-radius:20px;box-shadow:var(--sh);font-family:inherit;cursor:pointer}
+.tile svg{width:52px;height:52px;fill:none;stroke:var(--g);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:13px;font-weight:600}.tile small{font-size:11px;opacity:.65}
+.tile:active,.back:active,.btn:active{transform:scale(.96)}
+.back{min-height:42px;padding:0 18px;border-radius:99px;border:1px solid var(--brd);background:var(--card);color:var(--g);font:600 14px sans-serif;box-shadow:var(--sh)}
+.per-h{font-size:18px;margin:14px 0 10px}
+.btn{border-radius:99px;min-height:46px}
+.perbtn[aria-label="Период и тип события"]{display:none}
+.tiles{grid-template-columns:repeat(2,1fr)}
+.back{display:block;width:100%;min-height:50px;margin:6px 0;background:var(--g);color:var(--card);font-size:15px}
+.art{position:relative;display:flex;align-items:center;gap:12px;min-height:76px;margin:0 0 10px;padding:12px 16px 18px;border-radius:14px;overflow:hidden;color:#fff;text-align:left;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.art::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-26px;height:42px;border-radius:50% 50% 0 0;background:#ffffff26}
+.art svg{width:44px;height:44px;flex:none;fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.art span{font-weight:700;font-size:14px}
+.art-a{--a1:#8a4f14;--a2:#b5761f}.art-n{--a1:#161c45;--a2:#3b4a8c}.art-m{--a1:#0f5a43;--a2:#1f8a66}.art-s{--a1:#14556b;--a2:#2b819a}.art-r{--a1:#6e2a22;--a2:#a44a36}.art-g{--a1:#3a3f47;--a2:#666e7a}
+#tl{padding-bottom:64px}
+
+#skybg .sk-h{font-size:14px;letter-spacing:0;text-transform:none;margin:18px 0 8px}
+#skybg .sk-row{background:var(--field);border-radius:14px;padding:11px 14px;margin-bottom:8px}
+#skybg .sk-row .sw{background:rgba(128,128,128,.35)}#skybg .sk-row .sw[aria-checked="true"]{background:var(--g)}
+#skybg .per-f button{border-radius:14px;flex:1 1 40%;min-height:46px}
+body.noimg .hero svg,body.noimg .hero .clouds,body.noimg .art:not(.hero){display:none}
+body.noimg .hero.art-h{min-height:0}
+body.noaya .aya{display:none}
+.bars div{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+.bars i{display:block;height:10px;border-radius:9px;background:var(--g)}
+.stabs{flex-wrap:wrap;overflow:visible}
+.stabs button{flex:1 1 auto;padding:0 6px}
+.box .stabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}.box .stabs button{font-size:13px;padding:0 2px}
+.bk{min-width:0;gap:10px}.bk>span{flex:1;min-width:0;overflow-wrap:anywhere}.bk>b{max-width:45%;overflow-wrap:break-word;text-align:right}
+.bk-q{width:100%;box-sizing:border-box;margin:8px 0;padding:11px 14px;border-radius:14px;border:1px solid #8884;background:var(--field);color:var(--text);font:inherit}
+.bk[hidden],.stabs[hidden]{display:none!important}
+
+/* ===== полка и полировка ===== */
+body{font-size:16px;text-rendering:optimizeLegibility}
+h1,.bt,.tt{text-wrap:balance}.ds,.sub,#m-full{text-wrap:pretty}
+.ds,.sub{font-size:14px;line-height:1.55}
+.nav button{font-size:11px}
+.sh-f{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.sh-f button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--brd);background:none;font-size:13px;font-weight:600}
+.sh-f button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--card)}
+.vol{--c:var(--g);position:relative;margin-bottom:10px;padding:13px 14px 12px 20px;border:1px solid var(--brd);border-radius:5px 14px 14px 5px;background:var(--card)}
+.vol::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;border-radius:5px 0 0 5px;background:var(--c)}
+.vol[data-l="2"]{--c:var(--a)}.vol[data-l="3"]{--c:var(--r)}
+.vol h3{font:700 17px/1.3 Georgia,"Times New Roman",serif}
+.vol small{display:block;font-size:12px;color:var(--sub);margin:2px 0 6px}
+.vol p{font-size:14px;line-height:1.55;margin-bottom:8px}
+.vol button{min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--field);font-size:13px;font-weight:600}
+.vol button[data-s="1"]{background:var(--a-bg);color:var(--a-tx)}.vol button[data-s="2"]{background:var(--g-bg);color:var(--g-tx)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.sh-d{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 10px}
+.sh-d button{min-height:44px;border-radius:12px;border:1px solid var(--brd);background:var(--field);font-size:14px;font-weight:700}
+.sh-d button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:var(--card)}
+.sh-d[hidden]{display:none}
+.vol-ar{font:19px/1.7 serif;color:var(--g);text-align:right}
+.vol-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.vol-a a{color:var(--g);font-size:13px;font-weight:600;padding:10px 0}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="skyart" viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice">
-<g style="opacity:var(--starO)" fill="#fff"><circle cx="40" cy="30" r="1.8"/><circle cx="95" cy="70" r="1.4"/><circle cx="150" cy="26" r="2"/><circle cx="205" cy="58" r="1.5"/><circle cx="262" cy="22" r="1.8"/><circle cx="330" cy="76" r="1.4"/><circle cx="64" cy="118" r="1.3"/><circle cx="238" cy="104" r="1.6"/><circle cx="372" cy="40" r="1.5"/><circle cx="120" cy="150" r="1.2"/><circle cx="300" cy="140" r="1.3"/></g>
+
 <g style="opacity:var(--sunO);transform:translate(var(--sx),var(--sy))"><circle r="62" fill="#fff7c2" opacity=".3"/><circle r="42" fill="#ffe27a" opacity=".55"/><circle r="27" fill="#ffd34d"/></g>
 <g style="opacity:var(--moonO);transform:translate(var(--mx),var(--my))"><path d="M8,-34A36,36 0 1 0 36,24A28,28 0 1 1 8,-34Z" fill="#fde68a"/></g>
 </symbol>
@@ -126,6 +317,18 @@ background:radial-gradient(circle at 50% 35%,#176240,#0a2a1b 60%,#06170f);transi
 <ellipse cx="260" cy="40" rx="34" ry="10"/><ellipse cx="240" cy="46" rx="22" ry="8"/><ellipse cx="284" cy="46" rx="24" ry="8"/>
 <ellipse cx="190" cy="118" rx="30" ry="9" opacity=".7"/><ellipse cx="174" cy="123" rx="20" ry="7" opacity=".7"/></g>
 </symbol>
+<symbol id="uhud" viewBox="0 0 600 90" preserveAspectRatio="none">
+<path d="M0,56 Q160,38 320,56 T600,50 L600,90 L0,90Z" fill="#f59e0b" opacity=".2"/>
+<path d="M10,66 L58,46 L96,50 L140,30 L190,40 L236,24 L292,38 L338,50 L372,66Z" fill="#8b5a44" opacity=".85"/>
+<path d="M236,24 L292,38 L338,50 L372,66 L300,66 L262,46Z" fill="#5a3526" opacity=".5"/>
+<path d="M0,68 Q200,56 400,68 T600,64 L600,90 L0,90Z" fill="#d97706" opacity=".3"/>
+<path d="M412,64h6v12h-6z" fill="#a9784e"/><path d="M416,66h56v10h-56z" fill="#c9a06c" opacity=".55"/><g fill="#6b4a2a"><rect x="422" y="58" width="3" height="18"/><rect x="436" y="58" width="3" height="18"/><rect x="450" y="58" width="3" height="18"/><rect x="464" y="58" width="3" height="18"/></g><path d="M414,55h56v4h-56z" fill="#8a6a35"/><path d="M416,55l9,4 9,-4 M425,55l9,4 9,-4 M434,55l9,4 9,-4 M443,55l9,4 9,-4 M452,55l9,4 9,-4 M461,55l9,4 9,-4 " stroke="#5f7a32" stroke-width="2" fill="none"/><rect x="478" y="59" width="19" height="17" fill="#b98a5c"/><path d="M477,59h21" stroke="#6b4a2a" stroke-width="2.5"/><path d="M484,76v-11h7v11z" fill="#3f342c"/><rect x="500" y="59" width="19" height="17" fill="#b98a5c"/><path d="M499,59h21" stroke="#6b4a2a" stroke-width="2.5"/><path d="M506,76v-11h7v11z" fill="#3f342c"/><rect x="522" y="59" width="19" height="17" fill="#b98a5c"/><path d="M521,59h21" stroke="#6b4a2a" stroke-width="2.5"/><path d="M528,76v-11h7v11z" fill="#3f342c"/><path d="M412,76h132" stroke="#8b6a4a" stroke-width="2"/>
+<g fill="#15803d" opacity=".6"><path d="M398,76 Q401,50 405,28 L408,28 Q404,50 402,76Z" fill="#78350f"/><path d="M406,29 Q386,22 374,33 Q392,28 406,31Z"/><path d="M406,29 Q426,21 438,33 Q420,27 406,31Z"/>
+<path d="M548,76 Q551,52 554,34 L557,34 Q553,52 552,76Z" fill="#78350f"/><path d="M555,35 Q537,28 526,38 Q542,33 555,37Z"/><path d="M555,35 Q573,28 584,38 Q568,33 555,37Z"/></g>
+</symbol>
+<symbol id="mecca" viewBox="0 0 600 90" preserveAspectRatio="none"><path d="M0,70L70,30L130,58L200,20L268,70ZM340,70L420,24L480,52L540,28L600,58V70Z" fill="#8b5a44" opacity=".8"/><path d="M0,74Q150,62 300,74T600,70V90H0Z" fill="#d97706" opacity=".4"/><path d="M276,36l26,-7 26,7v40h-52z" fill="#17130f"/><path d="M302,29l26,7v40h-26z" fill="#000" opacity=".45"/><path d="M276,45l26,-5 26,5v5l-26,-5 -26,5z" fill="#e0b24f"/></symbol>
+<symbol id="hira" viewBox="0 0 600 90" preserveAspectRatio="none"><path d="M110,90L232,44L268,14L292,26L312,8L346,42L490,90Z" fill="#7a4e3a"/><path d="M312,8L346,42L490,90L360,90Z" fill="#000" opacity=".25"/><path d="M292,48q9,-16 18,0v8h-18z" fill="#1c130d"/><circle cx="301" cy="50" r="3" fill="#ffd98a"/><path d="M0,74Q150,62 300,74T600,70V90H0Z" fill="#d97706" opacity=".4"/></symbol>
+<symbol id="caravan" viewBox="0 0 600 90" preserveAspectRatio="none"><path d="M0,74Q150,62 300,74T600,70V90H0Z" fill="#f59e0b" opacity=".4"/><g transform="translate(330,30)" fill="#5b3a22"><path d="M0,26Q4,10 16,16Q22,0 32,15Q40,18 44,12L48,2L58,4L57,9L52,9L47,24Q44,30 38,29V46H35L33,30H16L14,46H11L10,30Q4,30 3,38Z"/></g><g transform="translate(400,30)" fill="#5b3a22"><path d="M0,26Q4,10 16,16Q22,0 32,15Q40,18 44,12L48,2L58,4L57,9L52,9L47,24Q44,30 38,29V46H35L33,30H16L14,46H11L10,30Q4,30 3,38Z"/></g><g transform="translate(470,30)" fill="#5b3a22"><path d="M0,26Q4,10 16,16Q22,0 32,15Q40,18 44,12L48,2L58,4L57,9L52,9L47,24Q44,30 38,29V46H35L33,30H16L14,46H11L10,30Q4,30 3,38Z"/></g><path d="M0,56Q90,28 210,66L250,90H0Z" fill="#c08a2e" opacity=".55"/></symbol>
 <symbol id="oasis" viewBox="0 0 600 90" preserveAspectRatio="none">
 <path d="M0,46 Q110,16 240,44 T480,36 T600,48 L600,90 L0,90Z" fill="#f59e0b" opacity=".22"/>
 <path d="M0,60 Q160,36 310,58 T600,48 L600,90 L0,90Z" fill="#d97706" opacity=".28"/>
@@ -143,28 +346,29 @@ background:radial-gradient(circle at 50% 35%,#176240,#0a2a1b 60%,#06170f);transi
 <main>
 <section class="pg act" id="p-tl">
  <div class="box hero">
-  <h1>Сира Пророка Мухаммада ﷺ</h1>
-  <p class="sub">Хронология жизни и миссии: от Года Слона до кончины (570–632 гг.)</p>
-  <span class="chip">ﷺ мир ему и благословение Аллаха</span><button class="skybtn" id="skybtn" aria-label="Небо: авто">🌗 Авто</button>
+  <h1 class="vh">Сира Пророка Мухаммада ﷺ</h1><figure class="aya"><p lang="ar" dir="rtl">لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ</p><blockquote>«В Посланнике Аллаха для вас есть прекрасный пример»</blockquote><figcaption>Коран, 33:21 (смысловой перевод)</figcaption></figure>
   <div class="prog"><div><span>Прогресс изучения</span><span id="prog-t"></span></div><div class="bar"><i id="prog-f"></i></div></div>
   <svg class="sky" aria-hidden="true"><use href="#skyart" width="100%" height="100%"/></svg><svg class="clouds" aria-hidden="true"><use href="#cloudart" width="100%" height="100%"/></svg><svg class="oasis" aria-hidden="true"><use href="#oasis" width="100%" height="100%"/></svg>
  </div>
  <button class="daily" id="daily"><small>★ Событие дня</small><div class="tt" id="d-t"></div><div class="ds" id="d-d"></div></button>
- <div class="stk"><input class="srch" id="srch" type="search" placeholder="Поиск: Бадр, Хадиджа, Табук, договор…" aria-label="Поиск"><div class="fl" id="fl"></div></div>
- <div class="tl" id="tl"></div>
+ <div class="stk"><div class="bar1"><input class="srch" id="srch" type="search" placeholder="Поиск: Бадр, Хадиджа, Табук…" aria-label="Поиск"><button class="perbtn" type="button" aria-label="Период и тип события"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><i id="f-n" hidden></i></button></div><div id="act-f"></div><div class="fl" id="fl" hidden></div></div>
+  <div class="tl" id="tl"></div>
  <button class="btn sec" id="reset" style="margin-top:14px">Сбросить прогресс и избранное</button>
 </section>
 
+<section class="pg" id="p-nr">
+<div class="box hero nrh"><h1>Его нрав ﷺ</h1><figure class="aya"><p lang="ar" dir="rtl">وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ</p><blockquote>«И воистину, твой нрав превосходен»</blockquote><figcaption>Коран, 68:4 (смысловой перевод)</figcaption></figure></div>
+<div id="nr"></div></section>
 <section class="pg" id="p-st">
- <div class="box hero">
-  <h1>Периоды жизни и миссии</h1><p class="sub">Нажмите на сегмент диаграммы, чтобы увидеть подробности</p>
-  <svg class="sky" aria-hidden="true"><use href="#skyart" width="100%" height="100%"/></svg><svg class="clouds" aria-hidden="true"><use href="#cloudart" width="100%" height="100%"/></svg><svg class="oasis" aria-hidden="true"><use href="#oasis" width="100%" height="100%"/></svg>
+ <div class="box hero art-h h-st">
+  <h1>Периоды жизни и миссии</h1><figure class="aya"><p lang="ar" dir="rtl">الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ</p><blockquote>«Сегодня Я довёл до совершенства вашу религию»</blockquote><figcaption>Коран, 5:3 (смысловой перевод)</figcaption></figure><p class="sub">Нажмите на сегмент диаграммы, чтобы увидеть подробности</p>
+  <svg class="art" viewBox="0 0 360 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M52,66Q180,0 308,66" fill="none" stroke="#e8c37466" stroke-dasharray="2 6"/><circle cx="52" cy="66" r="15" fill="#ffffff22"/><path d="M52,51a15,15 0 0 1 0,30a9,15 0 0 0 0,-30z" fill="#fff4d8"/><circle cx="112" cy="42" r="15" fill="#ffffff22"/><path d="M112,27a15,15 0 0 1 0,30z" fill="#fff4d8"/><circle cx="180" cy="32" r="15" fill="#ffffff22"/><circle cx="180" cy="32" r="15" fill="#fff4d8"/><circle cx="248" cy="42" r="15" fill="#ffffff22"/><path d="M248,27a15,15 0 0 0 0,30z" fill="#fff4d8"/><circle cx="308" cy="66" r="15" fill="#ffffff22"/><path d="M308,51a15,15 0 0 0 0,30a9,15 0 0 1 0,-30z" fill="#fff4d8"/><path d="M0,92Q90,66 190,92T360,84V110H0Z" fill="#c08a2e" opacity=".5"/><path d="M0,104Q120,84 240,102T360,98V110H0Z" fill="#e8c374" opacity=".55"/></svg>
  </div>
  <div class="box">
   <div class="seg" id="dn-mode"><button class="act" data-m="mission" aria-pressed="true">Миссия · 23 года</button><button data-m="life" aria-pressed="false">Вся жизнь · 63 года</button></div>
   <div class="dn-wrap"><svg id="dn" viewBox="0 0 200 200" role="img" aria-label="Круговая диаграмма периодов"></svg><div class="dn-c" id="dn-c"></div></div>
   <div class="lg" id="dn-lg"></div>
-  <p class="ds" id="dn-d" style="margin-top:12px;min-height:64px"></p>
+  <p class="ds" id="dn-d" style="margin-top:12px;min-height:64px"></p><button class="btn" id="per-go" hidden>Открыть события в хронологии</button>
  </div>
  <div class="grid">
   <div class="st"><b>63 года</b><span class="sub">земная жизнь по лунному календарю</span></div>
@@ -178,20 +382,23 @@ background:radial-gradient(circle at 50% 35%,#176240,#0a2a1b 60%,#06170f);transi
 </section>
 
 <section class="pg" id="p-qz">
- <div class="box hero"><h1>Проверка знаний</h1><p class="sub" id="qz-sub"></p><svg class="sky" aria-hidden="true"><use href="#skyart" width="100%" height="100%"/></svg><svg class="clouds" aria-hidden="true"><use href="#cloudart" width="100%" height="100%"/></svg><svg class="oasis" aria-hidden="true"><use href="#oasis" width="100%" height="100%"/></svg></div>
+ <div class="box hero art-h h-qz"><h1>Проверка знаний</h1><figure class="aya"><p lang="ar" dir="rtl">وَقُل رَّبِّ زِدْنِي عِلْمًا</p><blockquote>«И говори: „Господи, приумножь мои знания“»</blockquote><figcaption>Коран, 20:114 (смысловой перевод)</figcaption></figure><p class="sub" id="qz-sub"></p><svg class="art" viewBox="0 0 360 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle cx="286" cy="52" r="30" fill="#ffd98a" opacity=".18"/><path d="M286,38q9,12 0,20q-9,-8 0,-20z" fill="#ffd98a"/><path d="M268,66h36l-7,14h-22zM276,86h20v6h-20zM283,80h6v6h-6z" fill="#e8c374"/><path d="M128,108L196,72M212,108L144,72" stroke="#a9773f" stroke-width="7" stroke-linecap="round"/><path d="M170,42Q134,26 98,40V76Q134,62 170,78ZM170,42Q206,26 242,40V76Q206,62 170,78Z" fill="#fff4d8" stroke="#e8c374" stroke-width="3"/><path d="M108,46q26,-9 52,2M180,48q26,-11 52,-2" stroke="#8a6a35" stroke-width="1.5" fill="none"/><path d="M108,54q26,-9 52,2M180,56q26,-11 52,-2" stroke="#8a6a35" stroke-width="1.5" fill="none"/><path d="M108,62q26,-9 52,2M180,64q26,-11 52,-2" stroke="#8a6a35" stroke-width="1.5" fill="none"/><g transform="translate(52,48)" fill="#e8c374" opacity="0.9"><rect x="-6" y="-6" width="12" height="12"/><rect x="-6" y="-6" width="12" height="12" transform="rotate(45)"/></g><g transform="translate(78,82)" fill="#e8c374" opacity="0.6"><rect x="-3" y="-3" width="6" height="6"/><rect x="-3" y="-3" width="6" height="6" transform="rotate(45)"/></g><g transform="translate(330,26)" fill="#e8c374" opacity="0.6"><rect x="-4" y="-4" width="8" height="8"/><rect x="-4" y="-4" width="8" height="8" transform="rotate(45)"/></g></svg></div>
  <div class="box" id="qz"></div>
 </section>
 
 <section class="pg" id="p-in">
- <div class="box hero"><h1>Справочник и источники</h1><p class="sub">Семья Пророка ﷺ, сподвижники, термины и первоисточники.</p><svg class="sky" aria-hidden="true"><use href="#skyart" width="100%" height="100%"/></svg><svg class="clouds" aria-hidden="true"><use href="#cloudart" width="100%" height="100%"/></svg><svg class="oasis" aria-hidden="true"><use href="#oasis" width="100%" height="100%"/></svg></div>
- <div class="box"><div class="bt">Десять обрадованных Раем</div>
-  <div class="item"><b>Четыре праведных халифа</b><em>Абу Бакр, Умар, Усман, Али</em><div class="ds">Абу Бакр ас-Сиддик — спутник в пещере Саур; Умар аль-Фарук — второй халиф; Усман Зу-н-Нурайн был женат на двух дочерях Пророка ﷺ; Али — двоюродный брат и зять, муж Фатимы.</div></div>
-  <div class="item"><b>Остальные шестеро</b><div class="ds">Тальха ибн Убайдуллах, аз-Зубайр ибн аль-Аввам, Абдуррахман ибн Ауф, Саад ибн Абу Ваккас, Саид ибн Зейд и Абу Убайда ибн аль-Джаррах.</div></div></div>
- <div class="box"><div class="bt">Семья Пророка ﷺ</div>
-  <div class="item"><b>Дети</b><div class="ds">Сыновья Касим и Абдуллах (от Хадиджи) и Ибрахим (от Марии аль-Кибтийи) умерли в детстве. Дочери: Зайнаб, Рукайя, Умм Кульсум и Фатима; только Фатима пережила отца.</div></div>
-  <div class="item"><b>Матери правоверных</b><div class="ds">Хадиджа, Сауда, Аиша, Хафса, Зайнаб бинт Хузайма, Умм Саляма, Зайнаб бинт Джахш, Джувайрия, Умм Хабиба, Сафийя и Маймуна.</div></div></div>
+ <div class="box hero art-h h-in"><h1>Библиотека</h1><figure class="aya"><p lang="ar" dir="rtl">النَّبِيُّ أَوْلَىٰ بِالْمُؤْمِنِينَ مِنْ أَنفُسِهِمْ ۖ وَأَزْوَاجُهُ أُمَّهَاتُهُمْ</p><blockquote>«Пророк ближе к верующим, чем они сами, а его жёны — их матери»</blockquote><figcaption>Коран, 33:6 (смысловой перевод)</figcaption></figure><p class="sub">Книги по направлениям: от первых шагов к серьёзному изучению.</p><svg class="art" viewBox="0 0 360 110" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M21,110V62Q21,38 48,22Q75,38 75,62V110Z" fill="#00000033" stroke="#e8c374" stroke-width="2.5"/><g transform="translate(48,62)" fill="#e8c374" opacity="0.9"><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><path d="M87,110V62Q87,38 114,22Q141,38 141,62V110Z" fill="#00000033" stroke="#e8c374" stroke-width="2.5"/><g transform="translate(114,62)" fill="#e8c374" opacity="0.9"><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><path d="M153,110V62Q153,38 180,22Q207,38 207,62V110Z" fill="#00000033" stroke="#e8c374" stroke-width="2.5"/><g transform="translate(180,62)" fill="#e8c374" opacity="0.9"><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><path d="M219,110V62Q219,38 246,22Q273,38 273,62V110Z" fill="#00000033" stroke="#e8c374" stroke-width="2.5"/><g transform="translate(246,62)" fill="#e8c374" opacity="0.9"><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><path d="M285,110V62Q285,38 312,22Q339,38 339,62V110Z" fill="#00000033" stroke="#e8c374" stroke-width="2.5"/><g transform="translate(312,62)" fill="#e8c374" opacity="0.9"><rect x="-7" y="-7" width="14" height="14"/><rect x="-7" y="-7" width="14" height="14" transform="rotate(45)"/></g><path d="M0,108H360" stroke="#e8c374" stroke-width="4"/></svg></div>
+ <div class="box"><div class="bt">Семья Пророка ﷺ</div><details class="fold" open><summary><span><b>Родители и опекуны</b><small>кто растил его</small></span></summary><ul class="ppl"><li>Абдуллах — отец</li><li>Амина — мать</li><li>Абд аль-Мутталиб — дед</li><li>Абу Талиб — дядя</li></ul></details><details class="fold"><summary><span><b>Жёны — матери верующих</b><small>11 имён</small></span></summary><ol class="ppl"><li>Хадиджа — первая, кто уверовал в него</li><li>Сауда</li><li>Аиша — передала множество хадисов</li><li>Хафса — дочь Умара, хранила свиток Корана</li><li>Зайнаб бинт Хузайма</li><li>Умм Саляма</li><li>Зайнаб бинт Джахш</li><li>Джувайрия</li><li>Умм Хабиба</li><li>Сафийя</li><li>Маймуна</li></ol><p class="ds">Да будет доволен ими Аллах.</p></details><details class="fold"><summary><span><b>Дети</b><small>3 сына и 4 дочери</small></span></summary><div class="sk-h">Сыновья</div><ul class="ppl"><li>Касим</li><li>Абдуллах</li><li>Ибрахим</li></ul><div class="sk-h">Дочери</div><ul class="ppl"><li>Зайнаб</li><li>Рукайя</li><li>Умм Кульсум</li><li>Фатима</li></ul><p class="ds">Ибрахим — сын Марии аль-Кибтийи, остальные дети — от Хадиджи. Из детей только Фатима пережила отца.</p></details><details class="fold"><summary><span><b>Внуки</b><small>самые известные</small></span></summary><ul class="ppl"><li>аль-Хасан</li><li>аль-Хусейн</li><li>Умама бинт Зайнаб</li></ul><p class="ds">Он молился, держа на руках маленькую Умаму. <em>Аль-Бухари, № 516.</em></p></details><details class="fold"><summary><span><b>Родословная</b><small>по отцу</small></span></summary><ul class="ppl"><li>Мухаммад ﷺ</li><li>сын Абдуллаха</li><li>сына Абд аль-Мутталиба</li><li>сына Хашима</li><li>сына Абд Манафа</li><li>сына Кусайя</li><li>сына Киляба</li></ul><p class="ds">Род Хашим племени Курайш, потомки Исмаила, мир ему.</p></details><details class="fold"><summary><span><b>Дяди и тётя</b><small>известные из родственников</small></span></summary><ul class="ppl"><li>Хамза — принял Ислам, пал при Ухуде</li><li>аль-Аббас — принял Ислам</li><li>Абу Талиб — опекал и защищал его</li><li>Абу Ляхаб — враждовал с призывом</li><li>Сафийя — тётя, мать аз-Зубайра</li></ul></details><details class="fold"><summary><span><b>Молочная семья</b><small>детство у бану Саад</small></span></summary><ul class="ppl"><li>Сувайба — кормила первой после матери</li><li>Халима ас-Саадийя — кормилица</li><li>аш-Шайма — молочная сестра</li><li>Хамза — также и молочный брат</li></ul></details><details class="fold"><summary><span><b>Зятья</b><small>мужья дочерей</small></span></summary><ul class="ppl"><li>Абу аль-Ас ибн ар-Раби — муж Зайнаб</li><li>Усман — муж Рукайи, затем Умм Кульсум</li><li>Али — муж Фатимы</li></ul></details></div>
+ <div class="box"><div class="bt">Десять обрадованных Раем</div><ol class="ppl"><li>Абу Бакр</li><li>Умар</li><li>Усман</li><li>Али</li><li>Тальха</li><li>аз-Зубайр</li><li>Абдуррахман ибн Ауф</li><li>Саад ибн Абу Ваккас</li><li>Саид ибн Зейд</li><li>Абу Убайда</li></ol><p class="ds">Первые четверо — праведные халифы. <em>Ат-Тирмизи, № 3747.</em></p></div>
+ <div class="box"><div class="bt">Дом Пророка ﷺ</div>
+<svg viewBox="405 20 150 62" style="width:100%;display:block" role="img" aria-label="Саманные комнаты и навес из пальмовых ветвей"><use href="#uhud" width="600" height="90"/></svg>
+<p class="ds">Художественная реконструкция.</p>
+<div class="item"><b>Мечеть</b><div class="ds">Стены из сырцового кирпича, столбы из пальмовых стволов, крыша из пальмовых ветвей. <em>Сахих аль-Бухари, № 446.</em></div></div>
+<div class="item"><b>Низкие комнаты жён</b><div class="ds">Аль-Хасан аль-Басри рассказывал, что доставал рукой до их потолка. <em>Аль-Адаб аль-муфрад, № 450.</em></div></div>
+<div class="item"><b>Пальма и волосяная ткань</b><div class="ds">Комнаты из пальмового дерева были покрыты снаружи тканью из волоса. <em>Аль-Адаб аль-муфрад, № 451.</em></div></div></div>
  <div class="box"><div class="bt">Ключевые термины</div><div id="gl"></div></div>
- <div class="box"><div class="bt">Первоисточники</div>
+ <div class="box"><div class="bt">Карта событий</div><p class="ds" style="margin-bottom:10px">Мекка, Медина, Бадр, Ухуд, Хайбар, Табук и другие места на карте Аравии.</p><button class="btn sec" id="mapbtn" aria-label="Открыть карту">Карта</button></div>
+  <div class="box"><div class="bt">Первоисточники</div>
   <p class="ds">• «Сира ан-Набавийя» — Ибн Хишам (по Ибн Исхаку)<br>• «Сахих» аль-Бухари, Книга военных походов (аль-Магази)<br>• «Зад аль-Маад» — Ибн Каййим аль-Джаузия<br>• «Ар-Рахик аль-Махтум» — Сафи ар-Рахман аль-Мубаракфури</p></div>
  <div class="box"><div class="bt">Сохранить и поделиться</div>
   <button class="btn" id="b-fav">★ Добавить в избранное ВК</button>
@@ -214,11 +421,35 @@ background:radial-gradient(circle at 50% 35%,#176240,#0a2a1b 60%,#06170f);transi
   <button class="btn" id="m-close" style="flex-basis:100%">Закрыть</button></div>
 </div></div>
 
+<div class="mbg" id="mapbg"><div class="modal mapm" role="dialog" aria-modal="true" aria-labelledby="mp-t">
+ <div class="mh"><div class="bt" id="mp-t">Карта Аравийского полуострова</div><button class="mx" id="mp-x" aria-label="Закрыть карту"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div class="mw" id="mw"><svg id="msvg" role="group" aria-label="Карта ключевых событий"></svg><div class="mz"><button id="z-in" aria-label="Приблизить">+</button><button id="z-out" aria-label="Отдалить">−</button><button id="z-home" aria-label="Сбросить вид">⌂</button></div></div>
+ <div class="mleg"><span><i class="dot" style="background:var(--g)"></i>Мекка и основы</span><span><i class="dot" style="background:var(--r)"></i>Сражения и осады</span><span><i class="dot" style="background:var(--a)"></i>Мир и дипломатия</span><span style="flex-basis:100%;opacity:.8">Координаты по справочным данным (Wikipedia, GeoNames); контур берегов схематичный.</span></div>
+ <div class="mc" id="mc"></div>
+</div></div>
+
+<div class="mbg" id="skybg"><div class="modal" role="dialog" aria-modal="true" aria-label="Оформление">
+ <div class="grab"></div><div class="bt" style="margin:0">Оформление</div>
+<div class="sk-h">Что показывать</div><div class="sk-row"><span>Картинки<small>Небо, пейзажи и рисунки карточек</small></span><button class="sw" id="sk-img" role="switch" aria-label="Картинки"></button></div>
+<div class="sk-row"><span>Аяты<small>Аяты Корана вверху вкладок</small></span><button class="sw" id="sk-ay" role="switch" aria-label="Аяты"></button></div>
+ <div class="sk-h">Цвета шапки</div><div class="sw-row" id="sk-th"><button data-v="sky"><i style="background:linear-gradient(#8ccbee,#fff0d0)"></i>Живое небо</button><button data-v="emerald"><i style="background:linear-gradient(135deg,#0b3d30,#178567)"></i>Изумруд</button><button data-v="sunset"><i style="background:linear-gradient(135deg,#4b2a5e,#c2603f)"></i>Закат</button><button data-v="indigo"><i style="background:linear-gradient(135deg,#10163a,#3b4a8a)"></i>Звёздная ночь</button><button data-v="sand"><i style="background:linear-gradient(135deg,#f7ecd0,#e3c98f)"></i>Пергамент</button></div>
+  <div id="sk-live"><div class="sk-h">Какое небо показывать</div><div class="per-f sk-big" id="sk-mode"><button data-v="auto">🕒 Как за окном<small>меняется по часам телефона</small></button><button data-v="day">☀️ Всегда день<small>солнце и облака</small></button><button data-v="night">🌙 Всегда ночь<small>луна и звёзды</small></button></div><div class="sk-row"><span>Движение облаков<small>Медленный дрейф</small></span><button class="sw" id="sk-c" role="switch" aria-label="Движение облаков" aria-checked="false"></button></div>
+ <div class="sk-row"><span>Мерцание звёзд<small>Ночью</small></span><button class="sw" id="sk-s" role="switch" aria-label="Мерцание звёзд" aria-checked="false"></button></div>
+ </div><div class="sk-h">Картинка</div><div class="per-f" id="sk-scene"><button data-v="oasis">🌴 Оазис</button><button data-v="uhud">⛰ Ухуд и дом Пророка ﷺ</button><button data-v="mecca">🕋 Мекка</button><button data-v="hira">🌙 Гора Хира</button><button data-v="caravan">🐪 Караван</button></div><div class="sk-h">Смена аятов на всех вкладках</div><div class="per-f" id="sk-aya"><button data-v="0">Не менять</button><button data-v="15">15 секунд</button><button data-v="60">1 минута</button><button data-v="300">5 минут</button><button data-v="3600">Каждый час</button><button data-v="86400">Раз в день</button></div>
+  <button class="btn" id="sk-close" style="margin-top:10px">Готово</button>
+</div></div>
+
+<div class="mbg" id="perbg"><div class="modal" role="dialog" aria-modal="true" aria-label="Период и вехи">
+<div class="grab"></div><div class="bt" style="margin:0">Период и вехи</div>
+<div class="sk-h">Период</div><div id="per-list"></div>
+<div class="sk-h">Тип события</div><div class="per-f" id="per-f"></div>
+<button class="btn" id="per-close" style="margin-top:12px"></button></div></div>
 <nav class="nav" id="nav">
  <button class="act" data-p="p-tl"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Хронология</span></button>
- <button data-p="p-st"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Статистика</span></button>
+ <button data-p="p-nr"><svg viewBox="0 0 24 24"><path d="M12 21C5 16 3 12 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.500C21 12 19 16 12 21z"/></svg><span>Его нрав</span></button>
+  <button data-p="p-st"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Статистика</span></button>
  <button data-p="p-qz"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Викторина</span></button>
- <button data-p="p-in"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg><span>Справочник</span></button>
+ <button data-p="p-in"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg><span>Библиотека</span></button>
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -232,13 +463,13 @@ const EV=[
 [5,"619–621 гг.","m","Важнейшие вехи","Таиф, аль-Исра ва-ль-Мирадж и присяги при Акабе","После отказа жителей Таифа — Ночное перенесение и вознесение, предписание пятикратного намаза и первые присяги ясрибцев.","Во время Ночного перенесения был предписан пятикратный намаз. Хронологию этих событий историки расставляют по-разному. В сезоны хаджа жители Ясриба приняли ислам и принесли присягу при Акабе (в первый раз — 12 человек), обещав защищать Пророка ﷺ.","Сахих аль-Бухари, № 3887, 3892; Ибн Хишам, т. 2."],
 [6,"622 г. (1-й год хиджры)","m","Переселение","Великая Хиджра в Медину","Переселение Пророка ﷺ и Абу Бакра из Мекки в Медину — начало исламского летоисчисления.","Три дня они укрывались в пещере Саур, затем благополучно достигли Ясриба, который стал Мадинат ан-Наби. Была построена Мечеть Пророка, установлено братство мухаджиров и ансаров и составлена Мединская конституция.","Сахих аль-Бухари, № 3905; Ибн Хишам, т. 2."],
 [7,"623 г. (2 г. х.)","p","Поход без боя","Первые походы: аль-Абва (Ваддан)","Первый выход Пророка ﷺ во главе отряда завершился договором о ненападении с Бану Дамра.","Цель первых выходов (аль-Абва, Буват, аль-Ушайра) — показать курайшитам, что торговые пути в Шам для них небезопасны, и заключить договоры с соседними племенами.","Ибн Хишам, т. 2; «Ар-Рахик аль-Махтум»."],
-[8,"Рамадан 2 г. х. (март 624 г.)","b","Сражение","Битва при Бадре (Яум аль-Фуркан)","313 сподвижников против около тысячи мекканцев — решающая победа мусульман.","Мусульмане вышли к каравану Абу Суфьяна, но встретили армию курайшитов. Мекканцы потеряли 70 убитыми и 70 пленными, среди павших был Абу Джахль. Коран назвал этот день Днём Различения.","Сахих аль-Бухари, № 3951; Коран, сура 8."],
+[8,"Рамадан 2 г. х. (март 624 г.)","b","Сражение","Битва при Бадре (Яум аль-Фуркан)","313 сподвижников против около тысячи мекканцев — решающая победа мусульман.","Мусульмане вышли к каравану Абу Суфьяна, но встретили армию курайшитов. Мекканцы потеряли 70 убитыми и 70 пленными, среди павших был Абу Джахль. Коран назвал этот день Днём Различения.","Сахих аль-Бухари, № 3986; Коран, сура 8."],
 [9,"2 г. х. (624 г.)","b","Осада","Бану Кайнука","Осада квартала племени, нарушившего Мединский договор.","После двух недель осады племя сдалось и по условиям капитуляции покинуло Медину со своим имуществом. Даты событий в источниках различаются.","Ибн Хишам, т. 2; Сахих Муслим, № 1766."],
 [10,"Шавваль 3 г. х. (март 625 г.)","b","Сражение","Битва при горе Ухуд","Тяжёлое сражение с 3000 мекканцев; из-за оставленного поста лучников исход обернулся потерями.","Мусульмане сначала побеждали, но лучники покинули холм Айнейн, и конница Халида ибн аль-Валида ударила с тыла. Пали 70 сподвижников, включая Хамзу. Пророк ﷺ был ранен, но войско избежало разгрома.","Сахих аль-Бухари, № 4043; Коран, 3:121–179."],
 [11,"Раби аль-авваль 4 г. х. (625 г.)","b","Осада","Бану ан-Надир","После раскрытия заговора против жизни Пророка ﷺ племя было осаждено и выселено.","Получив откровение о замысле, Пророк ﷺ покинул их квартал и предъявил ультиматум. После короткой осады племя ушло в Хайбар и Шам.","Сахих аль-Бухари, № 4028; Коран, сура 59."],
 [12,"5 г. х. (627 г.)","b","Поход","Бану аль-Мусталик (аль-Мурайси)","Упреждающий поход против племени, собиравшего ополчение.","На обратном пути лицемеры распространили клевету на Аишу (аль-Ифк). Её невиновность подтвердили аяты суры «ан-Нур». Историки расходятся, относить ли поход к 5-му или 6-му году.","Сахих аль-Бухари, № 4141; Коран, 24:11–20."],
 [13,"Шавваль 5 г. х. (627 г.)","b","Сражение","Битва у рва (аль-Хандак)","Оборона Медины от коалиции племён с помощью рва, вырытого по совету Сальмана аль-Фариси.","Коалиция около месяца осаждала город, не сумев преодолеть ров. После ураганного ветра и раздоров осаждавшие отступили. Пророк ﷺ сказал, что теперь мусульмане пойдут на них, а не они на мусульман.","Сахих аль-Бухари, № 4109; Коран, сура 33."],
-[14,"Зу-ль-када 5 г. х. (627 г.)","b","Осада","Бану Курайза","Осада крепости племени, нарушившего договор в разгар Битвы у рва.","После капитуляции приговор вынес Саад ибн Муаз, бывший союзник племени из Аус, по нормам их собственного Писания.","Сахих аль-Бухари, № 4121; Ибн Хишам, т. 3."],
+[14,"Зу-ль-када 5 г. х. (627 г.)","b","Осада","Бану Курайза","Осада крепости племени, нарушившего договор в разгар Битвы у рва.","После капитуляции приговор вынес Саад ибн Муаз, бывший союзник племени из Аус, и Пророк ﷺ одобрил это решение.","Сахих аль-Бухари, № 4121; Ибн Хишам, т. 3."],
 [15,"Зу-ль-када 6 г. х. (март 628 г.)","p","Мирный договор","Худайбийское перемирие","Около 1400 паломников дошли до Мекки и заключили десятилетний мир без боя.","Коран назвал договор «Явной победой». Благодаря миру ислам свободно распространялся по Аравии. Под деревом в Худайбии сподвижники принесли присягу довольства (Байат ар-Ридван).","Сахих аль-Бухари, № 2731; Коран, сура 48."],
 [16,"Мухаррам 7 г. х. (628 г.)","b","Сражение","Поход на Хайбар","Взятие крепостей оазиса — центра подстрекательства против Медины.","После падения крепостей жители остались на земле, отдавая мусульманам половину урожая. При штурме аль-Камуса отличился Али ибн Абу Талиб.","Сахих аль-Бухари, № 4210; Сахих Муслим, № 1807."],
 [17,"6–7 гг. х. (628–629 гг.)","p","Дипломатия","Послания правителям и умра аль-када","Послания с призывом к исламу отправлены Ираклию, Хосрову, Мукаукису и Наджаши.","В зу-ль-каде 7 г. х. Пророк ﷺ и сподвижники беспрепятственно вошли в Мекку и совершили малое паломничество по условиям Худайбийского договора.","Сахих аль-Бухари, № 7, 4251; Ибн Хишам, т. 3."],
@@ -249,8 +480,36 @@ const EV=[
 [22,"9–11 гг. х. (630–632 гг.)","m","Завершение миссии","Год делегаций, Прощальный хадж и кончина","Принятие ислама племенами Аравии, Прощальный хадж и кончина в Медине в 11 г. х.","На горе Арафат Пророк ﷺ произнёс проповедь о равенстве людей и неприкосновенности жизни и имущества; был ниспослан аят 5:3. Он скончался в Медине в понедельник, 12 раби аль-авваль 11 г. х. (июнь 632 г.) в возрасте 63 лунных лет.","Сахих аль-Бухари, № 4406, 4454; Ибн Хишам, т. 4."]
 ].map(a=>({id:a[0],y:a[1],t:a[2],g:a[3],h:a[4],d:a[5],f:a[6],s:a[7]}));
 
+// дополнительные события (дробные номера сохраняют прежний прогресс и избранное)
+[[3.5,'ок. 613 г.','m','Открытый призыв','Призыв с горы Сафа','Пророк ﷺ поднялся на Сафу и открыто предостерёг курайшитов.','После повеления предостеречь ближайших родственников он созвал роды курайшитов. Они признали, что не слышали от него лжи, но Абу Лахаб отверг призыв.','Сахих аль-Бухари, № 4770; Коран, 26:214.'],
+[4.5,'619 г.','m','Год скорби','Смерть Абу Талиба и Хадиджи','Пророк ﷺ лишился защитника и верной супруги.','Абу Талиб защищал племянника от курайшитов. Хадиджа первой поверила ему и поддерживала его. После их смерти притеснения усилились.','Сахих аль-Бухари, № 3884, 3896.'],
+[6.5,'622 г. (1 г. х.)','m','Община','Мечеть и братство в Медине','Построена мечеть, а мухаджиры и ансары стали братьями.','Пророк ﷺ сам носил камни вместе со сподвижниками. Ансары делились с переселенцами жильём и имуществом.','Сахих аль-Бухари, № 428, 3780.'],
+[7.5,'2 г. х. (624 г.)','m','Поклонение','Смена киблы','Киблой вместо Иерусалима стала Кааба.','Около шестнадцати или семнадцати месяцев после Хиджры молились в сторону Иерусалима, затем было ниспослано повеление обратиться к Каабе.','Сахих аль-Бухари, № 399; Коран, 2:144.'],
+[7.6,'2 г. х. (624 г.)','m','Поклонение','Предписан пост в Рамадан','Пост месяца Рамадан стал обязательным.','Во второй год хиджры мусульманам был предписан пост месяца, в котором был ниспослан Коран.','Коран, 2:183–185.'],
+[10.5,'4 г. х. (625 г.)','b','Испытание','Ар-Раджи и Бир Мауна','Гибель посланных учить Корану и исламу.','В двух случаях сподвижников предали и убили. Пророк ﷺ глубоко скорбел и в течение месяца взывал в намазе против виновных племён.','Сахих аль-Бухари, № 4086, 4090.'],
+[21.5,'10 г. х. (632 г.)','m','Семья','Смерть сына Ибрахима','Пророк ﷺ плакал, но говорил лишь угодное Аллаху.','В день смерти Ибрахима случилось солнечное затмение. Пророк ﷺ разъяснил, что солнце и луна не затмеваются из-за чьей-либо смерти или жизни.','Сахих аль-Бухари, № 1043, 1303.']
+].forEach(a=>EV.push({id:a[0],y:a[1],t:a[2],g:a[3],h:a[4],d:a[5],f:a[6],s:a[7]}));
+EV.sort((a,b)=>a.id-b.id);
+const MORE={"1": "Первой после матери его кормила Сувайба, затем Халима из племени Бану Саад. Мать умерла в аль-Абва, когда ему было около шести лет.", "2": "До брака он водил торговый караван Хадиджи в Шам.", "3": "Вернувшись, он попросил укрыть его; Хадиджа успокоила его и отвела к Вараке ибн Науфалю.", "3.5": "Так начался открытый призыв, и давление курайшитов усилилось.", "4": "Среди переселенцев были Усман и его жена Рукайя; перед Наджаши говорил Джафар ибн Абу Талиб.", "4.5": "Вскоре после этого он отправился в Таиф искать поддержки.", "5": "Во второй присяге при Акабе участвовали 73 мужчины и две женщины.", "6": "Сначала он остановился в Кубе, где заложил мечеть, а в Медине гостил у Абу Айюба аль-Ансари.", "6.5": "Участок для мечети принадлежал двум сиротам, и Пророк ﷺ заплатил за него.", "7": "Знамя в этом походе нёс Хамза.", "7.5": "Молящиеся в мечети Куба, получив известие, повернулись к Каабе прямо во время утреннего намаза.", "7.6": "Тогда же было предписано подаяние разговения (закят аль-фитр).", "8": "Битва произошла 17 рамадана. Некоторые пленные выкупили себя, обучив грамоте детей мусульман.", "9": "Поводом стал конфликт на рынке этого племени.", "10": "Лучниками командовал Абдуллах ибн Джубайр.", "10.5": "У Бир Мауны погибли около семидесяти чтецов Корана.", "11": "Об их изгнании говорится в суре «аль-Хашр».", "12": "После похода Пророк ﷺ женился на Джувайрии, и мусульмане отпустили пленных из её племени.", "13": "Нуайм ибн Масуд посеял недоверие между союзниками, а затем поднялся сильный ветер.", "14": "Осада длилась около двадцати пяти дней.", "15": "По договору мусульмане вернулись без умры, чтобы совершить её через год.", "16": "Пророк ﷺ вручил знамя Али, сказав, что тот любит Аллаха и Его посланника.", "17": "Послание Ираклию доставил Дихья аль-Кальби.", "18": "Командующими были назначены Зейд ибн Хариса, Джафар ибн Абу Талиб и Абдуллах ибн Раваха.", "19": "Пророк ﷺ вошёл в город, смиренно склонив голову, и читал суру «аль-Фатх».", "20": "Добычу разделили в аль-Джиране, после чего он совершил умру.", "21": "В Табуке мусульмане провели около двадцати дней.", "21.5": "Ибрахим был сыном Марии и умер в младенчестве.", "22": "В прощальной проповеди он завещал беречь жизнь, имущество и честь людей и хорошо обращаться с женщинами."};
+EV.forEach(e=>{if(MORE[e.id])e.f+='\n\n'+MORE[e.id]});
+
 // [вопрос, верный ответ, 3 неверных]
 const QZ=[
+["С какой горы Пророк ﷺ открыто призвал курайшитов?", "Сафа", "Марва", "Ухуд", "Нур"],
+["Как называют год смерти Абу Талиба и Хадиджи?", "Год скорби", "Год Слона", "Год делегаций", "Год единства"],
+["Что стало киблой после Иерусалима?", "Кааба", "Мечеть Куба", "Гора Арафат", "Долина Мина"],
+["В каком году хиджры предписан пост в Рамадан?", "Во втором", "В первом", "В пятом", "В десятом"],
+["Сколько лет Анас служил Пророку ﷺ?", "Десять", "Три", "Пять", "Двадцать"],
+["Чем, по словам Аиши, был нрав Пророка ﷺ?", "Кораном", "Поэзией", "Обычаями курайшитов", "Молчанием"],
+["Кто из детей пережил Пророка ﷺ?", "Фатима", "Зайнаб", "Ибрахим", "Рукайя"],
+["Какое затмение случилось в день смерти Ибрахима?", "Солнечное", "Лунное", "Затмения не было", "Оба сразу"],
+["Кого Пророк ﷺ держал на руках во время молитвы?", "Умаму", "Аишу", "Асму", "Сафийю"],
+["Кто посоветовал вырыть ров вокруг Медины?", "Сальман аль-Фариси", "Билял", "Анас", "Абу Зарр"],
+["Кто принял знамя в битве при Муте после трёх командиров?", "Халид ибн аль-Валид", "Усама", "Амр ибн аль-Ас", "Али"],
+["Кто произнёс азан с крыши Каабы после открытия Мекки?", "Билял", "Абу Бакр", "Умар", "Усман"],
+["Где укрылись Пророк ﷺ и Абу Бакр во время Хиджры?", "В пещере Саур", "В пещере Хира", "В Таифе", "В Кубе"],
+["Сколько сподвижников было при Бадре (примерно)?", "313", "70", "1400", "10000"],
+
 ["Сколько лет длился мирный призыв в Мекке до Хиджры?","13 лет","10 лет","15 лет","23 года"],
 ["В каком году хиджры произошла битва при Бадре?","Во 2-м","В 1-м","В 3-м","В 5-м"],
 ["Кто предложил вырыть ров вокруг Медины?","Сальман аль-Фариси","Халид ибн аль-Валид","Абу Убайда ибн аль-Джаррах","Саад ибн Муаз"],
@@ -278,7 +537,7 @@ const QZ=[
 ["Сколько мусульман сражалось при Бадре?","313","100","700","1400"],
 ["Какая ошибка привела к потерям при Ухуде?","Лучники покинули холм Айнейн","Не хватило стрел","Войско отказалось сражаться","Командир перешёл к врагу"],
 ["Кто принял знамя при Муте и вывел войско из окружения?","Халид ибн аль-Валид","Али ибн Абу Талиб","Амр ибн аль-Ас","Саад ибн Абу Ваккас"],
-["Что сказал Пророк ﷺ жителям Мекки в день её открытия?","«Идите, вы свободны!»","«Выплатите дань»","«Покиньте город»","«Ваше имущество община заберёт»"],
+["Что, по рассказу Ибн Хишама, сказал Пророк ﷺ мекканцам в день открытия Мекки?","«Идите, вы свободны!»","«Выплатите дань»","«Покиньте город»","«Ваше имущество община заберёт»"],
 ["Как звали двоюродного брата Пророка ﷺ, прозванного толкователем Корана?","Абдуллах ибн Аббас","Хамза ибн Абд аль-Мутталиб","Абу Талиб","Абу Лахаб"],
 ["Какая из дочерей Пророка ﷺ пережила его?","Фатима","Зайнаб","Рукайя","Умм Кульсум"],
 ["Кто пожертвовал на армию Табука всё своё имущество?","Абу Бакр ас-Сиддик","Умар ибн аль-Хаттаб","Тальха ибн Убайдуллах","Абдуррахман ибн Ауф"],
@@ -289,6 +548,8 @@ const QZ=[
 ["Кто был главным писцом откровений и позже собирал Коран воедино?","Зейд ибн Сабит","Абдуллах ибн Масуд","Убай ибн Кааб","Муаз ибн Джабаль"]
 ];
 
+// без повторов
+[...'x'].forEach(()=>{const D=['Кто предложил вырыть ров','Кто принял знамя при Муте и вывел','Какая из дочерей','Сколько мусульман сражалось при Бадре'];for(let i=QZ.length;i--;)if(D.some(d=>QZ[i][0].startsWith(d)))QZ.splice(i,1)});
 const GL=[["Хиджра","Переселение из Мекки в Медину в 622 г.; начало исламского календаря."],["Мухаджиры","Переселенцы из Мекки."],["Ансары","«Помощники» — жители Медины из племён Аус и Хазрадж."],["Сахаба","Сподвижники: видевшие Пророка ﷺ, уверовавшие в него и умершие мусульманами."],["Ахль аль-Бейт","Семья Пророка ﷺ."],["Газават","Поход, в котором Пророк ﷺ участвовал лично."],["Сарийя","Отряд, отправленный Пророком ﷺ под командой сподвижника."],["Байат","Присяга на верность (при Акабе, в Худайбии)."],["Фатх","Победа, открытие: Худайбия и взятие Мекки."],["Ам аль-хузн","Год скорби, 10-й год пророчества."],["Асхаб ас-Суффа","Бедные сподвижники, жившие при Мечети Пророка ﷺ."],["Ам аль-вуфуд","Год делегаций, 9 г. х."]];
 
 const $=s=>document.querySelector(s);
@@ -300,8 +561,8 @@ function el(t,c,x){const n=document.createElement(t);if(c)n.className=c;if(x!=nu
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2000)}
 
 let favs=store.get('sira_favs',[]),read=store.get('sira_read',[]),filter='all',query='',cur=null,fs=15;
-const FILTERS=[["all","Все вехи"],["m","Мекка и основы"],["b","Сражения и осады"],["p","Мир и дипломатия"],["fav","★ Избранное"]];
-const open={1:false,2:true,3:true};
+const FILTERS=[["all","Все"],["m","Ключевые вехи"],["b","Сражения и осады"],["p","Мир и дипломатия"],["fav","★ Избранное"]];
+const open={1:false,2:false,3:false,4:false};
 
 function progress(){const p=Math.round(read.length/EV.length*100);$('#prog-t').textContent=read.length+' из '+EV.length+' ('+p+'%)';$('#prog-f').style.width=p+'%'}
 function daily(){const e=EV[Math.floor(Date.now()/864e5)%EV.length];$('#d-t').textContent=e.h;$('#d-d').textContent=e.d;$('#daily').onclick=()=>openModal(e.id)}
@@ -312,27 +573,42 @@ function hl(node,text){
  if(i<0||norm(text).length!==text.length){node.textContent=text;return}
  node.append(text.slice(0,i));const m=el('mark','',text.slice(i,i+query.length));node.append(m,text.slice(i+query.length))
 }
+const ICON={sun:'M3 19h18M7 19a5 5 0 0 1 10 0M12 7v3M5 11l2 2M19 11l-2 2',ring:'M9 9a6 6 0 1 0 .01 0M15 9a6 6 0 1 0 .01 0',cave:'M2 20L12 4l10 16zM9 20v-3a3 3 0 0 1 6 0v3',talk:'M4 5h16v11H10l-5 4v-4H4z',ship:'M3 15h18l-3 5H6zM12 3v12M12 4l6 8h-6',star:'M12 3l2.5 6 6.500.5-5 4.3 1.6 6.500L12 16.8 6.400 20.3 8 13.8 3 9.500 9.500 9z',road:'M8 3L4 21M16 3l4 18M12 5v2M12 11v2M12 17v2',mosque:'M3 21h18M6 21v-7a6 6 0 0 1 12 0v7M12 8V4M10 21v-3a2 2 0 0 1 4 0v3',kaaba:'M5 8l7-4 7 4v11l-7 2-7-2zM5 11l7 2 7-2M12 13v8',moon:'M19 15A8 8 0 1 1 10 4a7 7 0 0 0 9 11z',shield:'M12 3l8 3v5c0 5-3 8-8 10-5-2-8-5-8-10V6z',wall:'M3 19h18M4 19v-9h3v3h3v-3h4v3h3v-3h3v9',scroll:'M6 3h12v15a3 3 0 0 1-3 3H6zM9 8h6M9 12h6M9 16h4',mail:'M3 6h18v12H3zM3 7l9 7 9-7',heart:'M12 20C5 15 3 12 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3.500-2 6.500-9 11.500z',tent:'M2 20L12 5l10 15zM12 5v15'};
+const ART={1:['sun','Рождение','a'],2:['ring','Брак','a'],3:['cave','Пещера Хира','n'],3.5:['talk','Открытый призыв','m'],4:['ship','Переселение за море','s'],4.5:['heart','Год печали','g'],5:['star','Ночное путешествие и присяга','n'],6:['road','Хиджра','a'],6.5:['mosque','Мечеть','m'],7:['tent','Первый поход','s'],7.5:['kaaba','Кибла','m'],7.6:['moon','Пост в Рамадан','n'],8:['shield','Битва','r'],9:['wall','Осада','r'],10:['shield','Битва при Ухуде','r'],10.5:['heart','Трагедия','g'],11:['wall','Осада','r'],12:['tent','Поход','s'],13:['wall','Битва у рва','r'],14:['wall','Осада','r'],15:['scroll','Мирный договор','m'],16:['wall','Крепости Хайбара','r'],17:['mail','Письма правителям','s'],18:['shield','Битва при Муте','r'],19:['kaaba','Открытие Мекки','m'],20:['shield','Хунайн и Таиф','r'],21:['tent','Поход на Табук','s'],21.5:['heart','Утрата','g'],22:['kaaba','Прощальный хадж','a']};
+function art(e){const [k,name,c]=ART[e.id]||['star','Событие','m'],a=el('div','art art-'+c);a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICON[k]+'"/></svg>';a.append(el('span','',name));return a}
 function card(e,i,anim){
- const c=el('button','cd '+(e.t==='m'?'':e.t));
+ const c=el('button','cd '+(e.t==='m'?'':e.t));c.dataset.id=e.id;
  c.style.animationDelay=Math.min(i,8)*.03+'s';if(!anim)c.style.animation='none';
  const top=el('div','top');top.append(el('span','yr',e.y),el('span','bg',e.g));
  const h=el('div','tt');hl(h,e.h);const d=el('div','ds');hl(d,e.d);
  const hint=el('div','hint');hint.append(el('span','',read.includes(e.id)?'✓ Изучено · подробнее →':'Подробнее и источник →'));
  if(favs.includes(e.id))hint.append(el('span','','★'));
- c.append(top,h,d,hint);c.onclick=()=>openModal(e.id);return c
+ c.append(art(e),top,h,d,hint);c.onclick=()=>openModal(e.id);return c
 }
 function render(anim=true){
  const box=$('#tl');box.innerHTML='';
- const list=EV.filter(e=>(filter==='all'||(filter==='fav'?favs.includes(e.id):e.t===filter))&&(!query||norm(e.y+' '+e.h+' '+e.d+' '+e.f+' '+e.g).includes(query)));
+ const list=EV.filter(e=>(filter==='all'||(filter==='fav'?favs.includes(e.id):e.t===filter))&&(e.id>=PER[per][2]&&e.id<=PER[per][3])&&(!query||norm(e.y+' '+e.h+' '+e.d+' '+e.f+' '+e.g).includes(query)));
+ if(filter!=='all'){const x=el('button','back','← Назад к периодам');x.onclick=()=>$('#fl').children[0].click();box.append(x)}
  if(!list.length){const n=el('div','box',filter==='fav'&&!query?'В избранном пока пусто. Откройте событие и нажмите «В избранное».':'Ничего не найдено.');n.style.textAlign='center';box.append(n);return}
- if(filter==='all'&&!query){
-  [[1,'До пророчества (570–610)',e=>e.id<=2],[2,'Мекканский период (13 лет)',e=>e.id>=3&&e.id<=5],[3,'Мединский период и завершение',e=>e.id>=6]].forEach(([n,title,fn])=>{
-   const items=list.filter(fn);const hd=el('button','stage');hd.append(el('div','',title),el('span','',items.filter(e=>read.includes(e.id)).length+'/'+items.length+' · '+(open[n]?'▲':'▼')));
-   const l=el('div','stage-l'+(open[n]?'':' closed'));items.forEach((e,i)=>l.append(card(e,i,anim)));
-   hd.onclick=()=>{open[n]=!open[n];render(false)};box.append(hd,l)});
-  return}
+ chips();
+ if(filter==='all'&&!query&&!per){
+  const S=[[1,'До пророчества','570–610',1,2,'M3 20h18M6 20a6 6 0 0 1 12 0M12 5v4M5 9l2 2M19 9l-2 2'],[2,'Мекка','610–622',3,5.9,'M4 8l8-4 8 4v12H4zM4 11l8-3 8 3M12 4v16'],[3,'Медина','622–632',6,22,'M3 21h18M5 21v-7a7 7 0 0 1 14 0v7M12 7V3M10 21v-4a2 2 0 0 1 4 0v4'],[4,'Все события','570–632',1,22,'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01']];
+  const go=(n,pop)=>{if(n&&!pop)try{history.pushState({per:n},'')}catch(e){}window.siraBack=()=>go(0,true);open[1]=open[2]=open[3]=open[4]=false;if(n)open[n]=true;render(false);$('#tl').scrollIntoView({block:'start'})};
+  const cur=S.find(s=>open[s[0]]);
+  if(!cur){const g=el('div','tiles');
+   const tile=(d,name,sub,fn)=>{const b=el('button','tile');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';b.append(el('b','',name),el('small','',sub));b.onclick=fn;g.append(b)};
+   S.forEach(([n,name,years,a,z,d])=>{const it=EV.filter(e=>e.id>=a&&e.id<=z);tile(d,name,years+' · '+it.filter(e=>read.includes(e.id)).length+'/'+it.length,()=>go(n))});
+         box.append(g);return}
+  const back=el('button','back','← Назад к периодам');back.type='button';back.onclick=()=>history.state&&history.state.per?history.back():go(0);
+  box.append(back,el('h2','per-h',cur[1]+', '+cur[2]+' гг.'));
+  list.filter(e=>e.id>=cur[3]&&e.id<=cur[4]).forEach((e,i)=>box.append(card(e,i,anim)));const b2=back.cloneNode(true);b2.onclick=back.onclick;box.append(b2);return}
  list.forEach((e,i)=>box.append(card(e,i,anim)))
 }
+function chips(){const box=$('#act-f');box.innerHTML='';
+ const add=(t,off)=>{const b=el('button','chip-x',t+'  ✕');b.setAttribute('aria-label','Убрать фильтр: '+t);b.onclick=off;box.append(b)};
+ if(per)add(PER[per][0],()=>perSet(0));
+ if(filter!=='all')add(FILTERS.find(f=>f[0]===filter)[1],()=>$('#fl').children[0].click());
+ const n=$('#f-n');n.textContent=box.children.length;n.hidden=!box.children.length}
 function buildFilters(){const fl=$('#fl');FILTERS.forEach(([k,t])=>{const b=el('button','fb'+(k==='all'?' act':''),t);b.onclick=()=>{filter=k;fl.querySelectorAll('.fb').forEach(x=>x.classList.remove('act'));b.classList.add('act');render()};fl.append(b)})}
 
 function openModal(id){
@@ -390,15 +666,52 @@ function quiz(){
 function share(msg){
  if(inVK()){vk('VKWebAppShare',{link:location.href});return}
  if(navigator.share){navigator.share({text:msg||'Сира Пророка ﷺ',url:location.href}).catch(()=>{});return}
- try{navigator.clipboard.writeText((msg?msg+' ':'')+location.href);toast('Ссылка скопирована')}catch(e){toast('Скопируйте ссылку из адресной строки')}
+ const no=()=>toast('Скопируйте ссылку из адресной строки');try{navigator.clipboard.writeText((msg?msg+' ':'')+location.href).then(()=>toast('Ссылка скопирована'),no)}catch(e){no()}
 }
 $('#b-share').onclick=()=>share();
 $('#b-fav').onclick=()=>inVK()?vk('VKWebAppAddToFavorites'):toast('Работает внутри приложения ВКонтакте');
 $('#b-home').onclick=()=>inVK()?vk('VKWebAppAddToHomeScreen'):toast('Откройте в мобильном клиенте ВК');
 
-$('#nav').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
- document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act'));document.querySelectorAll('#nav button').forEach(n=>n.classList.remove('act'));
- $('#'+b.dataset.p).classList.add('act');b.classList.add('act');if(b.dataset.p==='p-st')donut(true);window.scrollTo({top:0})};
+const TABS=['p-tl','p-nr','p-st','p-qz','p-in'],curTab=()=>TABS.findIndex(id=>$('#'+id).classList.contains('act'));
+const POS={};
+function showTab(id,dir,quiet){
+  const old=TABS[curTab()];if(old)POS[old]=scrollY;
+ document.querySelectorAll('.pg').forEach(p=>p.classList.remove('act','go-l','go-r','nofx'));
+ document.querySelectorAll('#nav button').forEach(n=>{const on=n.dataset.p===id;n.classList.toggle('act',on);on?n.setAttribute('aria-current','page'):n.removeAttribute('aria-current')});
+ const pg=$('#'+id);pg.classList.add('act');if(quiet)pg.classList.add('nofx');else if(dir)pg.classList.add(dir>0?'go-r':'go-l');
+ if(id==='p-st')donut(true);window.scrollTo({top:POS[id]||0,behavior:'instant'});vk('VKWebAppTapticSelectionChanged')}
+$('#nav').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const i=TABS.indexOf(b.dataset.p),c=curTab();
+ if(i===c){window.scrollTo({top:0,behavior:'smooth'});return}showTab(b.dataset.p,i-c)};
+// свайпы: страница следует за пальцем, рядом виден соседний экран
+let sx=0,sy=0,st=0,sOk=false,dg=null,busy=false;const MAIN=()=>$('main');
+function swBlocked(t){for(let n=t;n&&n!==document.body&&n.nodeType===1;n=n.parentElement){
+ if(n.matches('.stabs,.fl,#mw,input,textarea,.mbg,.modal'))return true;
+ const o=getComputedStyle(n).overflowX;if((o==='auto'||o==='scroll')&&n.scrollWidth>n.clientWidth)return true}return false}
+document.addEventListener('touchstart',e=>{sOk=false;if(busy||e.touches.length!==1)return;const t=e.touches[0];
+ if(document.querySelector('.mbg.open,.dr.open')||(!sp.classList.contains('hide')&&sp.style.display!=='none'))return;
+ if(t.clientX<24||t.clientX>innerWidth-24||swBlocked(e.target))return;
+ sx=t.clientX;sy=t.clientY;st=Date.now();sOk=true},{passive:true});
+function dragSet(dx){const d=dg,dir=dx<0?1:-1,tg=d.cur+dir,ok=!!TABS[tg];
+ if(d.dir!==dir){if(d.nb){d.nb.style.cssText='';d.nb=null}d.dir=dir;
+  if(ok){const m=MAIN(),nb=$('#'+TABS[tg]);m.style.position='relative';nb.style.cssText='display:block;position:absolute;left:0;right:0;top:'+(scrollY-(POS[TABS[tg]]||0))+'px;animation:none;pointer-events:none';d.nb=nb}}
+ const a=Math.abs(dx),x=Math.sign(dx)*(ok?a*(1-a/(d.w*4)):a*.22*(1-a/(d.w*2))),k=Math.min(1,Math.abs(x)/d.w);d.x=x;navMark(ok&&k>.45?tg:d.cur);
+ d.pg.style.cssText='animation:none;transition:none;transform:translateX('+x+'px);opacity:'+(1-.45*k);
+ if(d.nb)d.nb.style.cssText+=';transition:none;transform:translateX('+(x+dir*d.w)+'px);opacity:'+(.55+.45*k)}
+document.addEventListener('touchmove',e=>{if(!sOk)return;const t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+ if(!dg){if(Math.abs(dx)<10&&Math.abs(dy)<10)return;if(Math.abs(dx)<1.3*Math.abs(dy)){sOk=false;return}
+  const c=curTab();dg={cur:c,pg:$('#'+TABS[c]),w:MAIN().clientWidth,dir:0,nb:null,x:0};document.documentElement.style.overflowX='hidden'}
+ if(e.cancelable)e.preventDefault();const now=Date.now();(dg.h=dg.h||[]).push([now,t.clientX]);while(dg.h.length>2&&now-dg.h[0][0]>100)dg.h.shift();dragSet(dx-(dx>0?10:-10))},{passive:false});
+function dragEnd(dx,cancel){const d=dg;dg=null;sOk=false;if(!d)return;busy=true;
+ const h=d.h||[],a=h[0],z=h[h.length-1],sv=a&&z&&Date.now()-z[0]<80?(z[1]-a[1])/Math.max(16,z[0]-a[0]):0,f=-sv*d.dir,v=Math.abs(sv),
+  go=!cancel&&d.nb&&f>-.2&&(Math.abs(d.x)>d.w*.22||(f>.3&&Math.abs(dx)>30)),
+ dur=Math.round(Math.min(440,Math.max(240,(d.w-Math.abs(d.x))/Math.max(v,.7)))),T='transform '+dur+'ms cubic-bezier(.22,1,.36,1),opacity '+dur+'ms ease';
+ d.pg.style.transition=T;if(d.nb)d.nb.style.transition=T;
+ if(go){d.pg.style.transform='translateX('+(-d.dir*d.w)+'px)';d.pg.style.opacity=0;d.nb.style.transform='none';d.nb.style.opacity=1;vk('VKWebAppTapticImpactOccurred',{style:'light'})}
+ else{d.pg.style.transform='none';d.pg.style.opacity=1;if(d.nb){d.nb.style.transform='translateX('+d.dir*d.w+'px)';d.nb.style.opacity=.55}}
+ setTimeout(()=>{d.pg.style.cssText='';if(d.nb)d.nb.style.cssText='';MAIN().style.position='';document.documentElement.style.overflowX='';
+  if(go)showTab(TABS[d.cur+d.dir],0,true);else navMark(d.cur);busy=false},dur+40)}
+document.addEventListener('touchend',e=>{if(dg)dragEnd(e.changedTouches[0].clientX-sx,false);sOk=false},{passive:true});
+document.addEventListener('touchcancel',()=>{if(dg)dragEnd(0,true);sOk=false},{passive:true});
 
 GL.forEach(([n,d])=>{const i=el('div','item');i.append(el('b','',n),el('div','ds',d));$('#gl').append(i)});
 
@@ -417,13 +730,13 @@ if(seen)sp.style.display='none';else{try{sessionStorage.setItem('sira_splash','1
 // круговая диаграмма периодов
 const DN={
  mission:{total:23,name:'лет миссии',seg:[
-  {k:'Мекка',y:13,c:'var(--g)',r:'610–622 гг.',d:'Мирный призыв: сначала тайный (около 3 лет), затем открытый. Мусульмане терпели гонения, блокаду и не отвечали силой. Завершился Хиджрой.'},
-  {k:'Медина: община и защита',y:8,c:'var(--r)',r:'622–630 гг.',d:'Строительство общины, Бадр, Ухуд, Ров, Худайбийский мир, Хайбар, открытие Мекки и Табук.'},
-  {k:'Делегации и Прощальный хадж',y:2,c:'#2563eb',r:'630–632 гг.',d:'Племена Аравии массово принимают ислам, совершается Прощальный хадж, а затем наступает кончина Пророка ﷺ.'}]},
+  {k:'Мекка',y:13,c:'var(--c1)',r:'610–622 гг.',d:'Мирный призыв: сначала тайный (около 3 лет), затем открытый. Мусульмане терпели гонения, блокаду и не отвечали силой. Завершился Хиджрой.'},
+  {k:'Медина: община и защита',y:8,c:'var(--c2)',r:'622–630 гг.',d:'Строительство общины, Бадр, Ухуд, Ров, Худайбийский мир, Хайбар, открытие Мекки и Табук.'},
+  {k:'Делегации и Прощальный хадж',y:2,c:'var(--c3)',r:'630–632 гг.',d:'Племена Аравии массово принимают ислам, совершается Прощальный хадж, а затем наступает кончина Пророка ﷺ.'}]},
  life:{total:63,name:'года жизни',seg:[
-  {k:'До пророчества',y:40,c:'var(--a)',r:'570–610 гг.',d:'Детство, юность, брак с Хадиджей, установка Чёрного камня и прозвище «ас-Садик аль-Амин».'},
-  {k:'Мекканский период',y:13,c:'var(--g)',r:'610–622 гг.',d:'Откровение, призыв, гонения, Эфиопия, Таиф, Исра и Мирадж, присяги при Акабе.'},
-  {k:'Мединский период',y:10,c:'var(--r)',r:'622–632 гг.',d:'Хиджра, становление общины, походы, открытие Мекки, Год делегаций и Прощальный хадж.'}]}
+  {k:'До пророчества',y:40,c:'var(--c3)',r:'570–610 гг.',d:'Детство, юность, брак с Хадиджей, установка Чёрного камня и прозвище «ас-Садик аль-Амин».'},
+  {k:'Мекканский период',y:13,c:'var(--c1)',r:'610–622 гг.',d:'Откровение, призыв, гонения, Эфиопия, Таиф, Исра и Мирадж, присяги при Акабе.'},
+  {k:'Мединский период',y:10,c:'var(--c2)',r:'622–632 гг.',d:'Хиджра, становление общины, походы, открытие Мекки, Год делегаций и Прощальный хадж.'}]}
 };
 const yrs=n=>{const a=n%100,b=n%10;return n+' '+(a>10&&a<15?'лет':b===1?'год':b>1&&b<5?'года':'лет')};
 let dnMode='mission',dnSel=null;
@@ -490,9 +803,310 @@ function skySwitch(){
  toast(skyMode==='auto'?'Небо по времени на вашем телефоне':skyMode==='day'?'Всегда день':'Всегда ночь');
  skyGo(T[skyMode]);
 }
-function skyInit(){skyAt(nowH());setInterval(()=>{if(skyMode==='auto')skyAt(nowH())},60000);$('#skybtn').onclick=skySwitch}
+function skyInit(){skyAt(nowH());setInterval(()=>{if(skyMode==='auto')skyAt(nowH())},60000);}
 
-buildFilters();progress();daily();render();quiz();donut(true);skyInit();
+// ===== Карта =====
+const MW=560,MH=472,P=(lo,la)=>[(lo-32)*20,(33-la)*20.5],f1=n=>n.toFixed(1);
+const COAST=[[28,31.1],[29.9,31.2],[30.4,31.5],[31.2,31.55],[31.8,31.5],[32.3,31.27],[33.8,31.1],[34.4,31.5],[34.7,32.1],[34.95,32.8],[35.3,33.6],[35.5,36],[36,37.5],[62,37.5],[62,25.2],[61.5,25.2],[60.6,25.35],[59.6,25.4],[58.8,25.55],[58,25.6],[57.77,25.64],[57.5,26],[57.1,26.5],[56.9,26.9],[56.27,27.1],[55.6,26.95],[54.9,26.55],[54.3,26.7],[53.4,26.85],[52.7,27.4],[52.1,27.75],[51.4,28.2],[51,28.7],[50.83,28.95],[50.4,29.4],[50.15,30],[49.6,30.2],[49,30.4],[48.7,30],[48.4,29.95],[48.05,29.9],[47.9,29.55],[47.95,29.35],[48.15,28.9],[48.45,28.4],[48.75,27.8],[49.2,27.3],[49.65,27.05],[50,26.7],[50.15,26.4],[50.2,26],[50.45,25.4],[50.65,25],[50.8,24.75],[50.78,25.2],[50.85,25.7],[51.1,26.1],[51.3,26.1],[51.55,25.85],[51.6,25.4],[51.5,25],[51.55,24.65],[51.6,24.3],[52,24.1],[52.7,24.15],[53.5,24.15],[54,24.25],[54.4,24.5],[54.7,24.8],[55.1,25.1],[55.35,25.35],[55.55,25.6],[55.95,25.85],[56.1,26.05],[56.3,26.35],[56.5,26.35],[56.4,25.95],[56.25,25.6],[56.35,25.3],[56.35,25],[56.45,24.8],[56.75,24.4],[57.2,24],[57.7,23.8],[58.2,23.65],[58.6,23.6],[59,23.4],[59.4,22.8],[59.8,22.45],[59.7,22],[59.3,21.4],[58.9,20.7],[58.6,20.4],[58.2,20],[57.8,19.5],[57.75,19],[57.3,18.6],[56.7,18.3],[56,17.9],[55.4,17.7],[54.8,17.2],[54.1,17],[53.4,16.75],[52.7,16.5],[52.2,16],[51.7,15.5],[51,15.2],[50.3,14.95],[49.6,14.7],[49.1,14.5],[48.6,14.05],[48,13.9],[47.3,13.7],[46.6,13.45],[45.9,13.2],[45,12.8],[44.4,12.75],[43.8,12.7],[43.45,12.7],[43.3,13.05],[43.2,13.5],[43.1,14],[42.9,14.7],[42.7,15.3],[42.65,15.8],[42.6,16.4],[42.65,16.9],[42.3,17.4],[41.9,17.9],[41.5,18.4],[41.1,19.1],[40.7,19.6],[40.3,20.15],[39.8,20.6],[39.4,21.2],[39.15,21.5],[39.1,22],[39,22.8],[38.7,23.3],[38.3,23.8],[38.05,24.1],[37.6,24.6],[37.25,25],[36.9,25.6],[36.45,26.25],[36.1,26.8],[35.7,27.35],[35.3,27.9],[35,28.3],[34.9,28.9],[34.95,29.3],[35,29.55],[34.85,29.5],[34.65,29],[34.5,28.5],[34.35,28],[34.25,27.75],[34,27.9],[33.75,28.2],[33.4,28.6],[33.1,29.05],[32.85,29.4],[32.6,29.75],[32.55,29.95],[32.4,29.8],[32.35,29.6],[32.5,29.3],[32.65,29],[32.9,28.6],[33.15,28.2],[33.45,27.8],[33.75,27.3],[33.95,26.8],[34.2,26.2],[34.55,25.6],[34.9,25.05],[35.3,24.4],[35.65,23.9],[35.9,23.3],[36.3,22.6],[36.7,22],[36.95,21.2],[37.1,20.4],[37.2,19.7],[37.3,19.1],[37.6,18.6],[38.1,18],[38.5,17.5],[38.9,16.7],[39.25,15.9],[39.6,15.4],[40,14.9],[40.6,14.3],[41.3,13.75],[42,13.3],[42.7,13],[43.1,12.65],[43.3,12.1],[43.5,11.35],[44.5,10.5],[45,10.45],[45.9,10.7],[46.8,10.8],[47.5,11.05],[48.2,11.2],[49.2,11.28],[50,11.6],[50.8,11.95],[51.25,11.83],[51.2,11.2],[51.15,10.45],[51,9],[51,6],[28,6]];
+function coastD(){const q=COAST.map(p=>P(p[0],p[1])),n=q.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],s0=m(q[n-1],q[0]);
+ let d='M'+f1(s0[0])+' '+f1(s0[1]);for(let i=0;i<n;i++){const e=m(q[i],q[(i+1)%n]);d+='Q'+f1(q[i][0])+' '+f1(q[i][1])+' '+f1(e[0])+' '+f1(e[1])}return d+'Z'}
+// k — название, lo/la — координаты, ev — [id события, короткая подпись], o — смещение значка (px) от точки, l — сторона подписи
+const PL=[
+{k:'Мекка',lo:39.83,la:21.42,ev:[[1,'Рождение'],[2,'Брак и Чёрный камень'],[3,'Первое откровение'],[19,'Открытие Мекки']],o:[11,2],l:'r'},
+{k:'Медина',lo:39.61,la:24.47,ev:[[6,'Хиджра'],[9,'Бану Кайнука'],[11,'Бану ан-Надир'],[13,'Битва у рва'],[14,'Бану Курайза'],[22,'Кончина']],o:[12,10],l:'r'},
+{k:'Эфиопия',lo:38.72,la:14.13,ev:[[4,'Переселение в Эфиопию']],l:'r'},
+{k:'Бадр',lo:38.79,la:23.78,ev:[[8,'Битва при Бадре']],l:'l'},
+{k:'Ухуд',lo:39.62,la:24.5,ev:[[10,'Битва при Ухуде']],o:[22,-12],l:'r'},
+{k:'Худайбия',lo:39.62,la:21.43,ev:[[15,'Худайбийский мир']],o:[-12,5],l:'l'},
+{k:'Хайбар',lo:39.29,la:25.7,ev:[[16,'Поход на Хайбар']],l:'l'},
+{k:'Мута',lo:35.7,la:31.09,ev:[[18,'Битва при Муте']],l:'r'},
+{k:'Табук',lo:36.57,la:28.4,ev:[[21,'Поход на Табук']],l:'r'}];
+const WL=[['Красное море',39.9,17.4,42],['Персидский залив',50.7,27.7,-20],['Аравийское море',56.5,17,0],['Аденский залив',46.8,12.4,0],['Средиземное море',31.5,32.2,0],['Неджд',44.5,25.8,0],['Йемен',45.8,15.8,0],['Рубъ-эль-Хали',49.5,20.8,0],['Шам',38.6,32.3,0],['Египет',30.5,27.5,0],['Судан',34.5,19,0],['Эритрея',38.3,16.6,0],['Ирак',44.5,31,0],['Иран',54,30,0],['Оман',56,21,0],['Иордания',37,30.3,0]];
+const EVT={m:'var(--g)',b:'var(--r)',p:'var(--a)'};
+let mv={cx:204,cy:225,w:370},cw=1,ch=1,mapOk=false,selP=-1,selE=0,pins=[],mvd=0,fa=0;const ptr=new Map();let pd=0;
+const msvg=()=>$('#msvg');
+function measure(){const r=$('#mw').getBoundingClientRect();cw=r.width||1;ch=r.height||1}
+function clampV(){const h=mv.w*ch/cw,mx=Math.max(MW,MH*cw/ch);mv.w=Math.max(45,Math.min(mx,mv.w));
+ const H=mv.w*ch/cw;mv.cx=mv.w>=MW?MW/2:Math.max(mv.w/2,Math.min(MW-mv.w/2,mv.cx));mv.cy=H>=MH?MH/2:Math.max(H/2,Math.min(MH-H/2,mv.cy))}
+function applyV(){clampV();const h=mv.w*ch/cw,k=mv.w/cw;msvg().setAttribute('viewBox',f1(mv.cx-mv.w/2)+' '+f1(mv.cy-h/2)+' '+f1(mv.w)+' '+f1(h));
+ pins.forEach(a=>a[0].setAttribute('transform','translate('+f1(a[1])+' '+f1(a[2])+') scale('+k.toFixed(4)+')'))}
+function flyTo(cx,cy,w,ms){cancelAnimationFrame(fa);const a={...mv},t0=performance.now(),T=matchMedia('(prefers-reduced-motion: reduce)').matches?0:(ms||400);
+ (function f(t){const k=T?1:Math.min(1,(t-t0)/T),e=1-Math.pow(1-k,3);mv.cx=a.cx+(cx-a.cx)*e;mv.cy=a.cy+(cy-a.cy)*e;mv.w=a.w+(w-a.w)*e;applyV();if(k<1)fa=requestAnimationFrame(f)})(t0)}
+const homeW=()=>Math.max(370,410*cw/ch);
+function goHome(anim){anim?flyTo(204,225,homeW()):(mv={cx:204,cy:225,w:homeW()},applyV())}
+function zoomAt(f,px,py){const r=msvg().getBoundingClientRect(),sx=px==null?0:px-r.left-cw/2,sy=py==null?0:py-r.top-ch/2,k0=mv.w/cw,mx=mv.cx+sx*k0,my=mv.cy+sy*k0;
+ mv.w*=f;clampV();const k1=mv.w/cw;mv.cx=mx-sx*k1;mv.cy=my-sy*k1;applyV()}
+function mapInit(){if(mapOk)return;mapOk=true;const svg=msvg(),D=coastD();
+ let h='<rect x="-300" y="-300" width="1200" height="1200" fill="var(--sea)"/><path d="'+D+'" fill="none" stroke="var(--glow)" stroke-width="10" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="'+D+'" fill="var(--land)" stroke="var(--coast)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>';
+ WL.forEach(w=>{const p=P(w[1],w[2]);h+='<text class="wl" x="'+f1(p[0])+'" y="'+f1(p[1])+'" text-anchor="middle" transform="rotate('+w[3]+' '+f1(p[0])+' '+f1(p[1])+')">'+w[0]+'</text>'});
+ svg.innerHTML=h+'<g id="pins"></g>';const NS='http://www.w3.org/2000/svg',box=svg.querySelector('#pins');
+ PL.forEach((p,i)=>{const xy=P(p.lo,p.la),c=EVT[EV.find(e=>e.id===p.ev[0][0]).t],o=p.o||[0,0],n=p.ev.length,lx=p.l==='l'?-13:13,g=document.createElementNS(NS,'g');
+  g.setAttribute('class','pin');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',p.k+': '+n+' '+(n>1?'события':'событие'));
+  g.innerHTML=(o[0]||o[1]?'<line x2="'+o[0]+'" y2="'+o[1]+'" stroke="var(--text)" stroke-width="1" opacity=".6"/><circle r="2.5" fill="var(--text)"/>':'')+'<g transform="translate('+o[0]+' '+o[1]+')"><circle class="ring" r="12" stroke="'+c+'"/><circle class="pc" r="9" fill="'+c+'"/>'+(n>1?'<text class="cn" y="3.5" text-anchor="middle">'+n+'</text>':'')+'<text x="'+lx+'" y="4" text-anchor="'+(p.l==='l'?'end':'start')+'">'+p.k+'</text></g>';
+  g.onclick=()=>{if(mvd<=6)selectP(i,0,true)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectP(i,0,true)}};
+  box.append(g);pins.push([g,xy[0],xy[1]])});
+ svg.addEventListener('pointerdown',e=>{ptr.set(e.pointerId,[e.clientX,e.clientY]);mvd=0;cancelAnimationFrame(fa);if(ptr.size===2){const a=[...ptr.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+ svg.addEventListener('pointermove',e=>{const o=ptr.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];ptr.set(e.pointerId,n);
+  if(ptr.size===1){const dx=n[0]-o[0],dy=n[1]-o[1];mvd+=Math.abs(dx)+Math.abs(dy);if(mvd>6){try{svg.setPointerCapture(e.pointerId)}catch(x){}const k=mv.w/cw;mv.cx-=dx*k;mv.cy-=dy*k;applyV()}}
+  else if(ptr.size===2){const a=[...ptr.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);mvd=99;if(pd)zoomAt(pd/d,(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2);pd=d}});
+ const up=e=>{ptr.delete(e.pointerId);pd=0};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY>0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
+ $('#z-in').onclick=()=>zoomAt(1/1.5);$('#z-out').onclick=()=>zoomAt(1.5);$('#z-home').onclick=()=>goHome(true);
+ $('#mp-x').onclick=()=>closeMap(true);$('#mapbg').onclick=e=>{if(e.target.id==='mapbg')closeMap(true)}}
+function mapCard(){const mc=$('#mc');mc.innerHTML='';
+ if(selP<0){const t=el('p','ds','Нажмите на точку на карте, чтобы увидеть событие. Число на значке — сколько событий связано с этим местом. Карту можно двигать и приближать.');t.style.padding='18px 4px';t.style.textAlign='center';mc.append(t);return}
+ const p=PL[selP],id=p.ev[selE][0],e=EV.find(x=>x.id===id),top=el('div','top');
+ top.append(el('span','yr','📍 '+p.k+' · '+e.y),el('span','bg '+(e.t==='m'?'':e.t),e.g));
+ mc.append(top,el('div','tt',e.h),el('div','ds',e.d));
+ if(p.ev.length>1){const ch=el('div','chips');p.ev.forEach((x,j)=>{const b=el('button','fb'+(j===selE?' act':''),x[1]);b.onclick=()=>selectP(selP,j,false);ch.append(b)});mc.append(ch)}
+ const a=el('div','acts'),b1=el('button','btn','Открыть в хронологии'),b2=el('button','btn sec','Подробнее');b1.onclick=()=>toTimeline(id);b2.onclick=()=>{closeMap(false);openModal(id)};a.append(b1,b2);mc.append(a)}
+function selectP(i,j,fly){selP=i;selE=j;pins.forEach((a,k)=>a[0].classList.toggle('sel',k===i));mapCard();
+ if(fly){const xy=pins[i][1]?[pins[i][1],pins[i][2]]:0;flyTo(xy[0],xy[1],Math.min(mv.w,150))}
+ const c=$('#mc');setTimeout(()=>c.scrollIntoView({block:'nearest',behavior:'smooth'}),60)}
+function openMap(){$('#mapbg').classList.add('open');document.body.style.overflow='hidden';mapInit();measure();goHome(false);selP=-1;pins.forEach(a=>a[0].classList.remove('sel'));mapCard();$('#mp-x').focus()}
+function closeMap(back){$('#mapbg').classList.remove('open');document.body.style.overflow='';if(back)$('#mapbtn').focus()}
+function toTimeline(id){closeMap(false);if(curTab()!==0)showTab('p-tl',0,true);filter='all';query='';$('#srch').value='';$('#fl').querySelectorAll('.fb').forEach((x,j)=>x.classList.toggle('act',j===0));
+ open[id<=2?1:id<=5?2:3]=true;render(false);
+ per=0;open[1]=open[2]=open[3]=false;open[4]=false;open[id<3?1:id<6?2:3]=true;render(false);
+ setTimeout(()=>{const c=document.querySelector('.cd[data-id="'+id+'"]');if(!c)return;c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),2200)},80)}
+$('#mapbtn').onclick=openMap;
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#mapbg').classList.contains('open'))closeMap(true)});
+addEventListener('resize',()=>{if($('#mapbg').classList.contains('open')){measure();applyV()}});
+
+// живое небо: мерцающие звёзды и несколько слоёв облаков
+(function(){const r=Math.random;let h='';
+ for(let i=0;i<48;i++){const rad=i%9===0?1.9:.7+r()*.9;h+='<circle cx="'+(r()*100).toFixed(1)+'%" cy="'+(3+r()*62).toFixed(1)+'%" r="'+rad.toFixed(1)+'" style="--d:'+(2+r()*3.5).toFixed(1)+'s;--l:-'+(r()*5).toFixed(1)+'s"/>'}
+ document.querySelectorAll('.hero').forEach(hero=>{const sky=hero.querySelector('.sky');
+  if(sky){const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','stars');sv.setAttribute('aria-hidden','true');sv.innerHTML=h;sky.after(sv)}
+  const c=hero.querySelector('.clouds');if(c)['c2','c3'].forEach(k=>{const n=c.cloneNode(true);n.setAttribute('class','clouds '+k);c.after(n)})})})();
+// оформление: небо, пейзаж, облака, звёзды
+const SKD=Object.assign({c:0,s:0,sc:'oasis',th:'sky'},store.get('sira_sky',{}));
+function skyApply(){const C=document.body.classList;C.toggle('noimg',!!SKD.ni);C.toggle('noaya',!!SKD.na);$('#sk-img').setAttribute('aria-checked',!SKD.ni);$('#sk-ay').setAttribute('aria-checked',!SKD.na);
+ $('#sk-img').onclick=()=>{SKD.ni=SKD.ni?0:1;skyApply()};$('#sk-ay').onclick=()=>{SKD.na=SKD.na?0:1;skyApply()};document.body.classList.toggle('cm',!!SKD.c);document.body.classList.toggle('tw',!!SKD.s);
+ document.querySelectorAll('.hero .oasis use').forEach(u=>u.setAttribute('href','#'+SKD.sc));
+ $('#p-tl .hero').dataset.th=SKD.th;$('#sk-live').hidden=SKD.th!=='sky';document.querySelectorAll('#sk-th button').forEach(b=>{b.classList.toggle('act',b.dataset.v===SKD.th);b.setAttribute('aria-pressed',b.dataset.v===SKD.th)});
+ document.querySelectorAll('#sk-scene button').forEach(b=>b.classList.toggle('act',b.dataset.v===SKD.sc));
+ document.querySelectorAll('#sk-mode button').forEach(b=>b.classList.toggle('act',b.dataset.v===skyMode));
+ $('#sk-c').setAttribute('aria-checked',!!SKD.c);$('#sk-s').setAttribute('aria-checked',!!SKD.s);store.set('sira_sky',SKD)}
+function setMode(m){skyMode=m;SKD.m=m;skyGo(m==='auto'?nowH():m==='day'?12:0);skyApply()}
+function openSky(){skyApply();$('#skybg').classList.add('open');document.body.style.overflow='hidden';$('#sk-close').focus()}
+function closeSky(){$('#skybg').classList.remove('open');document.body.style.overflow='';$('.dr-open').focus()}
+$('#sk-mode').onclick=e=>{const b=e.target.closest('button');if(b)setMode(b.dataset.v)};
+$('#sk-scene').onclick=e=>{const b=e.target.closest('button');if(b){SKD.sc=b.dataset.v;skyApply()}};
+$('#sk-th').onclick=e=>{const b=e.target.closest('button');if(b){SKD.th=b.dataset.v;skyApply()}};
+$('#sk-c').onclick=()=>{SKD.c=SKD.c?0:1;skyApply()};$('#sk-s').onclick=()=>{SKD.s=SKD.s?0:1;skyApply()};
+$('#sk-close').onclick=closeSky;$('#skybg').onclick=e=>{if(e.target.id==='skybg')closeSky()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#skybg').classList.contains('open'))closeSky()});
+const navMark=i=>document.querySelectorAll('#nav button').forEach((n,j)=>n.classList.toggle('act',j===i));
+skyApply();
+
+// ===== нрав, облик, наставления =====
+[['Нрав',[['Нрав по Корану','Аиша на вопрос о его нраве ответила, что им был Коран.','Муслим, № 746'],
+['Милость','Он послан как милость для миров.','Коран, 21:107'],
+['Терпение к слугам','Анас служил ему десять лет и ни разу не услышал даже «уф».','аль-Бухари, № 6038'],
+['Никого не бил','Не поднимал руку ни на женщину, ни на слугу; исключением было сражение на пути Аллаха.','Муслим, № 2328'],
+['Щедрость','Был самым щедрым из людей, особенно в Рамадан.','аль-Бухари, № 6'],
+['Лёгкость','Из двух дел выбирал более лёгкое, если в нём не было греха, и не мстил за себя.','аль-Бухари, № 3560'],
+['Прощение','После Таифа отказался от их гибели, надеясь, что их потомки будут поклоняться Аллаху.','аль-Бухари, № 3231']]],
+['В кругу людей',[['Дома','Помогал семье по дому, а с наступлением намаза выходил на молитву.','аль-Бухари, № 676'],
+['Улыбка','Джарир говорил, что при встрече Пророк ﷺ всегда улыбался ему.','аль-Бухари, № 3035'],
+['Дети','Проходя мимо детей, приветствовал их.','аль-Бухари, № 6247'],
+['Скромность','Был стыдливее девушки за её завесой.','аль-Бухари, № 3562'],
+['Без чрезмерности','Запретил превозносить его сверх меры: «раб Аллаха и Его посланник».','аль-Бухари, № 3445']]],
+['Облик',[['Каким его описывали','Прекрасный лицом и нравом, не слишком высокий и не низкий.','аль-Бухари, № 3549']]],
+['Его наставления',[['Намерения','Дела оцениваются по намерениям.','аль-Бухари, № 1'],
+['Безопасность людей','Мусульманин тот, от языка и рук которого в безопасности другие мусульмане.','аль-Бухари, № 10'],
+['Братство','Не уверует никто из вас, пока не пожелает брату того, что желает себе.','аль-Бухари, № 13'],
+['Лучшие','Лучшие из вас те, у кого лучший нрав.','аль-Бухари, № 3559']]]
+].forEach(([t,list])=>{const box=el('div','box');box.append(el('div','bt',t));
+ list.forEach(([h,d,src])=>{const i=el('div','item');i.append(el('b','',h),el('div','ds',d),el('em','',src));box.append(i)});$('#nr').append(box)});
+
+// ===== сменные аяты =====
+const AYA={"p-tl": [["لَقَدْ كَانَ لَكُمْ فِي رَسُولِ اللَّهِ أُسْوَةٌ حَسَنَةٌ", "В Посланнике Аллаха для вас есть прекрасный пример", "33:21"], ["وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ", "Мы послали тебя только как милость для миров", "21:107"], ["إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ", "Аллах и Его ангелы благословляют Пророка", "33:56"], ["مُّحَمَّدٌ رَّسُولُ اللَّهِ", "Мухаммад — Посланник Аллаха", "48:29"]], "p-nr": [["وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ", "И воистину, твой нрав превосходен", "68:4"], ["فَبِمَا رَحْمَةٍ مِّنَ اللَّهِ لِنتَ لَهُمْ", "По милости Аллаха ты был мягок с ними", "3:159"], ["لَقَدْ جَاءَكُمْ رَسُولٌ مِّنْ أَنفُسِكُمْ", "К вам явился Посланник из вашей среды", "9:128"]], "p-st": [["الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ", "Сегодня Я довёл до совершенства вашу религию", "5:3"], ["إِنَّا فَتَحْنَا لَكَ فَتْحًا مُّبِينًا", "Мы даровали тебе явную победу", "48:1"], ["لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا", "Не печалься, Аллах с нами", "9:40"], ["إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ", "Когда придёт помощь Аллаха и победа", "110:1"]], "p-qz": [["وَقُل رَّبِّ زِدْنِي عِلْمًا", "И говори: „Господи, приумножь мои знания“", "20:114"], ["اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ", "Читай во имя твоего Господа, Который сотворил", "96:1"], ["هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ", "Разве равны те, которые знают, и те, которые не знают?", "39:9"]], "p-in": [["الَّذِي عَلَّمَ بِالْقَلَمِ", "Который научил посредством письменной трости", "96:4"], ["يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ", "Аллах возвышает по степеням тех из вас, кто уверовал, и тех, кому даровано знание", "58:11"], ["ن ۚ وَالْقَلَمِ وَمَا يَسْطُرُونَ", "Нун. Клянусь письменной тростью и тем, что пишут", "68:1"]]},AYS=store.get('sira_aya',{});
+let ayaSec=+store.get('sira_aya_t',3600);
+const ayaIdx=n=>ayaSec?Math.floor((Date.now()/1000-new Date().getTimezoneOffset()*60)/ayaSec)%n:0;
+function ayaDraw(){Object.entries(AYA).forEach(([id,list])=>{const f=$('#'+id+' .aya');if(!f)return;const i=ayaIdx(list.length);if(f.dataset.i==i)return;f.dataset.i=i;const[ar,ru,ref]=list[i];
+ f.querySelector('p').textContent=ar;f.querySelector('blockquote').textContent='«'+ru+'»';f.querySelector('figcaption').textContent='Коран, '+ref+' (смысловой перевод)';
+ if(f.animate)f.animate([{opacity:0},{opacity:1}],600)})}
+function ayaMark(){document.querySelectorAll('#sk-aya button').forEach(x=>{const on=+x.dataset.v===ayaSec;x.classList.toggle('act',on);x.setAttribute('aria-pressed',on)})}
+$('#sk-aya').onclick=e=>{const x=e.target.closest('button');if(!x)return;ayaSec=+x.dataset.v;store.set('sira_aya_t',ayaSec);ayaMark();ayaDraw()};
+ayaMark();ayaDraw();setInterval(ayaDraw,1000);
+
+// ===== Шамела, дуа, даты =====
+const SH=[['Бухари','Сахих аль-Бухари',1681],['Муслим','Сахих Муслим',1727],['Хишам','Сира Ибн Хишама',23833],['Шамаиль','Шамаиль ат-Тирмизи',23647],['Зад аль-Маад','Зад аль-Маад',197],['Исхак','Сира Ибн Исхака',9862]];
+const shLink=([,t,id])=>{const a=el('a','sh',t+' ↗');a.href='https://shamela.ws/book/'+id;a.target='_blank';a.rel='noopener';return a};
+function subtabs(host,groups){const bar=el('div','stabs'),panes=[];bar.setAttribute('role','tablist');
+ const pick=n=>{[...bar.children].forEach((b,i)=>{b.setAttribute('aria-selected',i===n);b.tabIndex=i===n?0:-1});panes.forEach((p,i)=>p.hidden=i!==n)};
+ groups.forEach(([name,nodes],i)=>{const b=el('button','',name),p=el('div');b.type='button';b.setAttribute('role','tab');p.setAttribute('role','tabpanel');
+  b.onclick=()=>pick(i);p.append(...nodes);bar.append(b);panes.push(p)});
+ bar.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const n=([...bar.children].indexOf(e.target)+d+panes.length)%panes.length;pick(n);bar.children[n].focus()};
+ host.append(bar,...panes);pick(0)}
+const om=openModal;openModal=id=>{om(id);$('#m-full').style.whiteSpace='pre-line';const src=$('#m-src').textContent,l=SH.filter(x=>src.includes(x[0])||x[2]===23833).concat([['','Тарих ат-Табари',9783],['','аль-Бидая ва-н-нихая',23708]]);if(l.length){const d=el('div','sh-row');l.forEach(x=>d.append(shLink(x)));$('#m-src').append(d)}};
+function addBox(to,title,note){const b=el('div','box');b.append(el('div','bt',title));if(note)b.append(el('p','ds',note));$(to).append(b);return b}
+const BOOKS=[['Сира',[['السيرة النبوية','Сира Ибн Хишама','Ибн Хишам, ум. 213 г. х.',23833],['السير والمغازي','Сира Ибн Исхака','Ибн Исхак, ум. 151 г. х.',9862],['الروض الأنف','ар-Рауд аль-унуф','ас-Сухайли, ум. 581 г. х.',6864],['زاد المعاد','Зад аль-маад','Ибн аль-Каййим, ум. 751 г. х.',197]]],
+['Хадисы',[['صحيح البخاري','Сахих аль-Бухари','аль-Бухари, ум. 256 г. х.',1681],['صحيح مسلم','Сахих Муслим','Муслим, ум. 261 г. х.',1727],['سنن أبي داود','Сунан Абу Дауда','Абу Дауд, ум. 275 г. х.',1726],['سنن الترمذي','Сунан ат-Тирмизи','ат-Тирмизи, ум. 279 г. х.',1435],['سنن النسائي','Сунан ан-Насаи','ан-Насаи, ум. 303 г. х.',829],['سنن ابن ماجه','Сунан Ибн Маджа','Ибн Маджа, ум. 273 г. х.',1198],['الموطأ','Муватта','Малик ибн Анас, ум. 179 г. х.',1699],['مسند أحمد','Муснад Ахмада','Ахмад ибн Ханбаль, ум. 241 г. х.',25794],['سنن الدارمي','Сунан ад-Дарими','ад-Дарими, ум. 255 г. х.',21795],['الأدب المفرد','аль-Адаб аль-муфрад','аль-Бухари, ум. 256 г. х.',12991],['الشمائل المحمدية','аш-Шамаиль аль-мухаммадийя','ат-Тирмизи, ум. 279 г. х.',23647]]],
+['История',[['الطبقات الكبرى','ат-Табакат аль-кубра','Ибн Саад, ум. 230 г. х.',9351],['تاريخ الرسل والملوك','История пророков и царей','ат-Табари, ум. 310 г. х.',9783],['البداية والنهاية','аль-Бидая ва-н-нихая','Ибн Касир, ум. 774 г. х.',23708],['الكامل في التاريخ','аль-Камиль фи-т-тарих','Ибн аль-Асир, ум. 630 г. х.',21712]]],
+['Тафсир',[['جامع البيان','Тафсир ат-Табари','ат-Табари, ум. 310 г. х.',7798],['تفسير القرآن العظيم','Тафсир Ибн Касира','Ибн Касир, ум. 774 г. х.',8473],['معالم التنزيل','Тафсир аль-Багави','аль-Багави, ум. 510 г. х.',41],['الجامع لأحكام القرآن','Тафсир аль-Куртуби','аль-Куртуби, ум. 671 г. х.',20855],['تفسير الجلالين','Тафсир аль-Джалалайн','аль-Махалли и ас-Суюти, ум. 911 г. х.',12876]]]];
+const bookRow=([ar,ru,au,id])=>{const a=el('a','bk'),n=el('span','',ru);a.href=String(id).startsWith('http')?id:'https://shamela.ws/book/'+id;a.target='_blank';a.rel='noopener';n.append(el('small','',au));const x=el('b','',ar);x.lang='ar';x.dir='rtl';a.append(n,x);return a};
+BOOKS.push(['Словари',[['لسان العرب','Лисан аль-араб','Ибн Манзур, ум. 711 г. х.',1687],['الصحاح','ас-Сыхах','аль-Джаухари, ум. 393 г. х.',23235],['القاموس المحيط','аль-Камус аль-мухит','аль-Фирузабади, ум. 817 г. х.',7283],['النهاية في غريب الحديث','ан-Нихая (редкие слова хадисов)','Ибн аль-Асир, ум. 606 г. х.',23691],['القاموس الفقهي','Словарь терминов фикха','Саади Абу Хабиб, современный автор',2918]]],
+['Фикх',[['المبسوط','аль-Мабсут · ханафитский мазхаб','ас-Сарахси, ум. 483 г. х.',5423],['الأم','аль-Умм · шафиитский мазхаб','аш-Шафии, ум. 204 г. х.',1655],['المجموع شرح المهذب','аль-Маджму · шафиитский мазхаб','ан-Навави, ум. 676 г. х.',2186],['المغني','аль-Мугни · ханбалитский мазхаб','Ибн Кудама, ум. 620 г. х.',8463]]]);
+BOOKS.find(c=>c[0]==='Тафсир')[1].push(['زاد المسير','Зад аль-масир','Ибн аль-Джаузи, ум. 597 г. х.',23619],['مفاتيح الغيب','Мафатих аль-гайб','Фахр ад-Дин ар-Рази, ум. 606 г. х.',23635]);
+BOOKS.push(['Поэты',[['ديوان حسان بن ثابت','Диван Хассана ибн Сабита, поэта Пророка ﷺ','Хассан ибн Сабит, ум. 54 г. х.','https://old.shamela.ws/rep.php/book/4478'],['ديوان الإمام الشافعي','Диван имама аш-Шафии','аш-Шафии, ум. 204 г. х.','https://old.shamela.ws/rep.php/book/4482'],['ديوان أبي العتاهية','Диван Абуль-Атахии (стихи об аскезе)','Абуль-Атахия, ум. 211 г. х.','https://old.shamela.ws/rep.php/book/4381'],['شرح ديوان المتنبي','Толкование дивана аль-Мутанабби','аль-Мутанабби, ум. 354 г. х.; толкование приписывают аль-Укбари',6908]]]);
+BOOKS.push(['Адаб',[['رياض الصالحين','Рийад ас-салихин','ан-Навави, ум. 676 г. х.',2348],['إحياء علوم الدين','Ихья улюм ад-дин (есть слабые хадисы: смотрите тахридж аль-Ираки в сносках)','аль-Газали, ум. 505 г. х.',9472],['مؤلفات النووي','Все книги имама ан-Навави, включая «аль-Азкар»','ан-Навави, ум. 676 г. х.','https://shamela.ws/author/44']]]);
+const du=addBox('#nr','Его дуа');
+[['رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ','Господь наш, даруй нам благо в этом мире и благо в мире вечном и защити нас от мучений Огня.','аль-Бухари, № 6389'],
+['يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَىٰ دِينِكَ','О Переворачивающий сердца, укрепи моё сердце в Твоей религии.','ат-Тирмизи, № 2140']].forEach(([ar,ru,src])=>{const i=el('div','item'),p=el('p','du',ar);p.lang='ar';p.dir='rtl';i.append(p,el('div','ds',ru),el('em','',src));du.append(i)});
+du.append(shLink(SH[3]));
+const kd=addBox('#p-st','Ключевые даты','Нажмите, чтобы открыть событие.');
+[[1,'570','Рождение'],[3,'610','Первое откровение'],[6,'622','Хиджра'],[8,'624','Бадр'],[15,'628','Худайбия'],[19,'630','Открытие Мекки'],[22,'632','Кончина']].forEach(([id,y,t])=>{const b=el('button','kd');b.append(el('b','',y),el('span','',t));b.onclick=()=>openModal(id);kd.append(b)});
+
+
+// ===== библиотека по направлениям =====
+(function(){
+ const B=[
+ [1,'Ар-Рахик аль-Махтум','Сафи ар-Рахман аль-Мубаракфури, ум. 2006','Связное жизнеописание по порядку событий. Удобная первая книга.'],
+ [1,'Фикх ас-сира','Мухаммад Саид Рамадан аль-Буты, ум. 2013','События вместе с уроками и выводами из них.'],
+ [1,'Фикх ас-сира','Мухаммад аль-Газали, ум. 1996','Живое изложение с размышлениями о нравах и обществе.'],
+ [1,'Нур аль-якын','Мухаммад аль-Худари, ум. 1927','Краткий учебный курс сиры на арабском языке.'],
+ [1,'Сорок хадисов','Имам ан-Навави, ум. 676 г. х.','Небольшое собрание хадисов об основах религии.'],
+ [2,'Сира ан-Набавийя','Ибн Хишам, ум. 213 г. х.','Классический свод, основанный на труде Ибн Исхака. Не все сообщения в нём достоверны.'],
+ [2,'Аш-Шамаиль аль-Мухаммадийя','Ат-Тирмизи, ум. 279 г. х.','Хадисы об облике, привычках и нраве Пророка ﷺ.'],
+ [2,'Аль-Фусуль фи сират ар-Расуль','Ибн Касир, ум. 774 г. х.','Сжатое изложение походов и особенностей Пророка ﷺ.'],
+ [2,'Muhammad: His Life Based on the Earliest Sources','Мартин Лингс, ум. 2005 · английский язык','Повествование по ранним источникам с выразительным слогом.'],
+ [2,'Аш-Шифа','Кади Ийяд, ум. 544 г. х.','О достоинствах Пророка ﷺ и правах, которые он имеет над верующими.'],
+ [3,'Зад аль-маад','Ибн аль-Каййим, ум. 751 г. х.','Руководство Пророка ﷺ в поклонении, делах и походах с правовыми выводами.'],
+ [3,'Далаиль ан-нубувва','Аль-Байхаки, ум. 458 г. х.','Сообщения о признаках пророчества с цепочками передатчиков.'],
+ [3,'Аль-Магази','Аль-Вакиди, ум. 207 г. х.','Подробности походов. Знатоки хадиса критикуют его передачу, поэтому нужна проверка.'],
+ [3,'Ас-Сира ан-набавийя ас-сахиха','Акрам Дыя аль-Умари','Отбор сообщений по правилам проверки хадисов.'],
+ [3,'Фатх аль-Бари','Ибн Хаджар, ум. 852 г. х.','Толкование «Сахиха» аль-Бухари, включая главы о походах.'],
+ [3,'Сияр алям ан-нубаля','Аз-Захаби, ум. 748 г. х.','Биографии сподвижников и учёных.'],
+ [3,'Аль-Исаба','Ибн Хаджар, ум. 852 г. х.','Словарь имён сподвижников.']];
+ const cat=n=>(BOOKS.find(c=>c[0]===n)||[0,[]])[1];
+ const alias={'Сира Ибн Хишама':'Сира ан-Набавийя','аш-Шамаиль аль-мухаммадийя':'Аш-Шамаиль аль-Мухаммадийя','Зад аль-маад':'Зад аль-маад'};
+ const all=new Map();
+ const put=(dir,n,a,ar,id,l,d)=>{const k=n+'|'+a;all.set(k,{dir,n,a,ar,id,l,d,k})};
+ const desc=n=>B.find(b=>b[1]===(alias[n]||n));
+ const take=(dir,list,l)=>list.forEach(([ar,n,a,id])=>{const x=desc(n);if(x&&n!=='Фикх ас-сира')put(dir,x[1],x[2],ar,id,x[0],x[3]);else put(dir,n,a,ar,id,l,'')});
+ take('q',cat('Тафсир'),2);take('h',cat('Хадисы'),2);take('f',cat('Фикх'),3);
+ take('s',cat('Сира'),2);take('t',cat('История'),3);take('a',cat('Адаб'),2);take('l',cat('Словари'),3);take('p',cat('Поэты'),2);
+ const where={'Сорок хадисов':'h','Фатх аль-Бари':'h','Сияр алям ан-нубаля':'t','Аль-Исаба':'t'};
+ B.forEach(([l,n,a,d])=>{if(![...all.values()].some(b=>b.n===n&&b.a===a))put(where[n]||'s',n,a,'','',l,d)});
+ [['q','Тафсир ас-Саади','Ас-Саади, ум. 1376 г. х.',1,'Ясное краткое толкование, удобное для первого чтения.'],
+ ['q','аль-Иткан фи улюм аль-Куран','Ас-Суюти, ум. 911 г. х.',3,'Свод наук о Коране.'],
+ ['h','Мукаддима Ибн ас-Салаха','Ибн ас-Салах, ум. 643 г. х.',3,'Основной труд по терминологии хадиса.'],
+ ['h','Нухбат аль-фикар','Ибн Хаджар, ум. 852 г. х.',2,'Краткое введение в науку о хадисе.'],
+ ['c','аль-Акыда ат-Тахавийя','Ат-Тахави, ум. 321 г. х.',1,'Краткое изложение вероубеждения ахль ас-сунна.'],
+ ['c','Лумат аль-итикад','Ибн Кудама, ум. 620 г. х.',2,'Сжатый текст о вероубеждении.'],
+ ['c','аль-Итикад','Аль-Байхаки, ум. 458 г. х.',3,'Вопросы вероубеждения с доводами из Корана и Сунны.'],
+ ['f','аль-Варакат','Аль-Джувайни, ум. 478 г. х.',1,'Небольшое введение в основы фикха.'],
+ ['f','ар-Рисаля','Имам аш-Шафии, ум. 204 г. х.',3,'Ранний труд по основам фикха.']].forEach(([dir,n,a,l,d])=>put(dir,n,a,'','',l,d));
+ const SH={'Ар-Рахик аль-Махтум':9820,'Аш-Шифа':23645,'Фатх аль-Бари':1673,'Сияр алям ан-нубаля':10906,'Тафсир ас-Саади':42,'Сорок хадисов':147927,'Далаиль ан-нубувва':7478,'аль-Акыда ат-Тахавийя':8352,'Фикх ас-сира|Мухаммад Саид Рамадан аль-Буты, ум. 2013':23657,'Фикх ас-сира|Мухаммад аль-Газали, ум. 1996':23659,'Нур аль-якын':23692,'Аль-Фусуль фи сират ар-Расуль':9241,'Аль-Магази':23680,'Ас-Сира ан-набавийя ас-сахиха':122396,'Аль-Исаба':9767,'аль-Иткан фи улюм аль-Куран':11728,'Мукаддима Ибн ас-Салаха':22870,'Нухбат аль-фикар':616,'Лумат аль-итикад':30855,'аль-Итикад':12997,'аль-Варакат':6297,'ар-Рисаля':8180};
+ all.forEach(b=>{const id=SH[b.k]||SH[b.n];if(!b.id&&id){b.id=id;if(b.n==='аль-Акыда ат-Тахавийя')b.d+=' По ссылке открывается толкование Ибн Аби аль-Изза.'}});
+ all.forEach((b,k)=>{if(!b.id)all.delete(k)});
+ put('h','Булюг аль-марам','Ибн Хаджар, ум. 852 г. х.','بلوغ المرام من أدلة الأحكام',9111,1,'Хадисы, на которые опираются правовые нормы, с указанием источников.');
+ put('h','Джами аль-улюм валь-хикам','Ибн Раджаб, ум. 795 г. х.','جامع العلوم والحكم',4268,2,'Толкование «Сорока хадисов» ан-Навави с добавлениями до пятидесяти.');
+ const AR={'Тафсир ас-Саади':'تفسير السعدي','аль-Иткан фи улюм аль-Куран':'الإتقان في علوم القرآن','Сорок хадисов':'الأربعون النووية','Нухбат аль-фикар':'نخبة الفكر','Фатх аль-Бари':'فتح الباري','Мукаддима Ибн ас-Салаха':'مقدمة ابن الصلاح','аль-Акыда ат-Тахавийя':'العقيدة الطحاوية','Лумат аль-итикад':'لمعة الاعتقاد','аль-Итикад':'الاعتقاد','аль-Варакат':'الورقات','ар-Рисаля':'الرسالة','Ар-Рахик аль-Махтум':'الرحيق المختوم','Фикх ас-сира':'فقه السيرة','Нур аль-якын':'نور اليقين','Аль-Фусуль фи сират ар-Расуль':'الفصول في سيرة الرسول','Аш-Шифа':'الشفا بتعريف حقوق المصطفى','Далаиль ан-нубувва':'دلائل النبوة','Аль-Магази':'المغازي','Ас-Сира ан-набавийя ас-сахиха':'السيرة النبوية الصحيحة','Сияр алям ан-нубаля':'سير أعلام النبلاء','Аль-Исаба':'الإصابة في تمييز الصحابة'};
+ all.forEach(b=>{if(!b.ar)b.ar=AR[b.n]||''});
+ const D=[['q','Коран','Толкование и науки о Коране. Начните с краткого тафсира.'],['h','Хадис','Сборники хадисов и наука об их проверке.'],['c','Акыда','Вероубеждение. Лучше изучать с преподавателем.'],['f','Фикх','Право и его основы. Начинайте с одного мазхаба и учителя.'],['s','Сира','Жизнеописание и нрав Пророка ﷺ.'],['t','История','Всеобщая история и биографии людей.'],['a','Адаб','Нравы, поклонение и воспитание души.'],['l','Язык','Словари арабского языка.'],['p','Поэзия','Диваны арабских поэтов.']];
+ const F=['Все уровни','Начать','Глубже','Исследователю'];
+ let lv=0,dir='s';
+ const root=el('div','box'),q=el('input','bk-q'),dirs=el('div','sh-d'),bar=el('div','sh-f'),note=el('p','ds'),list=el('div');
+ q.type='search';q.placeholder='Книга или автор во всех разделах';q.setAttribute('aria-label','Поиск по библиотеке');
+ note.style.margin='0 0 10px';
+ const press=(box,i)=>[...box.children].forEach((c,j)=>c.setAttribute('aria-pressed',i===j));
+ function draw(){
+  const t=norm(q.value.trim());list.textContent='';
+  dirs.hidden=note.hidden=!!t;note.textContent=D.find(d=>d[0]===dir)[2];
+  const rows=[...all.values()].filter(b=>t?norm(b.n+' '+b.a+' '+b.ar).includes(t):b.dir===dir&&(!lv||b.l===lv)).sort((x,y)=>x.l-y.l);
+  rows.forEach(b=>{const v=el('article','vol'),acts=el('div','vol-a');v.dataset.l=b.l;
+   v.append(el('h3','',b.n));
+   if(b.ar){const x=el('div','vol-ar',b.ar);x.lang='ar';x.dir='rtl';v.append(x)}
+   v.append(el('small','',F[b.l]+' · '+b.a));if(b.d)v.append(el('p','',b.d));
+   if(b.id){const a=el('a','','Читать по-арабски ↗');a.href=String(b.id).startsWith('http')?b.id:'https://shamela.ws/book/'+b.id;a.target='_blank';a.rel='noopener';acts.append(a)}
+   v.append(acts);list.append(v)});
+  if(!rows.length)list.append(el('p','ds','Ничего не найдено. Выберите другой уровень или слово.'));
+ }
+ D.forEach(([k,n])=>{const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',k===dir);b.onclick=()=>{dir=k;press(dirs,D.findIndex(d=>d[0]===k));draw()};dirs.append(b)});
+ F.forEach((n,i)=>{const b=el('button','',n);b.type='button';b.setAttribute('aria-pressed',!i);b.onclick=()=>{lv=i;press(bar,i);draw()};bar.append(b)});
+ q.oninput=draw;root.append(q,dirs,note,bar,list);$('#p-in').append(root);draw();
+})();
+// ===== выбор периода =====
+const PER=[['Все годы','570–632 гг.',1,22],['До пророчества','570–610 гг.',1,2],['Мекканский период','610–622 гг.',3,5.9],['Мединский период','622–632 гг.',6,22]];
+let per=0;
+function perCount(){return EV.filter(e=>e.id>=PER[per][2]&&e.id<=PER[per][3]&&(filter==='all'||(filter==='fav'?favs.includes(e.id):e.t===filter))).length}
+function perDraw(){
+ const L=$('#per-list'),F=$('#per-f');L.innerHTML='';F.innerHTML='';
+ PER.forEach((p,i)=>{const b=el('button',i===per?'act':''),n=el('span','',p[0]);n.append(el('small','',p[1]));b.append(n,el('span','',i===per?'✓':''));b.setAttribute('aria-pressed',i===per);b.onclick=()=>perSet(i);L.append(b)});
+ FILTERS.forEach(([k,t],i)=>{const b=el('button',k===filter?'act':'',t);b.onclick=()=>{$('#fl').children[i].click();perDraw()};F.append(b)});
+ $('#per-close').textContent='Показать события: '+perCount();
+}
+function perSet(i){per=i;
+ document.querySelectorAll('.perbtn span').forEach(x=>x.textContent=i?PER[i][0]:'Все периоды');
+ const m=['life',i?i-1:null];
+ $('#dn-mode [data-m="'+m[0]+'"]').click();if(m[1]!==null)pickSeg(m[1]);
+ render();perDraw();vk('VKWebAppTapticSelectionChanged')}
+const perShut=()=>{$('#perbg').classList.remove('open');document.body.style.overflow=''};
+document.querySelectorAll('.perbtn').forEach(b=>b.onclick=()=>{perDraw();$('#perbg').classList.add('open');document.body.style.overflow='hidden'});
+$('#per-close').onclick=perShut;$('#perbg').onclick=e=>{if(e.target.id==='perbg')perShut()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')perShut()});
+$('#per-go').onclick=()=>showTab('p-tl',-1);
+// нажатие на сегмент диаграммы тоже выбирает период
+const dn0=donut;donut=a=>{dn0(a);$('#per-go').hidden=dnSel===null};
+const pick0=pickSeg;pickSeg=i=>{pick0(i);const k=dnSel===null?0:dnMode==='life'?dnSel+1:Math.min(dnSel+2,3);if(k!==per){per=k;document.querySelectorAll('.perbtn span').forEach(x=>x.textContent=k?PER[k][0]:'Все периоды');render(false)}};
+// закрытие любого окна свайпом вниз
+[['mbg','m-close'],['skybg','sk-close'],['perbg','per-close']].forEach(([w,c])=>{const m=$('#'+w+' .modal');let y=null,d=0;
+ m.addEventListener('touchstart',e=>{y=m.scrollTop<=0?e.touches[0].clientY:null;d=0},{passive:true});
+ m.addEventListener('touchmove',e=>{if(y===null)return;d=Math.max(0,e.touches[0].clientY-y);if(d&&e.cancelable)e.preventDefault();m.style.transform=d?'translateY('+d+'px)':''},{passive:false});
+ const end=()=>{m.style.transform='';if(y!==null&&d>90)$('#'+c).click();y=null};m.addEventListener('touchend',end);m.addEventListener('touchcancel',end)});
+(function(){
+ const n=[...$('#nr').children];subtabs($('#nr'),['Нрав','Люди','Облик','Наставления','Дуа'].map((t,i)=>[t,[n[i]]]));
+ const st=$('#p-st'),q=s=>st.querySelector(':scope>'+s),bx=h=>[...st.querySelectorAll(':scope>.box')].find(b=>b.querySelector(h));
+ const dia=bx('#dn'),grid=q('.grid'),why=grid.nextElementSibling,dates=st.lastElementChild;
+ const ov=el('div'),bars=(title,rows,note)=>{const b=el('div','box bars'),max=Math.max(1,...rows.map(r=>r[1]));b.append(el('div','bt',title));rows.forEach(([n,v])=>{const d=el('div'),w=el('span'),i=el('i');i.style.width=v/max*100+'%';w.append(i);d.append(el('span','',n),w,el('b','',String(v)));b.append(d)});if(note)b.append(el('p','ds',note));return b};
+  const cnt=t=>EV.filter(e=>e.t===t).length;
+  ov.append(bars('События в приложении',[['Ключевые вехи',cnt('m')],['Сражения',cnt('b')],['Договоры и др.',cnt('p')]],'Всего событий: '+EV.length),
+   bars('Семья в числах',[['Жёны',11],['Дочери',4],['Сыновья',3]]),
+   bars('Жизнь по годам',[['До пророчества',40],['Мекка',13],['Медина',10]],'Годы по лунному календарю, округлённо.'));
+  subtabs(st,[['Обзор',[ov]],['Диаграмма',[dia]],['Цифры',[grid,why]],['Даты',[dates]]]);
+ const info=$('#p-in'),by=t=>[...info.querySelectorAll(':scope>.box')].find(b=>b.querySelector('.bt')?.textContent.startsWith(t));
+ n[1].after(by('Семья'),by('Десять'));
+ const people=[n[1],n[1].nextElementSibling,n[1].nextElementSibling.nextElementSibling];
+ $('#nr').querySelectorAll('[role=tabpanel]')[1].append(...people);
+ $('#nr').querySelectorAll('[role=tabpanel]')[2].append(by('Дом Пророка'));
+ st.querySelector('.stabs').remove();const sp=[...st.querySelectorAll(':scope>[role=tabpanel]')].map(x=>[...x.children]);st.querySelectorAll(':scope>[role=tabpanel]').forEach(x=>x.remove());
+ subtabs(st,[['Обзор',sp[0]],['Диаграмма',sp[1]],['Цифры',sp[2]],['Даты',sp[3]],['Карта',[by('Карта')]]]);
+ by('Ключевые').remove();
+ const keep=by('Сохранить');$('#sk-close').before($('#b-fav'),$('#b-home'),$('#b-share'));keep.remove();by('Первоисточники').remove();
+ // ссылки на Шамелю под каждой записью о нраве и дуа
+ $('#nr').querySelectorAll('.item em').forEach(m=>{const x=SH.find(s=>m.textContent.includes(s[0]));if(!x)return;const a=shLink(x);a.textContent=m.textContent+' ↗';m.textContent='';m.append(a)});
+})();
+(function(){
+ const I={go:'M4 12a8 8 0 1 0 3-6M4 4v4h4',mark:'M12 3l2.6 5.5 6 .8-4.4 4.1 1.1 6L12 16.5 6.700 19.4l1.1-6L3.4 9.3l6-.8z',book:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14',set:'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',moon:'M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z',share:'M4 12v8h16v-8M12 15V3M7 8l5-5 5 5',info:'M7 2h10v20H7zM11 18h2'};
+ const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+ const tab=id=>{if(TABS[curTab()]!==id)showTab(id,0)};
+ const open=el('button','dr-open');open.innerHTML=svg('M4 6h16M4 12h16M4 18h16');open.setAttribute('aria-label','Открыть меню');
+ const bg=el('div','dr'),box=el('nav','dr-box');box.setAttribute('aria-label','Меню');
+ const head=el('div','dr-head');let date='';try{date=new Intl.DateTimeFormat('ru-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date()).replace(/\s*г?\.?\s*AH.*$/,' г. х.')}catch(e){}
+ const ar=el('b','','السيرة النبوية');ar.lang='ar';head.append(ar,el('span','','Sirah'),el('small','',date));box.append(head);
+ const about=el('p','dr-about','Учебное приложение о жизни Пророка ﷺ: хронология, нрав, викторина и библиотека классических книг.');about.hidden=true;
+ const shut=()=>{bg.classList.remove('open');document.body.style.overflow=''};
+ [['go','Продолжить',()=>{tab('p-tl');const e=EV.find(e=>!read.includes(e.id))||EV[0];openModal(e.id)}],
+  ['mark','Закладки',()=>{tab('p-tl');$('#fl').children[4].click()}],
+  ['book','Библиотека',()=>tab('p-in')],
+  ['set','Оформление',openSky],
+  ['moon','День / Ночь',()=>{const d=!document.body.classList.contains('dark');setDark(d);store.set('sira_dark',d)}],
+  ['share','Поделиться',()=>share()],
+  ['info','О приложении',null]].forEach(([ic,name,fn])=>{const b=el('button','dr-item');b.innerHTML=svg(I[ic]);b.append(el('span','',name));
+   b.onclick=()=>{if(!fn){about.hidden=!about.hidden;return}shut();fn()};box.append(b)});
+ box.append(about);bg.append(box);document.body.append(open,bg);
+ open.onclick=()=>{bg.classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>box.querySelector('button').focus(),50)};
+ bg.onclick=e=>{if(e.target===bg)shut()};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bg.classList.contains('open'))shut()});
+ let x0=null;box.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});box.addEventListener('touchend',e=>{if(x0!==null&&x0-e.changedTouches[0].clientX>60)shut();x0=null});
+ const d=store.get('sira_dark',null);if(d!==null)setDark(d);
+})();
+window.addEventListener('popstate',()=>{if(window.siraBack&&!document.querySelector('.mbg.open,.dr.open'))window.siraBack()});
+const om2=openModal;openModal=id=>{om2(id);const e=EV.find(x=>x.id===id),m=$('#m-full');if(!e)return;const o=m.parentNode.querySelector('.art');if(o)o.remove();m.before(art(e))};
+buildFilters();progress();daily();render();quiz();donut(true);skyInit();if(SKD.m&&SKD.m!=='auto')setMode(SKD.m);
 
 // ВК Bridge с запасным источником
 (function(){
